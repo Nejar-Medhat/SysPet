@@ -6,6 +6,10 @@ services:
       dockerfile: Dockerfile
     image: syspet-collector:latest
     container_name: syspet-collector
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
     environment:
       - TZ=Africa/Cairo
     pid: host
@@ -22,6 +26,10 @@ services:
       dockerfile: Dockerfile
     image: syspet-brain:latest
     container_name: syspet-brain
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
     environment:
       - TZ=Africa/Cairo
     volumes:

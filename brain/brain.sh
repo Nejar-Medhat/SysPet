@@ -187,7 +187,7 @@ while true; do
         printf '}\n'
     } > "$TEMP_FILE"
 
-    mv "$TEMP_FILE" "$OUTPUT_FILE"
+    mv -f "$TEMP_FILE" "$OUTPUT_FILE"
 
     echo "--------------------------------------"
     echo "Fatosa's Prediction: $PREDICTION"
