@@ -1,0 +1,82 @@
+
+========================================
+       SYSPET - FATOSA ASCII FACES
+========================================
+
+1. HAPPY
+Drawn by: Youssef Mahmoud
+
+   /\   /\
+  /  \_/  \
+ |  ^   ^  |
+ |    w    |
+ |  \___/  |
+  \_______/
+
+
+2. TIRED
+Drawn by: Ahmed Hisham
+
+   /\   /\
+  /  \_/  \
+ |  -   -  |
+ |    o    |
+ |  _____  |
+  \_______/
+
+
+3. HUNGRY
+Drawn by: Nada Khaled
+
+   /\   /\
+  /  \_/  \
+ |  o   o  |
+ |    v    |
+ |   (   ) |
+  \_______/
+
+
+4. FEVERISH
+Drawn by: Nada Khaled
+
+   /\   /\
+  /  \_/  \
+ |  >   <  |
+ |    ~    |
+ |  \___/  |
+  \_______/
+
+
+5. SCARED
+Drawn by: Nejar
+
+   /\   /\
+  /  \_/  \
+ |  O   O  |
+ |    o    |
+ |  /___\  |
+  \_______/
+
+
+6. WORRIED
+Drawn by: Youssef Mahmoud
+
+   /\   /\
+  /  \_/  \
+ |  o   o  |
+ |    ^    |
+ |  \___/  |
+  \_______/
+
+
+7. SLEEPING
+Drawn by: Ahmed Hisham
+
+   /\   /\
+  /  \_/  \
+ |  -   -  |
+ |    v    |  z
+ |  ______ |
+  \_______/
+
+========================================
