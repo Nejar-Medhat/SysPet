@@ -11,7 +11,7 @@ The project collects system metrics, analyzes historical data, predicts possible
 
 ## 2. Team Members
 
-- Nejar
+- Nejar Medhat
 - Ahmed Hisham
 - Nada Khaled
 - Youssef Mahmoud
