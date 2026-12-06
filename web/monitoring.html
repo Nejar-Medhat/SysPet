@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081426">
+
+    <title>SysPet | Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="monitoring.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🐾</div>
+            <div>
+                <h2>SysPet</h2>
+                <span>Fatosa System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+
+            <nav class="navigation">
+                <a href="/dashboard.html" class="nav-link">
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="/monitoring.html" class="nav-link active">
+                    <span>▤</span>
+                    Monitoring
+                </a>
+
+                <a href="/mood-lab.html" class="nav-link">
+                    <span>◉</span>
+                    Mood Lab
+                </a>
+
+                <a href="/security-center.html" class="nav-link">
+                    <span>🛡</span>
+                    Security Center
+                </a>
+
+                <a href="/brain-center.html" class="nav-link">
+                    <span>🧠</span>
+                    Brain Center
+                </a>
+
+                <a href="/reports.html" class="nav-link">
+                    <span>▥</span>
+                    Reports
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">PERSONAL</p>
+
+            <nav class="navigation">
+                <a href="/achievements.html" class="nav-link">
+                    <span>🏆</span>
+                    Achievements
+                </a>
+
+                <a href="/settings.html" class="nav-link">
+                    <span>⚙</span>
+                    Settings
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>SysPet Interface</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">SYSTEM COMPANION</p>
+                <h1>System Monitoring</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="mode-indicator">
+                    <span class="status-dot"></span>
+                    <span id="connection-status">Connecting...</span>
+                </div>
+
+                <div class="profile-icon">🐾</div>
+            </div>
+        </header>
+
+        <!-- INTRODUCTION -->
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">LIVE SYSTEM METRICS</p>
+                <h2>Your system at a glance.</h2>
+                <p>Monitor your computer's resource usage in real time.</p>
+                <p id="last-update">Waiting for first update...</p>
+            </div>
+        </section>
+
+        <!-- METRICS -->
+        <section class="monitoring-grid">
+
+            <article class="monitoring-card">
+                <div class="metric-heading">
+                    <h3>CPU Usage</h3>
+                    <span>⚡</span>
+                </div>
+
+                <div class="metric-number">
+                    <span id="cpu-value">--</span>
+                </div>
+
+                <div class="monitoring-progress">
+                    <div id="cpu-bar" class="monitoring-progress-fill"></div>
+                </div>
+
+                <p>Processor utilization</p>
+            </article>
+
+            <article class="monitoring-card">
+                <div class="metric-heading">
+                    <h3>Memory Usage</h3>
+                    <span>🧠</span>
+                </div>
+
+                <div class="metric-number">
+                    <span id="ram-value">--</span>
+                </div>
+
+                <div class="monitoring-progress">
+                    <div id="ram-bar" class="monitoring-progress-fill"></div>
+                </div>
+
+                <p>RAM utilization</p>
+            </article>
+
+            <article class="monitoring-card">
+                <div class="metric-heading">
+                    <h3>Disk Usage</h3>
+                    <span>💾</span>
+                </div>
+
+                <div class="metric-number">
+                    <span id="disk-value">--</span>
+                </div>
+
+                <div class="monitoring-progress">
+                    <div id="disk-bar" class="monitoring-progress-fill"></div>
+                </div>
+
+                <p>Storage utilization</p>
+            </article>
+
+            <article class="monitoring-card">
+                <div class="metric-heading">
+                    <h3>Zombie Processes</h3>
+                    <span>👻</span>
+                </div>
+
+                <div class="metric-number">
+                    <span id="zombie-value">--</span>
+                </div>
+
+                <p>Detected zombie processes</p>
+            </article>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="monitoring.js"></script>
+
+</body>
+</html>

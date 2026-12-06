@@ -1,0 +1,21 @@
+# Backup files
+*.bak*
+*.backup*
+*.before-*
+*.tar.gz
+*~
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Runtime logs and generated data
+collector/system.log
+brain/prediction.json
+guard/reports/latest-report.txt
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+web/alerts.log

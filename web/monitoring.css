@@ -1,0 +1,99 @@
+.monitoring-intro {
+    background: linear-gradient(135deg, #102743, #172c4c);
+    border: 1px solid rgba(49, 217, 245, 0.2);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.monitoring-intro h2 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.monitoring-intro p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.monitoring-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.monitoring-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    min-height: 180px;
+}
+
+.metric-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-heading h3 {
+    color: var(--text);
+    font-size: 17px;
+}
+
+.metric-heading span {
+    font-size: 25px;
+}
+
+.metric-number {
+    color: var(--cyan);
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.monitoring-progress {
+    width: 100%;
+    height: 9px;
+    background: var(--card-light);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.monitoring-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.monitoring-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.connection-indicator {
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: orange;
+}
+
+#connection-status.connected + .status-dot {
+    background: #31d9a0;
+}
+
+@media (max-width: 800px) {
+    .monitoring-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,55 @@
+
+services:
+  collector:
+    build:
+      context: ./collector
+      dockerfile: Dockerfile
+    image: syspet-collector:latest
+    container_name: syspet-collector
+    environment:
+      - TZ=Africa/Cairo
+    pid: host
+    volumes:
+      - ./collector:/app
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - .:/host/project:ro
+    restart: unless-stopped
+
+  brain:
+    build:
+      context: ./brain
+      dockerfile: Dockerfile
+    image: syspet-brain:latest
+    container_name: syspet-brain
+    environment:
+      - TZ=Africa/Cairo
+    volumes:
+      - ./brain:/app
+      - ./collector:/data:ro
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: syspet-web:latest
+    container_name: syspet-web
+    user: "node"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      - TZ=Africa/Cairo
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+      - ./collector:/data:ro
+      - ./brain:/brain:ro
+      - ./guard/reports:/guard-reports:ro
+      - /home/nejar/.local/share/syspet-guard:/run/syspet-guard:ro
+    depends_on:
+      - collector
+      - brain
+    restart: unless-stopped

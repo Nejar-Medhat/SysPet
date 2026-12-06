@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081426">
+    <title>SysPet | Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🐾</div>
+            <div>
+                <h2>SysPet</h2>
+                <span>Fatosa System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+            <nav class="navigation">
+                <a href="/dashboard.html" class="nav-link"><span>⌂</span> Dashboard</a>
+                <a href="/monitoring.html" class="nav-link"><span>▤</span> Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link"><span>◉</span> Mood Lab</a>
+                <a href="/security-center.html" class="nav-link"><span>🛡</span> Security Center</a>
+                <a href="/brain-center.html" class="nav-link"><span>🧠</span> Brain Center</a>
+                <a href="/reports.html" class="nav-link"><span>▥</span> Reports</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">PERSONAL</p>
+            <nav class="navigation">
+                <a href="/achievements.html" class="nav-link"><span>🏆</span> Achievements</a>
+                <a href="#" class="nav-link active"><span>⚙</span> Settings</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>SysPet Interface</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">SYSTEM COMPANION</p>
+                <h1>Settings</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="mode-indicator">
+                    <span class="status-dot"></span>
+                    Live Mode
+                </div>
+                <div class="profile-icon">🐾</div>
+            </div>
+        </header>
+
+        <section class="settings-intro">
+            <div>
+                <p class="welcome-label">PERSONALIZE YOUR EXPERIENCE</p>
+                <h2>Make SysPet yours.</h2>
+                <p>Manage your preferences and customize how you interact with Fatosa.</p>
+            </div>
+            <div class="settings-mascot">
+                <img src="/fatosa.svg" alt="Fatosa Robot Red Panda">
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome-label">YOUR SYSTEM</p>
+                    <h2>General Information</h2>
+                </div>
+            </div>
+
+            <div class="settings-card info-grid">
+                <div class="info-item">
+                    <span>Application</span>
+                    <strong>SysPet</strong>
+                </div>
+                <div class="info-item">
+                    <span>System Companion</span>
+                    <strong>Fatosa</strong>
+                </div>
+                <div class="info-item">
+                    <span>Version</span>
+                    <strong>2.0.0</strong>
+                </div>
+                <div class="info-item">
+                    <span>Platform</span>
+                    <strong>Ubuntu / Linux</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome-label">YOUR EXPERIENCE</p>
+                    <h2>Display Preferences</h2>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="setting-row">
+                    <div>
+                        <h3>Interface Theme</h3>
+                        <p>Current visual appearance of SysPet.</p>
+                    </div>
+                    <span class="setting-value">Dark Theme</span>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Show Fatosa</h3>
+                        <p>Display Fatosa in the Settings page.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="show-fatosa" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome-label">LIVE DATA</p>
+                    <h2>Monitoring Preferences</h2>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="setting-row">
+                    <div>
+                        <h3>Dashboard Refresh Interval</h3>
+                        <p>Choose how often the dashboard refreshes its displayed data.</p>
+                    </div>
+
+                    <select id="refresh-interval" class="settings-select">
+                        <option value="5">5 seconds</option>
+                        <option value="10" selected>10 seconds</option>
+                        <option value="30">30 seconds</option>
+                        <option value="60">60 seconds</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome-label">STAY INFORMED</p>
+                    <h2>Notification Preferences</h2>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="setting-row">
+                    <div>
+                        <h3>System Alerts</h3>
+                        <p>Enable system alert preferences in this interface.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="system-alerts" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Security Notifications</h3>
+                        <p>Enable security notification preferences in this interface.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="security-alerts" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <h3>Prediction Notifications</h3>
+                        <p>Enable prediction notification preferences in this interface.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prediction-alerts" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section about-section">
+            <div class="section-heading">
+                <div>
+                    <p class="welcome-label">MEET YOUR COMPANION</p>
+                    <h2>About SysPet</h2>
+                </div>
+            </div>
+
+            <div class="settings-card about-card">
+                <div class="about-icon">🐾</div>
+                <div>
+                    <h3>SysPet – Fatosa System</h3>
+                    <p>
+                        An intelligent system companion that monitors computer
+                        health, analyzes system activity, predicts possible issues,
+                        and helps detect suspicious system events.
+                    </p>
+                    <span class="about-version">Version 2.0.0</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="settings-footer">
+            <span>SysPet Settings</span>
+            <span>Customize your experience with Fatosa.</span>
+        </div>
+
+    </main>
+</div>
+
+<script src="settings.js"></script>
+</body>
+</html>

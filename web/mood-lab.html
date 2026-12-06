@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081426">
+    <title>SysPet | Mood Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mood-lab.css">
+</head>
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🐾</div>
+            <div>
+                <h2>SysPet</h2>
+                <span>Fatosa System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+            <nav class="navigation">
+                <a href="/dashboard.html" class="nav-link"><span>⌂</span>Dashboard</a>
+                <a href="/monitoring.html" class="nav-link"><span>▤</span>Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link active"><span>◉</span>Mood Lab</a>
+                <a href="/security-center.html" class="nav-link"><span>🛡</span>Security Center</a>
+                <a href="/brain-center.html" class="nav-link"><span>🧠</span>Brain Center</a>
+                <a href="/reports.html" class="nav-link"><span>▥</span>Reports</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">PERSONAL</p>
+            <nav class="navigation">
+                <a href="/achievements.html" class="nav-link"><span>🏆</span>Achievements</a>
+                <a href="/settings.html" class="nav-link"><span>⚙</span>Settings</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>SysPet Interface</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">SYSTEM COMPANION</p>
+                <h1>Fatosa Mood Lab</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="mode-indicator">
+                    <span class="status-dot"></span>
+                    Mood Preview
+                </div>
+                <div class="profile-icon">🐾</div>
+            </div>
+        </header>
+
+        <section class="moodlab-intro">
+            <div>
+                <p class="welcome-label">FATOSA PERSONALITY CENTER</p>
+                <h2>Every system has a mood.</h2>
+                <p>
+                    Explore Fatosa's seven moods and see how she reacts
+                    to different computer conditions.
+                </p>
+            </div>
+            <div class="moodlab-icon">◉</div>
+        </section>
+
+        <section class="moodlab-selected">
+            <div>
+                <p class="welcome-label">CURRENT PREVIEW</p>
+                <h2 id="selected-mood-name">Happy</h2>
+                <p id="selected-mood-description">
+                    Your system is healthy and running smoothly.
+                </p>
+            </div>
+            <a href="/dashboard.html" class="moodlab-dashboard-link">
+                Back to Dashboard →
+            </a>
+        </section>
+
+        <section class="moodlab-grid" id="moodlab-grid">
+
+            <article class="mood-card selected" data-mood="happy">
+                <div class="mood-card-top">
+                    <span class="mood-number">01</span>
+                    <span class="mood-status">NORMAL</span>
+                </div>
+                <div class="mood-character" data-expression="happy"></div>
+                <h3>😊 Happy</h3>
+                <p>Everything is working well. CPU and memory usage are normal.</p>
+                <button class="mood-preview-btn" data-mood="happy">Preview Mood</button>
+            </article>
+
+            <article class="mood-card" data-mood="tired">
+                <div class="mood-card-top">
+                    <span class="mood-number">02</span>
+                    <span class="mood-status">HIGH LOAD</span>
+                </div>
+                <div class="mood-character" data-expression="tired"></div>
+                <h3>😴 Tired</h3>
+                <p>CPU or RAM usage is high, and the system needs some relief.</p>
+                <button class="mood-preview-btn" data-mood="tired">Preview Mood</button>
+            </article>
+
+            <article class="mood-card" data-mood="hungry">
+                <div class="mood-card-top">
+                    <span class="mood-number">03</span>
+                    <span class="mood-status">LOW STORAGE</span>
+                </div>
+                <div class="mood-character" data-expression="hungry"></div>
+                <h3>🍔 Hungry</h3>
+                <p>Free disk space is getting low. Fatosa needs more storage.</p>
+                <button class="mood-preview-btn" data-mood="hungry">Preview Mood</button>
+            </article>
+
+            <article class="mood-card" data-mood="feverish">
+                <div class="mood-card-top">
+                    <span class="mood-number">04</span>
+                    <span class="mood-status">HIGH TEMP</span>
+                </div>
+                <div class="mood-character" data-expression="feverish"></div>
+                <h3>🤒 Feverish</h3>
+                <p>System temperature is too high. The computer may be overheating.</p>
+                <button class="mood-preview-btn" data-mood="feverish">Preview Mood</button>
+            </article>
+
+            <article class="mood-card" data-mood="scared">
+                <div class="mood-card-top">
+                    <span class="mood-number">05</span>
+                    <span class="mood-status">SECURITY EVENT</span>
+                </div>
+                <div class="mood-character" data-expression="scared"></div>
+                <h3>😨 Scared</h3>
+                <p>A security event was detected and needs attention.</p>
+                <button class="mood-preview-btn" data-mood="scared">Preview Mood</button>
+            </article>
+
+            <article class="mood-card" data-mood="worried">
+                <div class="mood-card-top">
+                    <span class="mood-number">06</span>
+                    <span class="mood-status">WARNING PREDICTION</span>
+                </div>
+                <div class="mood-character" data-expression="worried"></div>
+                <h3>😟 Worried</h3>
+                <p>The Brain predicts that a system problem may happen soon.</p>
+                <button class="mood-preview-btn" data-mood="worried">Preview Mood</button>
+            </article>
+
+            <article class="mood-card" data-mood="sleeping">
+                <div class="mood-card-top">
+                    <span class="mood-number">07</span>
+                    <span class="mood-status">LOW ACTIVITY</span>
+                </div>
+                <div class="mood-character" data-expression="sleeping"></div>
+                <h3>💤 Sleeping</h3>
+                <p>The system has been quiet with very low activity for a while.</p>
+                <button class="mood-preview-btn" data-mood="sleeping">Preview Mood</button>
+            </article>
+
+        </section>
+
+        <p class="moodlab-note" id="moodlab-note">
+            Select any mood to preview Fatosa's expression.
+        </p>
+    </main>
+</div>
+
+<script src="mood-lab.js"></script>
+</body>
+</html>

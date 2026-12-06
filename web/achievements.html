@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysPet | Achievements</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="achievements.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🐾</div>
+            <div>
+                <h2>SysPet</h2>
+                <span>Fatosa System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">MAIN MENU</p>
+
+            <nav class="navigation">
+                <a href="/dashboard.html" class="nav-link">🏠 Dashboard</a>
+                <a href="/monitoring.html" class="nav-link">📊 Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link">🎭 Mood Lab</a>
+                <a href="/security-center.html" class="nav-link">🛡️ Security Center</a>
+                <a href="/brain-center.html" class="nav-link">🧠 Brain Center</a>
+                <a href="/reports.html" class="nav-link">📄 Reports</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">PERSONAL</p>
+
+            <nav class="navigation">
+                <a href="/achievements.html" class="nav-link active">🏆 Achievements</a>
+                <a href="/settings.html" class="nav-link">⚙️ Settings</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            <span>SysPet Interface</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-label">SYSTEM COMPANION</p>
+                <h1>Achievements</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="mode-indicator">
+                    <span class="status-dot"></span>
+                    <span>Achievement Center</span>
+                </div>
+
+                <div class="profile-icon">🐾</div>
+            </div>
+
+        </header>
+
+        <section class="achievements-intro">
+
+            <div>
+                <p class="achievement-label">FATOSA'S JOURNEY</p>
+                <h2>Every Step Counts!</h2>
+                <p>
+                    Discover milestones and celebrate Fatosa's
+                    journey in monitoring and protecting your system.
+                </p>
+            </div>
+
+            <div class="achievement-mascot"><img src="/fatosa.svg" alt="Fatosa Robot Red Panda"></div>
+
+        </section>
+
+        <section class="achievement-overview">
+
+            <article class="overview-card">
+                <span class="overview-icon">🏆</span>
+                <div>
+                    <h3 id="unlocked-count">0</h3>
+                    <p>Unlocked Achievements</p>
+                </div>
+            </article>
+
+            <article class="overview-card">
+                <span class="overview-icon">🎯</span>
+                <div>
+                    <h3 id="total-count">8</h3>
+                    <p>Total Achievements</p>
+                </div>
+            </article>
+
+            <article class="overview-card">
+                <span class="overview-icon">⭐</span>
+                <div>
+                    <h3 id="progress-percent">0%</h3>
+                    <p>Overall Progress</p>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="achievement-section">
+
+            <div class="achievement-heading">
+                <div>
+                    <p class="achievement-label">YOUR COLLECTION</p>
+                    <h2>Achievement Badges</h2>
+                </div>
+            </div>
+
+            <div class="achievement-grid">
+
+                <article class="achievement-card unlocked">
+                    <div class="badge-icon">🚀</div>
+                    <h3>First Launch</h3>
+                    <p>Successfully launch the SysPet system.</p>
+                    <span class="badge-status">UNLOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">📊</div>
+                    <h3>System Watcher</h3>
+                    <p>Monitor CPU, RAM and disk activity.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">🛡️</div>
+                    <h3>Guardian</h3>
+                    <p>Run the Guard Dog security checks.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">🧠</div>
+                    <h3>Future Thinker</h3>
+                    <p>Generate a system health prediction.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">🐾</div>
+                    <h3>Pet Companion</h3>
+                    <p>Explore Fatosa's different moods.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">📄</div>
+                    <h3>Report Master</h3>
+                    <p>Generate a system performance report.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">⚡</div>
+                    <h3>Always Active</h3>
+                    <p>Keep the SysPet services running.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+                <article class="achievement-card locked">
+                    <div class="badge-icon">🌟</div>
+                    <h3>SysPet Expert</h3>
+                    <p>Explore all major SysPet features.</p>
+                    <span class="badge-status">LOCKED</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="achievement-progress-section">
+
+            <p class="achievement-label">YOUR JOURNEY</p>
+            <h2>Progress Overview</h2>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <p id="progress-description">
+                Your achievement journey is just beginning.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="achievements.js"></script>
+
+</body>
+</html>

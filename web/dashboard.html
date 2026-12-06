@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081426">
+
+    <title>SysPet | Fatosa</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🐾</div>
+
+                <div>
+                    <h2>SysPet</h2>
+                    <span>Fatosa System</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">MAIN MENU</p>
+
+                <nav class="navigation">
+                    <a href="#" class="nav-link active">
+                        <span>⌂</span>
+                        Dashboard
+                    </a>
+
+                    <a href="/monitoring.html" class="nav-link">
+                        <span>▤</span>
+                        Monitoring
+                    </a>
+
+                    <a href="/mood-lab.html" class="nav-link">
+                        <span>◉</span>
+                        Mood Lab
+                    </a>
+
+                    <a href="/security-center.html" class="nav-link">
+                        <span>🛡</span>
+                        Security Center
+                    </a>
+
+                    <a href="/brain-center.html" class="nav-link">
+                        <span>🧠</span>
+                        Brain Center
+                    </a>
+
+                    <a href="/reports.html" class="nav-link">
+                        <span>▥</span>
+                        Reports
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="section-label">PERSONAL</p>
+
+                <nav class="navigation">
+                    <a href="/achievements.html" class="nav-link">
+                        <span>🏆</span>
+                        Achievements
+                    </a>
+
+                    <a href="/settings.html" class="nav-link">
+                        <span>⚙</span>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <span>SysPet Interface</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="topbar-label">SYSTEM COMPANION</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="mode-indicator">
+                        <span class="status-dot"></span>
+                        Live Mode
+                    </div>
+
+                    <div class="profile-icon">🐾</div>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME MESSAGE -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">WELCOME BACK</p>
+
+                    <h2>Your computer has feelings.</h2>
+
+                    <p>
+                        Fatosa is watching over your system.
+                        Let's see how your computer feels today.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- PET HERO SECTION -->
+            <section class="pet-section">
+
+                <div class="pet-information">
+
+                    <div class="pet-status">
+                        <span class="status-dot"></span>
+                        CURRENT MOOD
+                    </div>
+
+                    <h2 id="mood-name">Happy</h2>
+
+                    <p id="mood-description">
+                        Everything looks good!
+                        Your system is feeling healthy.
+                    </p>
+
+                    <div class="pet-message" id="pet-message">
+                        "I'm feeling great today!"
+                    </div>
+
+                </div>
+
+                <div class="pet-display">
+
+                    <div id="fatosa-container" class="fatosa-container">
+                        <img
+                            id="fatosa-character"
+                            src="/fatosa.svg"
+                            alt="Fatosa, the SysPet robot red panda"
+                        />
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FATOSA MOOD TEST LAB -->
+            <section class="mood-test-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="welcome-label">DEVELOPMENT TOOLS</p>
+                        <h2>Fatosa Mood Lab</h2>
+                    </div>
+                    <span class="live-label">● MOOD TESTING</span>
+                </div>
+
+                <p>Choose a mood to preview Fatosa's expression.</p>
+
+                <div class="mood-test-buttons">
+                    <button class="mood-test-btn" data-mood="Happy">Happy</button>
+                    <button class="mood-test-btn" data-mood="Tired">Tired</button>
+                    <button class="mood-test-btn" data-mood="Hungry">Hungry</button>
+                    <button class="mood-test-btn" data-mood="Feverish">Feverish</button>
+                    <button class="mood-test-btn" data-mood="Scared">Scared</button>
+                    <button class="mood-test-btn" data-mood="Worried">Worried</button>
+                    <button class="mood-test-btn" data-mood="Sleeping">Sleeping</button>
+                </div>
+
+                <button id="automatic-mood-btn" class="mood-test-btn">
+                    Return to Automatic Mood
+                </button>
+            </section>
+
+            <!-- SYSTEM METRICS -->
+            <section class="metrics-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="welcome-label">REAL-TIME DATA</p>
+                        <h2>System Health</h2>
+                    </div>
+
+                    <span class="live-label">
+                        ● MONITORING
+                    </span>
+                </div>
+
+
+                <div class="metrics-grid">
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>CPU Usage</span>
+                            <span>◈</span>
+                        </div>
+
+                        <h3 id="cpu-value">--%</h3>
+                        <p>Processor activity</p>
+
+                        <div class="metric-bar">
+                            <div id="cpu-bar" class="metric-progress"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>Memory</span>
+                            <span>▦</span>
+                        </div>
+
+                        <h3 id="ram-value">--%</h3>
+                        <p>RAM utilization</p>
+
+                        <div class="metric-bar">
+                            <div id="ram-bar" class="metric-progress"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>Disk Usage</span>
+                            <span>▤</span>
+                        </div>
+
+                        <h3 id="disk-value">--%</h3>
+                        <p>Storage utilization</p>
+
+                        <div class="metric-bar">
+                            <div id="disk-bar" class="metric-progress"></div>
+                        </div>
+                    </div>
+
+
+                    <div class="metric-card">
+                        <div class="metric-top">
+                            <span>Zombie Processes</span>
+                            <span>◉</span>
+                        </div>
+
+                        <h3 id="zombie-value">--</h3>
+                        <p>Extra system metric</p>
+
+                        <div class="metric-status">
+                            Awaiting data
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERTS SECTION -->
+            <section class="alerts-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="welcome-label">SYSTEM EVENTS</p>
+                        <h2>Recent Alerts</h2>
+                    </div>
+
+                    <span class="alert-count" id="alert-count">
+                        0 Alerts
+                    </span>
+                </div>
+
+                <div id="alerts-list" class="alerts-list">
+
+                    <div class="empty-alert">
+                        <span>✓</span>
+                        <p>No alerts to display yet.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BRAIN PREDICTION -->
+            <section class="brain-section">
+
+                <div class="brain-icon">🧠</div>
+
+                <div>
+                    <p class="welcome-label">FATOSA'S BRAIN</p>
+                    <h2 id="prediction-title">Waiting for prediction...</h2>
+
+                    <p id="prediction-reason">
+                        The Brain will analyze your system history.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+                <p>SysPet © 2026 | Fatosa is watching over your system 🐾</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

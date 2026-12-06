@@ -1,0 +1,823 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #081426;
+    --sidebar: #0b1930;
+    --card: #101f38;
+    --card-light: #142743;
+    --cyan: #31d9f5;
+    --blue: #438cff;
+    --purple: #a36bff;
+    --text: #f2f7ff;
+    --muted: #8da3c1;
+    --border: rgba(120, 165, 220, 0.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 75% 15%, rgba(35, 92, 170, 0.13), transparent 30%),
+        var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    background: rgba(11, 25, 48, 0.96);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    display: grid;
+    place-items: center;
+    color: #071629;
+    font-size: 24px;
+    box-shadow: 0 0 22px rgba(49, 217, 245, 0.25);
+}
+
+.brand h2 {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.sidebar-section {
+    margin-bottom: 35px;
+}
+
+.section-label {
+    color: #617b9f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    margin: 0 10px 15px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.nav-link span {
+    font-size: 18px;
+    width: 23px;
+    text-align: center;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--cyan);
+    background: rgba(49, 217, 245, 0.09);
+}
+
+.nav-link.active {
+    border: 1px solid rgba(49, 217, 245, 0.14);
+    box-shadow: inset 3px 0 var(--cyan);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #35e6a0;
+    box-shadow: 0 0 10px rgba(53, 230, 160, 0.6);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 42px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.topbar-label,
+.welcome-label {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin-bottom: 9px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.mode-indicator {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    background: rgba(53, 230, 160, 0.08);
+    border: 1px solid rgba(53, 230, 160, 0.17);
+    border-radius: 30px;
+    color: #69e8b1;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+/* WELCOME */
+
+.welcome-section {
+    padding: 26px 30px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    background: linear-gradient(110deg, rgba(25, 65, 112, 0.5), rgba(35, 37, 88, 0.28));
+    border: 1px solid var(--border);
+}
+
+.welcome-section h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p:last-child {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* PET HERO */
+
+.pet-section {
+    min-height: 300px;
+    padding: 28px 35px;
+    margin-bottom: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(49, 217, 245, 0.18);
+    background:
+        radial-gradient(circle at 75% 50%, rgba(49, 217, 245, 0.12), transparent 35%),
+        linear-gradient(120deg, #112644, #121c3a);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+}
+
+.pet-information {
+    flex: 1;
+    max-width: 430px;
+}
+
+.pet-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.pet-information h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #fff, var(--cyan));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pet-information > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.pet-message {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 16px;
+    background: rgba(49, 217, 245, 0.08);
+    border: 1px solid rgba(49, 217, 245, 0.15);
+    border-radius: 12px;
+    color: #b7eefa;
+    font-size: 11px;
+}
+
+.pet-display {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pet-placeholder {
+    text-align: center;
+    color: var(--muted);
+    animation: float 3s ease-in-out infinite;
+}
+
+.placeholder-icon {
+    font-size: 85px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(49, 217, 245, 0.4));
+}
+
+.pet-placeholder p {
+    font-size: 11px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* SECTION HEADINGS */
+
+.metrics-section,
+.alerts-section {
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.live-label {
+    color: #62e5ad;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* METRICS */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.metric-card {
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: 0.25s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(49, 217, 245, 0.35);
+}
+
+.metric-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.metric-top span:last-child {
+    color: var(--cyan);
+    font-size: 17px;
+}
+
+.metric-card h3 {
+    font-size: 28px;
+    margin: 19px 0 7px;
+}
+
+.metric-card > p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.metric-bar {
+    height: 5px;
+    background: #263751;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.metric-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.metric-status {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+/* ALERTS */
+
+.alert-count {
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.alerts-list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.empty-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.empty-alert span {
+    color: #45e6a4;
+    font-size: 19px;
+}
+
+
+/* ALERT ITEMS */
+
+.alert-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--card);
+    transition: background 0.2s ease;
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-item strong {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.alert-item p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.alert-item small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.alert-system {
+    border-left-color: #ffb84d;
+}
+
+.alert-security {
+    border-left-color: #ff647c;
+}
+
+.alert-prediction {
+    border-left-color: #a36bff;
+}
+
+/* BRAIN */
+
+.brain-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(163, 107, 255, 0.2);
+    border-radius: 15px;
+    background: linear-gradient(100deg, rgba(91, 56, 150, 0.17), var(--card));
+}
+
+.brain-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(163, 107, 255, 0.12);
+    font-size: 26px;
+}
+
+.brain-section h2 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.brain-section p:last-child {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #637a99;
+    font-size: 10px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 35px;
+    }
+
+    .brand > div:last-child,
+    .section-label,
+    .nav-link:not(.active),
+    .nav-link.active {
+        font-size: 0;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .nav-link span {
+        font-size: 19px;
+    }
+
+    .sidebar-footer {
+        justify-content: center;
+        font-size: 0;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .pet-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .pet-display {
+        width: 100%;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .welcome-section h2 {
+        font-size: 19px;
+    }
+
+    .pet-information h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* FATOSA CHARACTER */
+
+.fatosa-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fatosa-float 3s ease-in-out infinite;
+}
+
+.fatosa-container img {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    filter: drop-shadow(0 0 25px rgba(49, 217, 245, 0.25));
+}
+
+@keyframes fatosa-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* ==========================================
+   FATOSA - INLINE SVG
+========================================== */
+
+.fatosa-container svg {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 25px rgba(49, 217, 245, 0.25));
+}
+
+/* Smooth expression transitions */
+#fatosa-character #left-eye,
+#fatosa-character #right-eye,
+#fatosa-character #left-brow,
+#fatosa-character #right-brow,
+#fatosa-character #smile,
+#fatosa-character #mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* HAPPY */
+#fatosa-character.mood-happy #smile {
+    filter: drop-shadow(0 0 5px #31d9f5);
+}
+
+/* TIRED */
+#fatosa-character.mood-tired #left-eye,
+#fatosa-character.mood-tired #right-eye {
+    transform: scaleY(0.45);
+}
+
+/* HUNGRY */
+#fatosa-character.mood-hungry #left-eye,
+#fatosa-character.mood-hungry #right-eye {
+    transform: scale(1.12);
+}
+
+#fatosa-character.mood-hungry #mouth {
+    transform: translateY(5px) scale(0.9);
+}
+
+/* FEVERISH */
+#fatosa-character.mood-feverish #cheeks {
+    filter: sepia(1) saturate(3) hue-rotate(315deg);
+}
+
+/* SCARED */
+#fatosa-character.mood-scared #left-eye,
+#fatosa-character.mood-scared #right-eye {
+    transform: scale(1.25);
+}
+
+#fatosa-character.mood-scared #left-brow {
+    transform: translateY(-5px) rotate(-10deg);
+}
+
+#fatosa-character.mood-scared #right-brow {
+    transform: translateY(-5px) rotate(10deg);
+}
+
+/* WORRIED */
+#fatosa-character.mood-worried #left-brow {
+    transform: rotate(12deg);
+}
+
+#fatosa-character.mood-worried #right-brow {
+    transform: rotate(-12deg);
+}
+
+/* SLEEPING */
+#fatosa-character.mood-sleeping #left-eye,
+#fatosa-character.mood-sleeping #right-eye {
+    transform: scaleY(0.08);
+}
+
+#fatosa-character.mood-sleeping #smile {
+    opacity: 0.5;
+}
+
+
+/* ==========================================
+   FATOSA - IMPROVED EYE EXPRESSIONS
+========================================== */
+
+#fatosa-character #eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s ease;
+}
+
+/* Tired: sleepy eyes */
+#fatosa-character.mood-tired #eyes {
+    transform: scaleY(0.45);
+}
+
+/* Sleeping: completely closed eyes */
+#fatosa-character.mood-sleeping #eyes {
+    transform: scaleY(0.08);
+}
+
+/* Scared: wide open eyes */
+#fatosa-character.mood-scared #eyes {
+    transform: scale(1.2);
+}
+
+
+/* ==========================================
+   FATOSA MOOD LAB
+========================================== */
+
+.mood-test-section {
+    width: 100%;
+    margin: 30px 0;
+    padding: 25px;
+    background: rgba(12, 29, 58, 0.85);
+    border: 1px solid rgba(49, 217, 245, 0.25);
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+.mood-test-section > p {
+    color: #a9c5dc;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.mood-test-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.mood-test-btn {
+    padding: 11px 20px;
+    border: 1px solid rgba(49, 217, 245, 0.4);
+    border-radius: 10px;
+    background: rgba(49, 217, 245, 0.08);
+    color: #e8faff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mood-test-btn:hover {
+    background: rgba(49, 217, 245, 0.2);
+    border-color: #31d9f5;
+    box-shadow: 0 0 15px rgba(49, 217, 245, 0.2);
+    transform: translateY(-2px);
+}
+
+#automatic-mood-btn {
+    background: rgba(49, 217, 245, 0.16);
+    border-color: #31d9f5;
+}
+
+@media (max-width: 600px) {
+    .mood-test-section {
+        padding: 18px;
+    }
+
+    .mood-test-buttons {
+        gap: 8px;
+    }
+
+    .mood-test-btn {
+        padding: 10px 14px;
+    }
+}
