@@ -1,0 +1,216 @@
+
+# SysPet – Fatosa
+
+## 1. Project Overview
+
+SysPet is a Docker-based system monitoring project with an intelligent virtual pet named Fatosa.
+
+Fatosa is an original robot red panda that reacts to the computer's health, system activity, predictions, and security events.
+
+The project collects system metrics, analyzes historical data, predicts possible problems, and displays the results through a web dashboard.
+
+## 2. Team Members
+
+- Nejar
+- Ahmed Hisham
+- Nada Khaled
+- Youssef Mahmoud
+
+## 3. Project Architecture
+
+SysPet consists of four main components:
+
+### A. Collector (Senses)
+
+- Collects CPU usage.
+- Monitors RAM and swap usage.
+- Monitors disk usage.
+- Collects network received and transmitted bytes.
+- Reads system load averages.
+- Counts zombie processes.
+- Saves collected readings in a CSV log file.
+
+### B. Brain
+
+- Analyzes historical system metrics.
+- Uses Bash and AWK.
+- Calculates averages and trends.
+- Predicts possible system problems within the next 30 minutes.
+- Generates a JSON prediction with an explanation.
+
+### C. Web Interface (Face)
+
+- Displays the Fatosa character using an editable SVG.
+- Shows live system metrics.
+- Displays Fatosa's moods.
+- Provides monitoring and reports pages.
+- Includes a Mood Lab for automatic and manual mood testing.
+- Displays achievements and statistics.
+
+### D. Guard Dog (Security)
+
+- Checks listening network ports.
+- Reviews failed login attempts.
+- Reviews high-CPU processes.
+- Checks file integrity using SHA-256.
+- Generates security reports.
+
+## 4. Fatosa – The Seven Moods
+
+Fatosa has seven moods:
+
+| Mood | Meaning |
+|---|---|
+| Happy | System metrics are within normal thresholds. |
+| Tired | CPU usage reaches the warning threshold. |
+| Hungry | Disk usage reaches the warning threshold. |
+| Feverish | Zombie process count reaches the selected threshold. |
+| Scared | A security event is detected. |
+| Worried | The Brain predicts a possible system problem. |
+| Sleeping | CPU activity remains low for several minutes. |
+
+The mood system uses real monitoring data in Live Mode.
+Auto and Manual Test Modes are separate demonstration modes.
+
+## 5. ASCII Art Faces
+
+The seven ASCII faces are documented in:
+
+`faces/ascii-faces.txt`
+
+### Drawing Contributions
+
+| Team Member | Faces |
+|---|---|
+| Nejar | Scared |
+| Ahmed Hisham | Tired, Sleeping |
+| Nada Khaled | Hungry, Feverish |
+| Youssef Mahmoud | Happy, Worried |
+
+## 6. System Architecture and Technologies
+
+- Ubuntu Linux
+- Bash
+- AWK
+- HTML
+- CSS
+- JavaScript
+- Node.js 20
+- Docker
+- Docker Compose
+- JSON and CSV
+
+## 7. Docker Services
+
+The project runs using three Docker Compose services:
+
+| Service | Responsibility |
+|---|---|
+| collector | Collects system metrics. |
+| brain | Analyzes metrics and predicts system conditions. |
+| web | Runs the web dashboard and APIs. |
+
+Security configuration includes:
+
+- Non-root container users.
+- Read-only container root filesystems.
+- Temporary writable `/tmp` directories.
+- Read-only access to monitoring data where required.
+
+## 8. Installation and Running
+
+### Requirements
+
+- Ubuntu Linux
+- Docker
+- Docker Compose
+
+### Start SysPet
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Nejar-Medhat/SysPet.git
+cd SysPet
+```
+
+Build and start the services:
+
+```bash
+sudo docker compose up -d --build
+```
+
+Check the services:
+
+```bash
+sudo docker compose ps
+```
+
+Open the dashboard in a browser:
+
+`http://localhost:3000`
+
+### Stop SysPet
+
+```bash
+sudo docker compose down
+```
+
+## 9. API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| `/api/health` | Checks web server status. |
+| `/api/metrics` | Returns the latest system metrics. |
+| `/api/prediction` | Returns the Brain prediction. |
+| `/api/report` | Generates the system report. |
+| `/api/security` | Returns the latest security report. |
+| `/api/security/scan` | Runs a security scan. |
+| `/api/alerts` | Reads and manages alerts. |
+| `/alerts.log` | Provides access to the alerts log. |
+
+## 10. Monitoring and Reports
+
+The Collector stores system readings in:
+
+`collector/system.log`
+
+The log contains:
+
+- Timestamp
+- CPU usage
+- RAM usage
+- Disk usage
+- Network RX and TX bytes
+- Load averages
+- Zombie process count
+- Swap usage percentage
+
+The Brain stores its latest prediction in:
+
+`brain/prediction.json`
+
+The Web Interface provides monitoring and report pages.
+
+## 11. Bonus Features
+
+Selected bonus features include:
+
+- Pet memory
+- Sound effects
+- Time-based reactions
+- Notifications
+- System statistics
+- Achievements
+
+## 12. Temperature Monitoring Limitation
+
+The project runs inside a virtual machine where CPU temperature sensors are not available.
+
+Therefore, zombie process count is used as an additional VM-specific monitoring metric instead of reporting unavailable temperature readings.
+
+## 13. Project Repository
+
+GitHub:
+
+https://github.com/Nejar-Medhat/SysPet
