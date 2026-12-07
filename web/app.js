@@ -253,6 +253,94 @@ const moodDetails = {
     }
 };
 
+// ==========================================
+// Bonus: a sound when the mood changes
+// ==========================================
+// No audio file: two short notes from the WebAudio API. Browsers only allow
+// sound after the user has interacted with the page, so the context is
+// created on the first click and stays ready from then on.
+let audioContext = null;
+let lastAnnouncedMood = null;
+
+document.addEventListener("click", function () {
+    try {
+        audioContext = audioContext ||
+            new (window.AudioContext || window.webkitAudioContext)();
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+    } catch (error) {
+        console.error("Could not start audio:", error);
+    }
+}, { once: true });
+
+function playMoodBlip(moodName) {
+    if (!audioContext || audioContext.state !== "running") return;
+
+    try {
+        const tones = {
+            Happy: [523.25, 659.25],
+            Tired: [392.00, 329.63],
+            Hungry: [440.00, 349.23],
+            Feverish: [587.33, 523.25],
+            Scared: [392.00, 261.63],
+            Worried: [493.88, 440.00],
+            Sleeping: [329.63, 261.63]
+        };
+
+        const notes = tones[moodName] || [440, 440];
+        const start = audioContext.currentTime;
+
+        notes.forEach(function (frequency, index) {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            const at = start + index * 0.12;
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
+            gain.gain.setValueAtTime(0.0001, at);
+            gain.gain.exponentialRampToValueAtTime(0.07, at + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.18);
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+            oscillator.start(at);
+            oscillator.stop(at + 0.2);
+        });
+    } catch (error) {
+        console.error("Could not play the mood sound:", error);
+    }
+}
+
+function announceMoodChange(moodName) {
+    const previous = lastAnnouncedMood;
+    lastAnnouncedMood = moodName;
+
+    // The first reading after a page load is not a change.
+    if (previous === null || previous === moodName) return;
+
+    playMoodBlip(moodName);
+}
+
+// ==========================================
+// Bonus: the pet reacts to the time of day
+// ==========================================
+function timeOfDayLine() {
+    const hour = new Date().getHours();
+
+    if (hour < 6) return "It's late and I'm sleepy.";
+    if (hour < 12) return "Good morning. I'm awake and watching.";
+    if (hour < 18) return "Good afternoon. I'm keeping an eye on things.";
+    return "Good evening. I'm still here.";
+}
+
+function showTimeOfDay() {
+    const element = document.getElementById("time-of-day");
+    if (element) {
+        element.textContent = timeOfDayLine();
+    }
+}
+
 function updateMood(metrics) {
     const automaticMood = determineMood(metrics);
     lastAutomaticMood = automaticMood.name;
@@ -274,6 +362,8 @@ function updateMood(metrics) {
     }
 
     setFatosaMood(mood.name);
+    announceMoodChange(mood.name);
+    showTimeOfDay();
 }
 
 // ==========================================

@@ -13,7 +13,7 @@ const moodInformation = {
     },
     feverish: {
         name: "Feverish",
-        description: "System temperature is high. Check the computer's cooling."
+        description: "Zombie processes are piling up. Check for stuck child processes."
     },
     scared: {
         name: "Scared",
