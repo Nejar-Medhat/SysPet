@@ -110,41 +110,47 @@ function updateBar(element, value) {
 // MOOD DETECTION
 // ==========================================
 
+// The added VM metric: zombie processes stand in for CPU temperature,
+// because a virtual machine has no readable thermal sensor.
+const ZOMBIE_FEVER_LIMIT = 3;
+
+// Sleeping needs the CPU to stay quiet for several readings in a row.
+const SLEEPING_CPU_LIMIT = 15;
+const SLEEPING_READINGS = 18;
+
+let recentCpuReadings = [];
+let securityEventActive = false;
+
 function determineMood(metrics) {
     const cpu = Number(metrics.CPU);
     const ram = Number(metrics.RAM);
     const disk = Number(metrics.Disk);
     const zombies = Number(metrics.Zombie_Count);
 
-    if (disk >= 85) {
+    if (securityEventActive) {
         return {
-            name: "Hungry",
-            description: "Your disk space is running low.",
-            message: "I need some free space!"
+            name: "Scared",
+            description: "The Guard Dog reported a security event.",
+            message: "Something unusual is happening!"
         };
     }
 
-    if (cpu >= 50) {
+    if (zombies >= ZOMBIE_FEVER_LIMIT) {
         return {
-            name: "Tired",
-            description: "Your CPU is working very hard.",
-            message: "I'm getting tired. Let me rest!"
+            name: "Feverish",
+            description: "Zombie processes are piling up.",
+            message: "I'm feeling feverish!"
         };
     }
 
-    if (ram >= 80) {
+    if (
+        recentCpuReadings.length >= SLEEPING_READINGS &&
+        recentCpuReadings.every(value => value < SLEEPING_CPU_LIMIT)
+    ) {
         return {
-            name: "Tired",
-            description: "Your memory usage is very high.",
-            message: "My memory is getting full!"
-        };
-    }
-
-    if (zombies > 0) {
-        return {
-            name: "Worried",
-            description: "Zombie processes were detected.",
-            message: "Something needs attention!"
+            name: "Sleeping",
+            description: "The CPU has been quiet for several minutes.",
+            message: "Zzz... wake me when you need me."
         };
     }
 
@@ -467,7 +473,7 @@ function checkSystemAlerts(metrics) {
         {
             key: "zombies",
             value: Number(metrics.Zombie_Count),
-            threshold: 0,
+            threshold: 2,
             title: "Zombie Processes Detected",
             message: value => value + " zombie process(es) detected."
         }
@@ -607,6 +613,14 @@ async function loadMetrics() {
         updateBar(elements.ramBar, metrics.RAM);
         updateBar(elements.diskBar, metrics.Disk);
 
+        const cpuReading = Number(metrics.CPU);
+        if (Number.isFinite(cpuReading)) {
+            recentCpuReadings.push(cpuReading);
+            if (recentCpuReadings.length > SLEEPING_READINGS) {
+                recentCpuReadings.shift();
+            }
+        }
+
         updateMood(metrics);
         checkSystemAlerts(metrics);
 
@@ -704,7 +718,28 @@ async function loadPrediction() {
 // DASHBOARD REFRESH
 // ==========================================
 
+async function refreshSecurityState() {
+    try {
+        const response = await fetch(ALERTS_API, { cache: "no-store" });
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const report = String(data.report || "");
+        const failedLogins = /sshd.*(failed password|authentication failure|invalid user)/i
+            .test(report);
+
+        const integrityWarning =
+            Boolean(data.checks) && data.checks.fileIntegrity === "warning";
+
+        securityEventActive = failedLogins || integrityWarning;
+
+    } catch (error) {
+        console.error("Could not read security state:", error);
+    }
+}
+
 async function refreshDashboard() {
+    await refreshSecurityState();
     await loadMetrics();
     await loadPrediction();
     await checkSecurityAlerts();
