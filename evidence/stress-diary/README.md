@@ -100,3 +100,31 @@ and idleness, not to memory. The collector does record RAM and the Brain uses it
 but no face is attached to it, so there is no mood change to photograph. The
 experiment is documented by its history lines instead. Pushing RAM past 80% would
 need roughly 6 GB more, and it would still not change Fatosa's face.
+
+## Test 3: zombie processes, 2026-12-07 20:05 to 20:07
+
+**What I did.** Started a parent process that forks five children which exit
+straight away while the parent keeps sleeping. The children stay in the process
+table as zombies until the parent exits.
+
+**What the Senses recorded.** The tenth field of `collector/system.log` is the
+zombie count:
+
+```
+2026-12-07 20:06:24,66.50,68.37,59,51758964,2555573,2.93,2.59,2.57,5,20.90
+2026-12-07 20:06:45,69.00,68.47,59,51759590,2555756,2.53,2.52,2.54,5,20.90
+2026-12-07 20:06:50,70.20,68.48,59,51759770,2555756,2.40,2.49,2.54,0,20.90
+```
+
+**Mood:** Feverish, from the first reading that saw five zombies until the parent
+exited.
+
+**Screenshot:** `3-feverish-zombies.png`. The terminal on the left shows the five
+`<defunct>` entries and `nejar@nejar-virtual-machine`; the dashboard on the right
+reads Feverish.
+
+**What this test showed.** Feverish fires at three zombies or more, which is the
+threshold in `config/thresholds.env`. It also showed why the zombie check has to
+sit above Tired: the CPU was around 67 percent for the whole test, so with Tired
+first the face would have said Tired and the zombies would have stayed invisible,
+which is the same mistake that hid Feverish before.

@@ -41,3 +41,4 @@
 {"timestamp":"2026-12-07T17:48:46.000Z","type":"system","title":"Disk Back to Normal","message":"Disk is back to 59%.","key":"system-disk-recovered"}
 {"timestamp":"2026-12-07T17:51:49.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 40.00%.","key":"system-cpu-recovered"}
 {"timestamp":"2026-12-07T17:52:04.000Z","type":"system","title":"CPU High","message":"CPU reached 60.98%, over the 50% threshold.","key":"system-cpu"}
+{"timestamp":"2026-12-07T18:05:30.000Z","type":"system","title":"Zombie Processes High","message":"Zombie Processes reached 5%, over the 3% threshold.","key":"system-zombies"}
