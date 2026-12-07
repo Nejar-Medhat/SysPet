@@ -57,7 +57,7 @@ SysPet consists of four main components:
 - Displays Fatosa's moods.
 - Provides monitoring and reports pages.
 - Includes a Mood Lab for automatic and manual mood testing.
-- Displays achievements and statistics.
+- Displays live system statistics, the current mood, and the last 60 minutes of CPU and RAM.
 
 ### D. Guard Dog (Security)
 
@@ -208,8 +208,8 @@ The Web Interface provides monitoring and report pages.
 
 These are implemented and can be shown in the discussion:
 
-- Achievements page (`web/achievements.html`), with earned and pending achievements.
-- Browser notifications when Fatosa's mood changes, switched on and off in Settings.
+- Achievements page (`web/achievements.html`). The badges are a fixed list written into the page; nothing unlocks from the history yet.
+- Settings page with alert toggles. The toggles are saved, but no browser notification is sent yet.
 - System statistics and an HTML report over the recorded history.
 - A Mood Lab for testing each of the seven moods by hand, without waiting for a real event.
 - Sleeping: the face detects a quiet CPU from the last 18 readings, about 90 seconds.

@@ -12,9 +12,14 @@ let guardScanInProgress = false;
 let lastGuardScanAt = 0;
 
 // Data paths: Docker first, then local Ubuntu paths.
-const LOG_FILE = fs.existsSync("/data/system.log")
-    ? "/data/system.log"
-    : path.resolve(__dirname, "../collector/system.log");
+// Resolved on every read, not once at startup: on a fresh start the data
+// volume can be mounted a moment after the process starts, and a path fixed
+// at startup would point at the wrong file for the life of the container.
+function logFile() {
+    return fs.existsSync("/data/system.log")
+        ? "/data/system.log"
+        : path.resolve(__dirname, "../collector/system.log");
+}
 
 const PREDICTION_FILE = fs.existsSync("/brain/prediction.json")
     ? "/brain/prediction.json"
@@ -33,11 +38,11 @@ const MIME_TYPES = {
 };
 
 function readMetrics() {
-    if (!fs.existsSync(LOG_FILE)) {
+    if (!fs.existsSync(logFile())) {
         return null;
     }
 
-    const content = fs.readFileSync(LOG_FILE, "utf8").trim();
+    const content = fs.readFileSync(logFile(), "utf8").trim();
     const lines = content.split(/\r?\n/);
 
     if (lines.length < 2) {
@@ -105,12 +110,12 @@ function readSecurityReport() {
 
 
 function readHourlyReport() {
-    if (!fs.existsSync(LOG_FILE)) {
+    if (!fs.existsSync(logFile())) {
         return null;
     }
 
     try {
-        const content = fs.readFileSync(LOG_FILE, "utf8").trim();
+        const content = fs.readFileSync(logFile(), "utf8").trim();
         const lines = content.split(/\r?\n/);
 
         if (lines.length < 2) return null;

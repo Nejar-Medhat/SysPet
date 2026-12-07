@@ -1,13 +1,13 @@
 # Bug stories
 
-Screenshots for each story are in `evidence/bug-stories/`.
+Each story is recorded from the log lines and terminal output below. There is no screenshot for these three: each bug only showed in the broken state, and that code no longer exists.
 
 ## 1. The pet got stuck on Scared
 
 **What happened.** The pet showed `(O_O)!` and would not go back to Happy, even
 though nothing suspicious was running on the machine.
 
-**The real error.** [screenshot: `1-scared-lock.png`] The guard dog wrote an
+**The real error.** The guard dog wrote an
 alert on a line that was not a failed login at all.
 
 **What I thought.** I thought the guard dog had caught a real brute-force
@@ -29,7 +29,7 @@ completely.
 the pet showed Tired instead. It never showed `(>_<)` no matter how many zombies
 I made.
 
-**The real error.** [screenshot: `2-feverish-masked.png`] The face kept
+**The real error.** The face kept
 reporting Tired while `Zombie_Count` in the log was clearly over my threshold of
 3.
 
@@ -49,7 +49,7 @@ count wins over Tired.
 **What happened.** I fixed a line in `brain/brain.sh`, saved it, and the pet
 behaved exactly as before.
 
-**The real error.** [screenshot: `3-stale-container.png`] The container kept
+**The real error.** The container kept
 printing the old output, while `git diff` showed my change was definitely saved
 on disk.
 
