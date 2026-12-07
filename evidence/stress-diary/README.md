@@ -33,7 +33,7 @@ Stopped afterwards with `pkill yes`.
 
 **Mood:** Tired.
 
-**Screenshot:** `1-cpu-tired.png`. The terminal on the left shows `nejar@nejar-virtual-machine` running the stress command; the dashboard on the right reads Tired.
+**Screenshot:** `1-cpu-tired.png`. The terminal on the left shows `nejar@nejar-virtual-machine` running the stress command; the dashboard on the right reads Tired. This shot was retaken at 19:43 with a shorter run (`for i in 1 2 3 4; do yes > /dev/null & done; sleep 35`), because the first attempt did not show the hostname; the table above records the 17:18 run.
 
 **What this test found.** The face had no Tired rule at all. A busy CPU only ever
 showed up as the Brain's forecast, and the forecast was overriding the real
@@ -57,7 +57,7 @@ rm -f big.tmp
 | --- | --- | --- |
 | 17:51:27 | 58% | before the test |
 | 17:51:27 | 91% | after the 9 GB file was allocated (25G of 29G used) |
-| 17:51:45 | 91 | the collector's own reading |
+| 17:51:45 | 91% | the collector's own reading |
 
 **Matching history line**
 
@@ -67,7 +67,7 @@ rm -f big.tmp
 
 **Mood:** Hungry.
 
-**Screenshot:** `2-disk-hungry.png`. Same arrangement: the terminal shows the 9 GB file and `df` at 92 percent, and the dashboard reads Hungry.
+**Screenshot:** `2-disk-hungry.png`. Same arrangement: the terminal shows the 9 GB file and `df` at 92 percent, and the dashboard reads Hungry. This shot was retaken at 19:47 at 92 percent; the table above records the 17:51 run at 91 percent.
 
 **What this test found.** My first attempt (2026-11-27, `fallocate -l 50M`) never
 moved the number, because 50 MB is a rounding error on a 29 GB disk. 9 GB was
@@ -101,7 +101,7 @@ but no face is attached to it, so there is no mood change to photograph. The
 experiment is documented by its history lines instead. Pushing RAM past 80% would
 need roughly 6 GB more, and it would still not change Fatosa's face.
 
-## Test 3: zombie processes, 2026-12-07 20:05 to 20:07
+## 4. Zombie processes: 2026-12-07, 20:05 to 20:07
 
 **What I did.** Started a parent process that forks five children which exit
 straight away while the parent keeps sleeping. The children stay in the process

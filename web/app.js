@@ -341,6 +341,44 @@ function showTimeOfDay() {
     }
 }
 
+let asciiFaces = null;
+let asciiFacesLoading = false;
+let asciiFacesFailed = false;
+
+async function loadAsciiFaces() {
+    if (asciiFaces || asciiFacesLoading || asciiFacesFailed) return;
+
+    asciiFacesLoading = true;
+
+    try {
+        const response = await fetch("/api/faces", { cache: "no-store" });
+        if (response.ok) {
+            asciiFaces = await response.json();
+        } else {
+            asciiFacesFailed = true;
+        }
+    } catch (error) {
+        asciiFacesFailed = true;
+        console.error("Could not load the ASCII faces:", error);
+    }
+
+    asciiFacesLoading = false;
+}
+
+function showAsciiFace(moodName) {
+    const element = document.getElementById("ascii-face");
+    if (!element) return;
+
+    if (!asciiFaces) {
+        loadAsciiFaces().then(function () {
+            showAsciiFace(moodName);
+        });
+        return;
+    }
+
+    element.textContent = asciiFaces[String(moodName).toUpperCase()] || "";
+}
+
 function checkDataFreshness(metrics) {
     const age = Number(metrics.data_age_seconds);
 
@@ -382,6 +420,7 @@ function updateMood(metrics) {
     setFatosaMood(mood.name);
     announceMoodChange(mood.name);
     showTimeOfDay();
+    showAsciiFace(mood.name);
     checkDataFreshness(metrics);
 }
 

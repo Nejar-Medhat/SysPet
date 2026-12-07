@@ -58,6 +58,7 @@ services:
       - ./web:/app
       - ./collector:/data:ro
       - ./brain:/brain:ro
+      - ./faces:/faces:ro
       - ./guard/reports:/guard-reports:ro
       - ./guard/socket:/run/syspet-guard:ro
     depends_on:

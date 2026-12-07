@@ -39,6 +39,57 @@ const MIME_TYPES = {
     ".svg": "image/svg+xml"
 };
 
+function facesFile() {
+    return fs.existsSync("/faces/ascii-faces.txt")
+        ? "/faces/ascii-faces.txt"
+        : path.resolve(__dirname, "../faces/ascii-faces.txt");
+}
+
+// The ASCII faces live in one file so the documentation and the dashboard
+// cannot drift apart. Parse it into { MOOD: face }.
+function readFaces() {
+    const filePath = facesFile();
+
+    if (!fs.existsSync(filePath)) {
+        return {};
+    }
+
+    const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+    const faces = {};
+    let current = null;
+    let buffer = [];
+
+    function flush() {
+        if (current) {
+            while (buffer.length && buffer[buffer.length - 1].trim() === "") {
+                buffer.pop();
+            }
+            while (buffer.length && buffer[0].trim() === "") {
+                buffer.shift();
+            }
+            faces[current] = buffer.join("\n");
+        }
+        buffer = [];
+    }
+
+    lines.forEach(function (line) {
+        const heading = line.match(/^\d+\.\s*([A-Za-z]+)\s*$/);
+
+        if (heading) {
+            flush();
+            current = heading[1].toUpperCase();
+            return;
+        }
+
+        if (current && !/^Drawn by:/i.test(line)) {
+            buffer.push(line);
+        }
+    });
+
+    flush();
+    return faces;
+}
+
 function fileAgeSeconds(filePath) {
     try {
         if (!fs.existsSync(filePath)) {
@@ -491,6 +542,10 @@ const server = http.createServer(function (request, response) {
         return sendJSON(response, Object.assign({}, metrics, {
             data_age_seconds: fileAgeSeconds(logFile())
         }));
+    }
+
+    if (requestURL.pathname === "/api/faces") {
+        return sendJSON(response, readFaces());
     }
 
     if (requestURL.pathname === "/api/thresholds") {

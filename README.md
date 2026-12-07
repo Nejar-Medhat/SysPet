@@ -212,7 +212,7 @@ These are implemented and can be shown in the discussion:
 - Settings page with alert toggles. The toggles are saved, but no browser notification is sent yet.
 - System statistics and an HTML report over the recorded history.
 - A Mood Lab for testing each of the seven moods by hand, without waiting for a real event.
-- Sleeping: the face detects a quiet CPU from the last 18 readings, about 90 seconds.
+- Sleeping: the face detects a quiet CPU from the last 18 dashboard readings. The dashboard polls every 10 seconds by default (5 if you change it in Settings), so that is about 3 minutes of quiet, and the count starts again whenever the page is reloaded.
 
 ## 12. Temperature Monitoring Limitation
 

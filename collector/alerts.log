@@ -45,3 +45,5 @@
 {"timestamp":"2026-12-07T18:14:10.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 3.00%.","key":"system-cpu-recovered"}
 {"timestamp":"2026-12-07T18:20:20.000Z","type":"system","title":"CPU High","message":"CPU reached 94.58%, over the 50% threshold.","key":"system-cpu"}
 {"timestamp":"2026-12-07T18:30:05.000Z","type":"system","title":"CPU High","message":"CPU reached 56.93%, over the 50% threshold.","key":"system-cpu"}
+{"timestamp":"2026-12-07T18:40:38.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 4.46%.","key":"system-cpu-recovered"}
+{"timestamp":"2026-12-07T18:49:24.000Z","type":"system","title":"CPU High","message":"CPU reached 73.40%, over the 50% threshold.","key":"system-cpu"}
