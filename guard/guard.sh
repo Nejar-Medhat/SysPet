@@ -42,7 +42,10 @@ if [ ! -f "$AUTH_LOG" ]; then
 elif [ ! -r "$AUTH_LOG" ]; then
     echo "Authentication log exists but permission is denied."
 else
-    FAILED_LOGINS=$(grep -iE "failed password|authentication failure|invalid user" "$AUTH_LOG" | tail -n 10)
+    # Only real sshd failures count. A mistyped sudo password writes
+    # "authentication failure" to auth.log too, and that is not a login
+    # attempt against the machine, so the pattern is narrowed to sshd.
+    FAILED_LOGINS=$(grep -iE "sshd.*(failed password|invalid user)" "$AUTH_LOG" | tail -n 10)
 
     if [ -z "$FAILED_LOGINS" ]; then
         echo "No matching failed login records found."

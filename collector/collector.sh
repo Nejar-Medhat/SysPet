@@ -11,7 +11,13 @@ HOST_PROC="/host/proc"
 HOST_SYS="/host/sys"
 HOST_ROOT="/host/project"
 
-NETWORK_INTERFACE="ens33"
+# The interface name is different on every machine (ens33, enp0s3, eth0,
+# wlan0...). Pick the first real one instead of hardcoding it, and say which.
+if [ -z "$NETWORK_INTERFACE" ]; then
+    NETWORK_INTERFACE=$(ls "$HOST_SYS/class/net" 2>/dev/null | grep -v '^lo$' | head -n 1)
+fi
+[ -n "$NETWORK_INTERFACE" ] || NETWORK_INTERFACE="lo"
+echo "Senses: watching network interface $NETWORK_INTERFACE"
 
 # Thresholds. The Senses watch these themselves, so an alert does not need
 # a browser open to be raised.
@@ -201,5 +207,5 @@ do
 
     echo "$TIMESTAMP,$CPU_USAGE,$RAM_USAGE,$DISK_USAGE,$NETWORK_RX,$NETWORK_TX,$LOAD_1,$LOAD_5,$LOAD_15,$ZOMBIE_COUNT,$SWAP_USAGE" >> "$LOG_FILE"
 
-    sleep 4
+    sleep "${COLLECT_INTERVAL:-4}"
 done

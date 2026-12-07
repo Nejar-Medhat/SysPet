@@ -236,7 +236,7 @@ const moodDetails = {
         message: "I need some free space!"
     },
     Feverish: {
-        description: "System temperature needs attention.",
+        description: "Zombie processes are piling up.",
         message: "I'm feeling a little hot!"
     },
     Scared: {
@@ -524,7 +524,7 @@ async function checkSecurityAlerts() {
         const failedRecords = failedSection
             .split("\n")
             .filter(line =>
-                /failed password|authentication failure|invalid user/i.test(line)
+                /sshd.*(failed password|invalid user)/i.test(line)
             );
 
         if (failedRecords.length > 0) {
