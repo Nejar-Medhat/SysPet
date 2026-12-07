@@ -33,7 +33,7 @@ Stopped afterwards with `pkill yes`.
 
 **Mood:** Tired.
 
-**Screenshot:** `1-cpu-tired.png`, taken at 18:52 from inside the VM. The dashboard reads Tired while the log line above it shows 100.00 CPU.
+**Screenshot:** `1-cpu-tired.png`. The terminal on the left shows `nejar@nejar-virtual-machine` running the stress command; the dashboard on the right reads Tired.
 
 **What this test found.** The face had no Tired rule at all. A busy CPU only ever
 showed up as the Brain's forecast, and the forecast was overriding the real
@@ -67,7 +67,7 @@ rm -f big.tmp
 
 **Mood:** Hungry.
 
-**Screenshot:** `2-disk-hungry.png`, taken the same way. The dashboard reads Hungry with the disk at 92 percent, matching the 91 in the log line above.
+**Screenshot:** `2-disk-hungry.png`. Same arrangement: the terminal shows the 9 GB file and `df` at 92 percent, and the dashboard reads Hungry.
 
 **What this test found.** My first attempt (2026-11-27, `fallocate -l 50M`) never
 moved the number, because 50 MB is a rounding error on a 29 GB disk. 9 GB was
