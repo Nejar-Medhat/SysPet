@@ -25,9 +25,12 @@ CPU_THRESHOLD=${CPU_THRESHOLD:-50}
 RAM_THRESHOLD=${RAM_THRESHOLD:-80}
 DISK_THRESHOLD=${DISK_THRESHOLD:-85}
 ZOMBIE_THRESHOLD=${ZOMBIE_THRESHOLD:-3}
+HYSTERESIS_SAMPLES=${HYSTERESIS_SAMPLES:-3}
+HYSTERESIS_MARGIN=${HYSTERESIS_MARGIN:-5}
 ALERTS_FILE="$(dirname "$0")/alerts.log"
 
 declare -A HIGH_STATE
+declare -A HIGH_COUNT
 
 log_alert() {
     printf '{"timestamp":"%s","type":"system","title":"%s","message":"%s","key":"%s"}\n' \
@@ -36,14 +39,28 @@ log_alert() {
 
 check_threshold() {
     local key="$1" label="$2" value="$3" threshold="$4"
+    local clear_at count
+
+    # Hysteresis: a metric has to stay over its threshold for a few readings
+    # before it counts as high, and has to fall a margin below it before it
+    # counts as recovered, so the alert does not flap on every wobble.
+    clear_at=$(awk -v t="$threshold" -v m="$HYSTERESIS_MARGIN" \
+        'BEGIN { v = t - m; if (v < 0) v = 0; printf "%.2f", v }')
+
     if awk -v v="$value" -v t="$threshold" 'BEGIN { exit !(v >= t) }'; then
-        if [ "${HIGH_STATE[$key]:-0}" = "0" ]; then
+        count=$(( ${HIGH_COUNT[$key]:-0} + 1 ))
+        HIGH_COUNT[$key]=$count
+        if [ "$count" -ge "$HYSTERESIS_SAMPLES" ] && [ "${HIGH_STATE[$key]:-0}" = "0" ]; then
             HIGH_STATE[$key]=1
             log_alert "$key" "$label High" "$label reached ${value}%, over the ${threshold}% threshold."
         fi
-    elif [ "${HIGH_STATE[$key]:-0}" = "1" ]; then
-        HIGH_STATE[$key]=0
-        log_alert "$key-recovered" "$label Back to Normal" "$label is back to ${value}%."
+    else
+        HIGH_COUNT[$key]=0
+        if [ "${HIGH_STATE[$key]:-0}" = "1" ] &&
+           awk -v v="$value" -v c="$clear_at" 'BEGIN { exit !(v < c) }'; then
+            HIGH_STATE[$key]=0
+            log_alert "$key-recovered" "$label Back to Normal" "$label is back to ${value}%."
+        fi
     fi
 }
 
