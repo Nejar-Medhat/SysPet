@@ -25,9 +25,11 @@ const PREDICTION_FILE = fs.existsSync("/brain/prediction.json")
     ? "/brain/prediction.json"
     : path.resolve(__dirname, "../brain/prediction.json");
 
-const SECURITY_REPORT_FILE = fs.existsSync("/guard-reports/latest-report.txt")
-    ? "/guard-reports/latest-report.txt"
-    : path.resolve(__dirname, "../guard/reports/latest-report.txt");
+function securityReportFile() {
+    return fs.existsSync("/guard-reports/latest-report.txt")
+        ? "/guard-reports/latest-report.txt"
+        : path.resolve(__dirname, "../guard/reports/latest-report.txt");
+}
 
 const MIME_TYPES = {
     ".html": "text/html",
@@ -79,13 +81,13 @@ function readPrediction() {
 }
 
 function readSecurityReport() {
-    if (!fs.existsSync(SECURITY_REPORT_FILE)) {
+    if (!fs.existsSync(securityReportFile())) {
         return null;
     }
 
     try {
-        const report = fs.readFileSync(SECURITY_REPORT_FILE, "utf8");
-        const fileInfo = fs.statSync(SECURITY_REPORT_FILE);
+        const report = fs.readFileSync(securityReportFile(), "utf8");
+        const fileInfo = fs.statSync(securityReportFile());
 
         return {
             status: "available",

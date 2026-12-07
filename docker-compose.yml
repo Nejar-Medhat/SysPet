@@ -59,7 +59,7 @@ services:
       - ./collector:/data:ro
       - ./brain:/brain:ro
       - ./guard/reports:/guard-reports:ro
-      - /home/nejar/.local/share/syspet-guard:/run/syspet-guard:ro
+      - ${HOME}/.local/share/syspet-guard:/run/syspet-guard:ro
     depends_on:
       - collector
       - brain

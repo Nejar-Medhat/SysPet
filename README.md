@@ -225,3 +225,18 @@ Therefore, zombie process count is used as an additional VM-specific monitoring 
 GitHub:
 
 https://github.com/Nejar-Medhat/SysPet
+
+## Security scan
+
+The Guard Dog runs as a small service on the host rather than inside Docker,
+because it reads the host's own security state. The web container reaches it
+through the socket directory that `docker-compose.yml` mounts at
+`/run/syspet-guard`.
+
+Start it once before using the Scan button:
+
+    nohup python3 guard/guard_service.py > guard/reports/guard.log 2>&1 &
+
+Without it the Scan button answers 503 and Fatosa cannot become Scared. If you
+only want the report in the terminal, `bash guard/guard.sh` runs the same checks
+once.
