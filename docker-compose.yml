@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     image: syspet-collector:latest
     container_name: syspet-collector
-    user: "1000:1000"
+    user: "${UID:-1000}:${GID:-1000}"
     read_only: true
     tmpfs:
       - /tmp
@@ -27,7 +27,7 @@ services:
       dockerfile: Dockerfile
     image: syspet-brain:latest
     container_name: syspet-brain
-    user: "1000:1000"
+    user: "${UID:-1000}:${GID:-1000}"
     read_only: true
     tmpfs:
       - /tmp
@@ -59,7 +59,7 @@ services:
       - ./collector:/data:ro
       - ./brain:/brain:ro
       - ./guard/reports:/guard-reports:ro
-      - ${HOME}/.local/share/syspet-guard:/run/syspet-guard:ro
+      - ./guard/socket:/run/syspet-guard:ro
     depends_on:
       - collector
       - brain

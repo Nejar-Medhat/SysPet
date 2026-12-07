@@ -12,7 +12,10 @@ __pycache__/
 # Runtime logs and generated data
 collector/system.log
 brain/prediction.json
-guard/reports/latest-report.txt
+guard/reports/*
+!guard/reports/.gitkeep
+guard/socket/*
+!guard/socket/.gitkeep
 
 # Environment secrets
 .env
