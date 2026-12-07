@@ -19,3 +19,9 @@ guard/reports/latest-report.txt
 .env.*
 !.env.example
 web/alerts.log
+
+# Guard Dog runtime files
+guard/run/*
+!guard/run/.gitkeep
+guard/reports/*
+!guard/reports/.gitkeep

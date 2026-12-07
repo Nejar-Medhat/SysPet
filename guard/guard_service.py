@@ -15,7 +15,7 @@ GUARD_SCRIPT = PROJECT_DIR / "guard" / "guard.sh"
 REPORT_DIR = PROJECT_DIR / "guard" / "reports"
 REPORT_FILE = REPORT_DIR / "latest-report.txt"
 
-SOCKET_DIR = Path.home() / ".local" / "share" / "syspet-guard"
+SOCKET_DIR = PROJECT_DIR / "guard" / "run"
 SOCKET_FILE = SOCKET_DIR / "guard.sock"
 
 scan_lock = Lock()

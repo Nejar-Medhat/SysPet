@@ -11,7 +11,14 @@ HOST_PROC="/host/proc"
 HOST_SYS="/host/sys"
 HOST_ROOT="/host/project"
 
-NETWORK_INTERFACE="ens33"
+# Use NETWORK_INTERFACE from the environment if it is set, otherwise take the
+# interface that carries the host default route.
+if [ -z "$NETWORK_INTERFACE" ]; then
+    NETWORK_INTERFACE=$(awk 'NR > 1 && $2 == "00000000" { print $1; exit }' "$HOST_PROC/net/route" 2>/dev/null)
+fi
+if [ -z "$NETWORK_INTERFACE" ]; then
+    NETWORK_INTERFACE=$(ls "$HOST_SYS/class/net" 2>/dev/null | grep -v '^lo$' | head -n 1)
+fi
 
 # CPU Usage
 get_cpu_usage() {
