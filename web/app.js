@@ -341,6 +341,24 @@ function showTimeOfDay() {
     }
 }
 
+function checkDataFreshness(metrics) {
+    const age = Number(metrics.data_age_seconds);
+
+    if (!isFinite(age)) return;
+
+    if (age > 60) {
+        addAlert(
+            "system",
+            "The Senses stopped writing",
+            "The last reading is " + Math.round(age) +
+                " seconds old, so the collector may have stopped.",
+            "system-stale-data"
+        );
+    } else {
+        activeAlertKeys.delete("system-stale-data");
+    }
+}
+
 function updateMood(metrics) {
     const automaticMood = determineMood(metrics);
     lastAutomaticMood = automaticMood.name;
@@ -364,6 +382,7 @@ function updateMood(metrics) {
     setFatosaMood(mood.name);
     announceMoodChange(mood.name);
     showTimeOfDay();
+    checkDataFreshness(metrics);
 }
 
 // ==========================================

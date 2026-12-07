@@ -39,6 +39,17 @@ const MIME_TYPES = {
     ".svg": "image/svg+xml"
 };
 
+function fileAgeSeconds(filePath) {
+    try {
+        if (!fs.existsSync(filePath)) {
+            return null;
+        }
+        return Math.round((Date.now() - fs.statSync(filePath).mtimeMs) / 1000);
+    } catch (error) {
+        return null;
+    }
+}
+
 function readMetrics() {
     if (!fs.existsSync(logFile())) {
         return null;
@@ -477,7 +488,9 @@ const server = http.createServer(function (request, response) {
             }, 503);
         }
 
-        return sendJSON(response, metrics);
+        return sendJSON(response, Object.assign({}, metrics, {
+            data_age_seconds: fileAgeSeconds(logFile())
+        }));
     }
 
     if (requestURL.pathname === "/api/thresholds") {
@@ -493,7 +506,9 @@ const server = http.createServer(function (request, response) {
             }, 503);
         }
 
-        return sendJSON(response, prediction);
+        return sendJSON(response, Object.assign({}, prediction, {
+            prediction_age_seconds: fileAgeSeconds(PREDICTION_FILE)
+        }));
     }
 
     if (requestURL.pathname === "/api/report") {
