@@ -18,3 +18,4 @@
 {"timestamp":"2026-12-07T16:01:22.000Z","type":"system","title":"Disk Back to Normal","message":"Disk is back to 58%.","key":"system-disk-recovered"}
 {"timestamp":"2026-12-07T16:07:34.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 41.48%.","key":"system-cpu-recovered"}
 {"timestamp":"2026-12-07T16:07:49.000Z","type":"system","title":"CPU High","message":"CPU reached 64.32%, over the 50% threshold.","key":"system-cpu"}
+{"timestamp":"2026-12-07T16:26:58.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 36.18%.","key":"system-cpu-recovered"}

@@ -171,6 +171,16 @@ function readHourlyReport() {
             startTime: first.Timestamp,
             endTime: last.Timestamp,
             sampleCount: recent.length,
+            series: recent
+                .filter(
+                    (row, index) =>
+                        index % Math.max(1, Math.ceil(recent.length / 60)) === 0
+                )
+                .map((row) => ({
+                    t: row.Timestamp,
+                    cpu: Number(row.CPU),
+                    ram: Number(row.RAM)
+                })),
             metrics: {
                 cpuAverage: Number(average(cpu).toFixed(2)),
                 cpuMaximum: Number(Math.max(...cpu).toFixed(2)),
