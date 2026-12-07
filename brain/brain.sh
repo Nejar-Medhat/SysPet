@@ -99,14 +99,16 @@ while true; do
             exit
         }
 
-        printf "%.2f %.2f %.2f %.2f %.2f %d %.2f\n", \
+        printf "%.2f %.2f %.2f %.2f %.2f %d %.2f %.2f %.2f\n", \
             cpu_sum / count, \
             ram_sum / count, \
             disk_sum / count, \
             last_cpu - first_cpu, \
             last_ram - first_ram, \
             count, \
-            (last_timestamp - first_timestamp) / 60
+            (last_timestamp - first_timestamp) / 60, \
+            last_cpu, \
+            last_ram
     }' "$LOG_FILE")
 
     if [ -z "$RESULT" ]; then
@@ -123,14 +125,14 @@ while true; do
         continue
     fi
 
-    if ! [[ "$RESULT" =~ ^[0-9.]+[[:space:]]+[0-9.]+[[:space:]]+[0-9.]+[[:space:]]+-?[0-9.]+[[:space:]]+-?[0-9.]+[[:space:]]+[0-9]+[[:space:]]+[0-9.]+$ ]]; then
+    if ! [[ "$RESULT" =~ ^[0-9.]+[[:space:]]+[0-9.]+[[:space:]]+[0-9.]+[[:space:]]+-?[0-9.]+[[:space:]]+-?[0-9.]+[[:space:]]+[0-9]+[[:space:]]+[0-9.]+[[:space:]]+[0-9.]+[[:space:]]+[0-9.]+$ ]]; then
         echo "ERROR: Invalid analysis result: $RESULT"
         echo "Prediction was not updated."
         sleep 15
         continue
     fi
 
-    read CPU_AVG RAM_AVG DISK_AVG CPU_CHANGE RAM_CHANGE READING_COUNT ANALYSIS_WINDOW_MINUTES <<< "$RESULT"
+    read CPU_AVG RAM_AVG DISK_AVG CPU_CHANGE RAM_CHANGE READING_COUNT ANALYSIS_WINDOW_MINUTES LAST_CPU LAST_RAM <<< "$RESULT"
 
     echo "Historical Readings: $READING_COUNT"
     echo "CPU Average: $CPU_AVG%"
@@ -139,32 +141,32 @@ while true; do
     echo "CPU Trend: $CPU_CHANGE"
     echo "RAM Trend: $RAM_CHANGE"
 
+    CPU_SLOPE=$(awk -v c="$CPU_CHANGE" -v m="$ANALYSIS_WINDOW_MINUTES" 'BEGIN { if (m > 0) printf "%.2f", c / m; else printf "0.00" }')
+    RAM_SLOPE=$(awk -v c="$RAM_CHANGE" -v m="$ANALYSIS_WINDOW_MINUTES" 'BEGIN { if (m > 0) printf "%.2f", c / m; else printf "0.00" }')
+    CPU_NEXT=$(awk -v now="$LAST_CPU" -v s="$CPU_SLOPE" 'BEGIN { v = now + s * 30; if (v < 0) v = 0; if (v > 100) v = 100; printf "%.2f", v }')
+    RAM_NEXT=$(awk -v now="$LAST_RAM" -v s="$RAM_SLOPE" 'BEGIN { v = now + s * 30; if (v < 0) v = 0; if (v > 100) v = 100; printf "%.2f", v }')
+
+    echo "CPU now: $LAST_CPU%   trend: $CPU_SLOPE %/min   in 30 min: $CPU_NEXT%"
+    echo "RAM now: $LAST_RAM%   trend: $RAM_SLOPE %/min   in 30 min: $RAM_NEXT%"
+
     PREDICTION="Stable"
-    REASON="System metrics are currently within warning thresholds."
+    REASON="Nothing is over its threshold now, and the trend does not reach one in the next 30 minutes."
 
-    if awk -v disk="$DISK_AVG" -v threshold="$DISK_THRESHOLD" \
-       'BEGIN {exit !(disk >= threshold)}'; then
-
+    if awk -v d="$DISK_AVG" -v t="$DISK_THRESHOLD" 'BEGIN { exit !(d >= t) }'; then
         PREDICTION="Hungry"
-        REASON="Disk usage reached or exceeded 85%."
-
-    elif awk -v cpu="$CPU_AVG" -v threshold="$CPU_THRESHOLD" \
-       'BEGIN {exit !(cpu >= threshold)}'; then
-
+        REASON="Disk is at ${DISK_AVG}%, over the ${DISK_THRESHOLD}% threshold."
+    elif awk -v c="$LAST_CPU" -v t="$CPU_THRESHOLD" 'BEGIN { exit !(c >= t) }'; then
         PREDICTION="Tired"
-        REASON="CPU average reached or exceeded 50%."
-
-    elif awk -v ram="$RAM_AVG" -v threshold="$RAM_THRESHOLD" \
-       'BEGIN {exit !(ram >= threshold)}'; then
-
+        REASON="CPU is at ${LAST_CPU}% right now, over the ${CPU_THRESHOLD}% threshold."
+    elif awk -v r="$LAST_RAM" -v t="$RAM_THRESHOLD" 'BEGIN { exit !(r >= t) }'; then
         PREDICTION="Worried"
-        REASON="RAM average reached or exceeded 80%."
-
-    elif awk -v cpu="$CPU_AVG" -v change="$CPU_CHANGE" \
-       'BEGIN {exit !(cpu >= 40 && change > 0)}'; then
-
+        REASON="RAM is at ${LAST_RAM}%, over the ${RAM_THRESHOLD}% threshold."
+    elif awk -v n="$CPU_NEXT" -v s="$CPU_SLOPE" -v t="$CPU_THRESHOLD" -v w="$ANALYSIS_WINDOW_MINUTES" 'BEGIN { exit !(s > 0 && w >= 5 && n >= t) }'; then
         PREDICTION="Worried"
-        REASON="CPU usage is rising and approaching its warning threshold."
+        REASON="CPU is climbing ${CPU_SLOPE}%/min. On that trend it hits ${CPU_NEXT}% within 30 minutes, past the ${CPU_THRESHOLD}% threshold."
+    elif awk -v n="$RAM_NEXT" -v s="$RAM_SLOPE" -v t="$RAM_THRESHOLD" -v w="$ANALYSIS_WINDOW_MINUTES" 'BEGIN { exit !(s > 0 && w >= 5 && n >= t) }'; then
+        PREDICTION="Worried"
+        REASON="RAM is climbing ${RAM_SLOPE}%/min. On that trend it hits ${RAM_NEXT}% within 30 minutes, past the ${RAM_THRESHOLD}% threshold."
     fi
 
     TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
