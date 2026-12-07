@@ -11,18 +11,11 @@ const GUARD_SCAN_COOLDOWN_MS = 10000;
 let guardScanInProgress = false;
 let lastGuardScanAt = 0;
 
-// Data paths: Docker first, then local Ubuntu paths.
-const LOG_FILE = fs.existsSync("/data/system.log")
-    ? "/data/system.log"
-    : path.resolve(__dirname, "../collector/system.log");
-
-const PREDICTION_FILE = fs.existsSync("/brain/prediction.json")
-    ? "/brain/prediction.json"
-    : path.resolve(__dirname, "../brain/prediction.json");
-
-const SECURITY_REPORT_FILE = fs.existsSync("/guard-reports/latest-report.txt")
-    ? "/guard-reports/latest-report.txt"
-    : path.resolve(__dirname, "../guard/reports/latest-report.txt");
+// Resolve paths on every read, not once at startup.
+function dataPath(d,l){return fs.existsSync(d)?d:path.resolve(__dirname,l);}
+function logFile(){return dataPath("/data/system.log","../collector/system.log");}
+function predictionFile(){return dataPath("/brain/prediction.json","../brain/prediction.json");}
+function securityReportFile(){return dataPath("/guard-reports/latest-report.txt","../guard/reports/latest-report.txt");}
 
 const MIME_TYPES = {
     ".html": "text/html",
@@ -33,11 +26,11 @@ const MIME_TYPES = {
 };
 
 function readMetrics() {
-    if (!fs.existsSync(LOG_FILE)) {
+    if (!fs.existsSync(logFile())) {
         return null;
     }
 
-    const content = fs.readFileSync(LOG_FILE, "utf8").trim();
+    const content = fs.readFileSync(logFile(), "utf8").trim();
     const lines = content.split(/\r?\n/);
 
     if (lines.length < 2) {
@@ -61,12 +54,12 @@ function readMetrics() {
 }
 
 function readPrediction() {
-    if (!fs.existsSync(PREDICTION_FILE)) {
+    if (!fs.existsSync(predictionFile())) {
         return null;
     }
 
     try {
-        return JSON.parse(fs.readFileSync(PREDICTION_FILE, "utf8"));
+        return JSON.parse(fs.readFileSync(predictionFile(), "utf8"));
     } catch (error) {
         console.error("Prediction JSON error:", error.message);
         return null;
@@ -74,13 +67,13 @@ function readPrediction() {
 }
 
 function readSecurityReport() {
-    if (!fs.existsSync(SECURITY_REPORT_FILE)) {
+    if (!fs.existsSync(securityReportFile())) {
         return null;
     }
 
     try {
-        const report = fs.readFileSync(SECURITY_REPORT_FILE, "utf8");
-        const fileInfo = fs.statSync(SECURITY_REPORT_FILE);
+        const report = fs.readFileSync(securityReportFile(), "utf8");
+        const fileInfo = fs.statSync(securityReportFile());
 
         return {
             status: "available",
@@ -105,12 +98,12 @@ function readSecurityReport() {
 
 
 function readHourlyReport() {
-    if (!fs.existsSync(LOG_FILE)) {
+    if (!fs.existsSync(logFile())) {
         return null;
     }
 
     try {
-        const content = fs.readFileSync(LOG_FILE, "utf8").trim();
+        const content = fs.readFileSync(logFile(), "utf8").trim();
         const lines = content.split(/\r?\n/);
 
         if (lines.length < 2) return null;
