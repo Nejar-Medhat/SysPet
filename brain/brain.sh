@@ -15,9 +15,15 @@ fi
 
 OUTPUT_FILE="$SCRIPT_DIR/prediction.json"
 
-CPU_THRESHOLD=50
-RAM_THRESHOLD=80
-DISK_THRESHOLD=85
+# Thresholds come from config/thresholds.env so every component reads one file.
+THRESHOLDS_FILE="${THRESHOLDS_FILE:-/config/thresholds.env}"
+if [ -f "$THRESHOLDS_FILE" ]; then
+    . "$THRESHOLDS_FILE"
+fi
+
+CPU_THRESHOLD=${CPU_THRESHOLD:-50}
+RAM_THRESHOLD=${RAM_THRESHOLD:-80}
+DISK_THRESHOLD=${DISK_THRESHOLD:-85}
 
 WINDOW_SECONDS=1800
 MIN_READINGS=3

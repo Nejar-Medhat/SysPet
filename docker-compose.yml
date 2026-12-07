@@ -14,6 +14,7 @@ services:
       - TZ=Africa/Cairo
     pid: host
     volumes:
+      - ./config:/config:ro
       - ./collector:/app
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
@@ -33,6 +34,7 @@ services:
     environment:
       - TZ=Africa/Cairo
     volumes:
+      - ./config:/config:ro
       - ./brain:/app
       - ./collector:/data:ro
     restart: unless-stopped
@@ -52,6 +54,7 @@ services:
     ports:
       - "3000:3000"
     volumes:
+      - ./config:/config:ro
       - ./web:/app
       - ./collector:/data:ro
       - ./brain:/brain:ro

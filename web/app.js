@@ -112,11 +112,11 @@ function updateBar(element, value) {
 
 // The added VM metric: zombie processes stand in for CPU temperature,
 // because a virtual machine has no readable thermal sensor.
-const ZOMBIE_FEVER_LIMIT = 3;
+let ZOMBIE_FEVER_LIMIT = 3;
 
 // Sleeping needs the CPU to stay quiet for several readings in a row.
-const SLEEPING_CPU_LIMIT = 15;
-const SLEEPING_READINGS = 18;
+let SLEEPING_CPU_LIMIT = 15;
+let SLEEPING_READINGS = 18;
 
 let recentCpuReadings = [];
 let securityEventActive = false;
@@ -684,6 +684,27 @@ async function refreshSecurityState() {
     }
 }
 
+async function loadThresholds() {
+    try {
+        const response = await fetch("/api/thresholds", { cache: "no-store" });
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (Number.isFinite(data.ZOMBIE_THRESHOLD)) {
+            ZOMBIE_FEVER_LIMIT = data.ZOMBIE_THRESHOLD;
+        }
+        if (Number.isFinite(data.SLEEPING_CPU_LIMIT)) {
+            SLEEPING_CPU_LIMIT = data.SLEEPING_CPU_LIMIT;
+        }
+        if (Number.isFinite(data.SLEEPING_READINGS)) {
+            SLEEPING_READINGS = data.SLEEPING_READINGS;
+        }
+    } catch (error) {
+        console.error("Could not read thresholds:", error.message);
+    }
+}
+
 async function refreshDashboard() {
     await refreshSecurityState();
     await loadMetrics();
@@ -698,6 +719,7 @@ async function refreshDashboard() {
 async function startSysPet() {
     await loadAlertHistory();
     await loadFatosa();
+    await loadThresholds();
     await refreshDashboard();
 
     setInterval(refreshDashboard, REFRESH_INTERVAL);

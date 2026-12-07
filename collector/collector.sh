@@ -15,10 +15,16 @@ NETWORK_INTERFACE="ens33"
 
 # Thresholds. The Senses watch these themselves, so an alert does not need
 # a browser open to be raised.
-CPU_THRESHOLD=50
-RAM_THRESHOLD=80
-DISK_THRESHOLD=85
-ZOMBIE_THRESHOLD=3
+# Thresholds come from config/thresholds.env so every component reads one file.
+THRESHOLDS_FILE="${THRESHOLDS_FILE:-/config/thresholds.env}"
+if [ -f "$THRESHOLDS_FILE" ]; then
+    . "$THRESHOLDS_FILE"
+fi
+
+CPU_THRESHOLD=${CPU_THRESHOLD:-50}
+RAM_THRESHOLD=${RAM_THRESHOLD:-80}
+DISK_THRESHOLD=${DISK_THRESHOLD:-85}
+ZOMBIE_THRESHOLD=${ZOMBIE_THRESHOLD:-3}
 ALERTS_FILE="$(dirname "$0")/alerts.log"
 
 declare -A HIGH_STATE

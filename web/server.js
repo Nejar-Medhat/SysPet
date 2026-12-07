@@ -208,6 +208,29 @@ const ALERTS_FILE = path.join(__dirname, "alerts.log");
 // an alert still exists when no browser is open.
 const SENSES_ALERTS_FILE = "/data/alerts.log";
 
+function readThresholds() {
+    const file = "/config/thresholds.env";
+    const thresholds = {};
+
+    if (!fs.existsSync(file)) return thresholds;
+
+    try {
+        fs.readFileSync(file, "utf8")
+            .split(/\r?\n/)
+            .filter(line => line && !line.trim().startsWith("#"))
+            .forEach(line => {
+                const [key, value] = line.split("=");
+                if (key && value !== undefined) {
+                    thresholds[key.trim()] = Number(value.trim());
+                }
+            });
+    } catch (error) {
+        console.error("Thresholds read error:", error.message);
+    }
+
+    return thresholds;
+}
+
 function readAlertLines(file) {
     if (!fs.existsSync(file)) return [];
 
@@ -438,6 +461,10 @@ const server = http.createServer(function (request, response) {
         }
 
         return sendJSON(response, metrics);
+    }
+
+    if (requestURL.pathname === "/api/thresholds") {
+        return sendJSON(response, readThresholds());
     }
 
     if (requestURL.pathname === "/api/prediction") {
