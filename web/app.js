@@ -117,6 +117,8 @@ let ZOMBIE_FEVER_LIMIT = 3;
 // Sleeping needs the CPU to stay quiet for several readings in a row.
 let SLEEPING_CPU_LIMIT = 15;
 let SLEEPING_READINGS = 18;
+let CPU_TIRED_LIMIT = 50;
+let DISK_HUNGRY_LIMIT = 85;
 
 let recentCpuReadings = [];
 let securityEventActive = false;
@@ -140,6 +142,26 @@ function determineMood(metrics) {
             name: "Feverish",
             description: "Zombie processes are piling up.",
             message: "I'm feeling feverish!"
+        };
+    }
+
+    // Hungry is checked before Tired on purpose: a full disk does not fix
+    // itself, while a busy CPU usually does. It also matters because the
+    // browser alone keeps the CPU over 50 percent, so if Tired came first the
+    // disk could fill up without Fatosa ever looking hungry.
+    if (disk >= DISK_HUNGRY_LIMIT) {
+        return {
+            name: "Hungry",
+            description: "The disk is almost full.",
+            message: "I am getting hungry!"
+        };
+    }
+
+    if (cpu >= CPU_TIRED_LIMIT) {
+        return {
+            name: "Tired",
+            description: "The CPU is working hard.",
+            message: "Phew... I need a break!"
         };
     }
 
@@ -197,6 +219,9 @@ function setFatosaMood(moodName) {
 
 let manualMoodOverride = null;
 
+// The mood the live readings give, ignoring the Brain's forecast.
+let lastAutomaticMood = "Happy";
+
 const moodDetails = {
     Happy: {
         description: "Your system is operating normally.",
@@ -230,6 +255,7 @@ const moodDetails = {
 
 function updateMood(metrics) {
     const automaticMood = determineMood(metrics);
+    lastAutomaticMood = automaticMood.name;
     const moodName = manualMoodOverride || automaticMood.name;
     const mood = moodDetails[moodName]
         ? { name: moodName, ...moodDetails[moodName] }
@@ -601,8 +627,11 @@ async function loadPrediction() {
         // Manual Mood Lab override always has priority.
         const predictedMood = prediction.prediction;
 
+        // Only let the forecast change Fatosa's face when nothing is wrong
+        // right now. A real Tired or Hungry beats a predicted one.
         if (
             !manualMoodOverride &&
+            lastAutomaticMood === "Happy" &&
             ["Hungry", "Tired", "Worried"].includes(predictedMood)
         ) {
             const mood = moodDetails[predictedMood];
@@ -691,6 +720,12 @@ async function loadThresholds() {
 
         const data = await response.json();
 
+        if (Number.isFinite(data.CPU_THRESHOLD)) {
+            CPU_TIRED_LIMIT = data.CPU_THRESHOLD;
+        }
+        if (Number.isFinite(data.DISK_THRESHOLD)) {
+            DISK_HUNGRY_LIMIT = data.DISK_THRESHOLD;
+        }
         if (Number.isFinite(data.ZOMBIE_THRESHOLD)) {
             ZOMBIE_FEVER_LIMIT = data.ZOMBIE_THRESHOLD;
         }
