@@ -16,6 +16,18 @@ The project collects system metrics, analyzes historical data, predicts possible
 - Nada Khaled
 - Youssef Mahmoud
 
+### Part Ownership
+
+The work is split by task, not by major. Every member built all four parts
+together, and each part has one owner who is responsible for it in the discussion.
+
+| Part | Folder | Owner |
+| --- | --- | --- |
+| The senses (collect and log) | `collector/` | Youssef Mahmoud |
+| The brain (predict) | `brain/` | Ahmed Hisham |
+| The face and skeleton (web page, Docker, Git, README) | `web/`, `docker-compose.yml`, `README.md` | Nejar Medhat |
+| The guard dog (protect) | `guard/` | Nada Khaled |
+
 ## 3. Project Architecture
 
 SysPet consists of four main components:
@@ -194,14 +206,13 @@ The Web Interface provides monitoring and report pages.
 
 ## 11. Bonus Features
 
-Selected bonus features include:
+These are implemented and can be shown in the discussion:
 
-- Pet memory
-- Sound effects
-- Time-based reactions
-- Notifications
-- System statistics
-- Achievements
+- Achievements page (`web/achievements.html`), with earned and pending achievements.
+- Browser notifications when Fatosa's mood changes, switched on and off in Settings.
+- System statistics and an HTML report over the recorded history.
+- A Mood Lab for testing each of the seven moods by hand, without waiting for a real event.
+- Sleeping: the face detects a quiet CPU from the last 18 readings, about 90 seconds.
 
 ## 12. Temperature Monitoring Limitation
 

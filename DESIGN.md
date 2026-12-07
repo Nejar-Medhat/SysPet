@@ -84,7 +84,9 @@ Threshold Design:
 - Thresholds are initial values selected using our collected VM measurements.
 - They may be adjusted after further testing.
 - Fatosa uses hysteresis to avoid rapid mood changes.
-- For the Tired mood, CPU must fall below 40% for two consecutive readings before returning to normal.
+- A metric must stay over its threshold for 3 readings before it raises an alert,
+  and must fall 5 points below the threshold before the alert clears.
+- Both numbers live in config/thresholds.env (HYSTERESIS_SAMPLES, HYSTERESIS_MARGIN).
 
 Mood changes are based on real monitoring data in Live Mode.
 Auto and Manual Test Modes are separate demonstration modes.

@@ -110,41 +110,69 @@ function updateBar(element, value) {
 // MOOD DETECTION
 // ==========================================
 
+// The added VM metric: zombie processes stand in for CPU temperature,
+// because a virtual machine has no readable thermal sensor.
+let ZOMBIE_FEVER_LIMIT = 3;
+
+// Sleeping needs the CPU to stay quiet for several readings in a row.
+let SLEEPING_CPU_LIMIT = 15;
+let SLEEPING_READINGS = 18;
+let CPU_TIRED_LIMIT = 50;
+let DISK_HUNGRY_LIMIT = 85;
+
+let recentCpuReadings = [];
+let securityEventActive = false;
+
 function determineMood(metrics) {
     const cpu = Number(metrics.CPU);
     const ram = Number(metrics.RAM);
     const disk = Number(metrics.Disk);
     const zombies = Number(metrics.Zombie_Count);
 
-    if (disk >= 85) {
+    if (securityEventActive) {
+        return {
+            name: "Scared",
+            description: "The Guard Dog reported a security event.",
+            message: "Something unusual is happening!"
+        };
+    }
+
+    if (zombies >= ZOMBIE_FEVER_LIMIT) {
+        return {
+            name: "Feverish",
+            description: "Zombie processes are piling up.",
+            message: "I'm feeling feverish!"
+        };
+    }
+
+    // Hungry is checked before Tired on purpose: a full disk does not fix
+    // itself, while a busy CPU usually does. It also matters because the
+    // browser alone keeps the CPU over 50 percent, so if Tired came first the
+    // disk could fill up without Fatosa ever looking hungry.
+    if (disk >= DISK_HUNGRY_LIMIT) {
         return {
             name: "Hungry",
-            description: "Your disk space is running low.",
-            message: "I need some free space!"
+            description: "The disk is almost full.",
+            message: "I am getting hungry!"
         };
     }
 
-    if (cpu >= 50) {
+    if (cpu >= CPU_TIRED_LIMIT) {
         return {
             name: "Tired",
-            description: "Your CPU is working very hard.",
-            message: "I'm getting tired. Let me rest!"
+            description: "The CPU is working hard.",
+            message: "Phew... I need a break!"
         };
     }
 
-    if (ram >= 80) {
+    if (
+        recentCpuReadings.length >= SLEEPING_READINGS &&
+        recentCpuReadings.every(value => value < SLEEPING_CPU_LIMIT)
+    ) {
         return {
-            name: "Tired",
-            description: "Your memory usage is very high.",
-            message: "My memory is getting full!"
-        };
-    }
-
-    if (zombies > 0) {
-        return {
-            name: "Worried",
-            description: "Zombie processes were detected.",
-            message: "Something needs attention!"
+            name: "Sleeping",
+            description: "The CPU has been quiet for several minutes.",
+            message: "Zzz... wake me when you need me."
         };
     }
 
@@ -191,6 +219,9 @@ function setFatosaMood(moodName) {
 
 let manualMoodOverride = null;
 
+// The mood the live readings give, ignoring the Brain's forecast.
+let lastAutomaticMood = "Happy";
+
 const moodDetails = {
     Happy: {
         description: "Your system is operating normally.",
@@ -224,6 +255,7 @@ const moodDetails = {
 
 function updateMood(metrics) {
     const automaticMood = determineMood(metrics);
+    lastAutomaticMood = automaticMood.name;
     const moodName = manualMoodOverride || automaticMood.name;
     const mood = moodDetails[moodName]
         ? { name: moodName, ...moodDetails[moodName] }
@@ -439,59 +471,6 @@ function renderAlerts() {
     });
 }
 
-function checkSystemAlerts(metrics) {
-    if (!isNotificationEnabled("system-alerts")) return;
-
-    const checks = [
-        {
-            key: "cpu",
-            value: Number(metrics.CPU),
-            threshold: 70,
-            title: "High CPU Usage",
-            message: value => "CPU usage reached " + value.toFixed(1) + "%."
-        },
-        {
-            key: "ram",
-            value: Number(metrics.RAM),
-            threshold: 85,
-            title: "High RAM Usage",
-            message: value => "RAM usage reached " + value.toFixed(1) + "%."
-        },
-        {
-            key: "disk",
-            value: Number(metrics.Disk),
-            threshold: 85,
-            title: "Low Disk Space",
-            message: value => "Disk usage reached " + value.toFixed(1) + "%."
-        },
-        {
-            key: "zombies",
-            value: Number(metrics.Zombie_Count),
-            threshold: 0,
-            title: "Zombie Processes Detected",
-            message: value => value + " zombie process(es) detected."
-        }
-    ];
-
-    checks.forEach(check => {
-        const triggered =
-            Number.isFinite(check.value) &&
-            (check.key === "zombies"
-                ? check.value > check.threshold
-                : check.value >= check.threshold);
-
-        if (triggered) {
-            addAlert(
-                "system",
-                check.title,
-                check.message(check.value),
-                "system-" + check.key
-            );
-        } else {
-            activeAlertKeys.delete("system-" + check.key);
-        }
-    });
-}
 
 function checkPredictionAlerts(prediction) {
     if (!isNotificationEnabled("prediction-alerts")) return;
@@ -607,8 +586,15 @@ async function loadMetrics() {
         updateBar(elements.ramBar, metrics.RAM);
         updateBar(elements.diskBar, metrics.Disk);
 
+        const cpuReading = Number(metrics.CPU);
+        if (Number.isFinite(cpuReading)) {
+            recentCpuReadings.push(cpuReading);
+            if (recentCpuReadings.length > SLEEPING_READINGS) {
+                recentCpuReadings.shift();
+            }
+        }
+
         updateMood(metrics);
-        checkSystemAlerts(metrics);
 
         console.log("SysPet metrics updated:", metrics);
 
@@ -641,8 +627,11 @@ async function loadPrediction() {
         // Manual Mood Lab override always has priority.
         const predictedMood = prediction.prediction;
 
+        // Only let the forecast change Fatosa's face when nothing is wrong
+        // right now. A real Tired or Hungry beats a predicted one.
         if (
             !manualMoodOverride &&
+            lastAutomaticMood === "Happy" &&
             ["Hungry", "Tired", "Worried"].includes(predictedMood)
         ) {
             const mood = moodDetails[predictedMood];
@@ -704,7 +693,55 @@ async function loadPrediction() {
 // DASHBOARD REFRESH
 // ==========================================
 
+async function refreshSecurityState() {
+    try {
+        const response = await fetch(ALERTS_API, { cache: "no-store" });
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const report = String(data.report || "");
+        const failedLogins = /sshd.*(failed password|authentication failure|invalid user)/i
+            .test(report);
+
+        const integrityWarning =
+            Boolean(data.checks) && data.checks.fileIntegrity === "warning";
+
+        securityEventActive = failedLogins || integrityWarning;
+
+    } catch (error) {
+        console.error("Could not read security state:", error);
+    }
+}
+
+async function loadThresholds() {
+    try {
+        const response = await fetch("/api/thresholds", { cache: "no-store" });
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (Number.isFinite(data.CPU_THRESHOLD)) {
+            CPU_TIRED_LIMIT = data.CPU_THRESHOLD;
+        }
+        if (Number.isFinite(data.DISK_THRESHOLD)) {
+            DISK_HUNGRY_LIMIT = data.DISK_THRESHOLD;
+        }
+        if (Number.isFinite(data.ZOMBIE_THRESHOLD)) {
+            ZOMBIE_FEVER_LIMIT = data.ZOMBIE_THRESHOLD;
+        }
+        if (Number.isFinite(data.SLEEPING_CPU_LIMIT)) {
+            SLEEPING_CPU_LIMIT = data.SLEEPING_CPU_LIMIT;
+        }
+        if (Number.isFinite(data.SLEEPING_READINGS)) {
+            SLEEPING_READINGS = data.SLEEPING_READINGS;
+        }
+    } catch (error) {
+        console.error("Could not read thresholds:", error.message);
+    }
+}
+
 async function refreshDashboard() {
+    await refreshSecurityState();
     await loadMetrics();
     await loadPrediction();
     await checkSecurityAlerts();
@@ -717,6 +754,7 @@ async function refreshDashboard() {
 async function startSysPet() {
     await loadAlertHistory();
     await loadFatosa();
+    await loadThresholds();
     await refreshDashboard();
 
     setInterval(refreshDashboard, REFRESH_INTERVAL);

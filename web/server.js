@@ -171,6 +171,16 @@ function readHourlyReport() {
             startTime: first.Timestamp,
             endTime: last.Timestamp,
             sampleCount: recent.length,
+            series: recent
+                .filter(
+                    (row, index) =>
+                        index % Math.max(1, Math.ceil(recent.length / 60)) === 0
+                )
+                .map((row) => ({
+                    t: row.Timestamp,
+                    cpu: Number(row.CPU),
+                    ram: Number(row.RAM)
+                })),
             metrics: {
                 cpuAverage: Number(average(cpu).toFixed(2)),
                 cpuMaximum: Number(Math.max(...cpu).toFixed(2)),
@@ -203,27 +213,63 @@ function sendJSON(response, data, statusCode) {
 
 const ALERTS_FILE = path.join(__dirname, "alerts.log");
 
-function readAlerts() {
-    if (!fs.existsSync(ALERTS_FILE)) return [];
+// The Senses raise the threshold alerts themselves and write them next to
+// their own log, which is mounted here read-only. Reading both files means
+// an alert still exists when no browser is open.
+const SENSES_ALERTS_FILE = "/data/alerts.log";
+
+function readThresholds() {
+    const file = "/config/thresholds.env";
+    const thresholds = {};
+
+    if (!fs.existsSync(file)) return thresholds;
 
     try {
-        return fs.readFileSync(ALERTS_FILE, "utf8")
+        fs.readFileSync(file, "utf8")
             .split(/\r?\n/)
-            .filter(Boolean)
-            .map(line => {
-                try {
-                    return JSON.parse(line);
-                } catch (error) {
-                    return null;
+            .filter(line => line && !line.trim().startsWith("#"))
+            .forEach(line => {
+                const [key, value] = line.split("=");
+                if (key && value !== undefined) {
+                    thresholds[key.trim()] = Number(value.trim());
                 }
-            })
-            .filter(Boolean)
-            .slice(-5)
-            .reverse();
+            });
+    } catch (error) {
+        console.error("Thresholds read error:", error.message);
+    }
+
+    return thresholds;
+}
+
+function readAlertLines(file) {
+    if (!fs.existsSync(file)) return [];
+
+    try {
+        return fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean);
     } catch (error) {
         console.error("Alerts read error:", error.message);
         return [];
     }
+}
+
+function readAlerts() {
+    const lines = [
+        ...readAlertLines(ALERTS_FILE),
+        ...readAlertLines(SENSES_ALERTS_FILE)
+    ];
+
+    return lines
+        .map(line => {
+            try {
+                return JSON.parse(line);
+            } catch (error) {
+                return null;
+            }
+        })
+        .filter(Boolean)
+        .sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)))
+        .slice(-5)
+        .reverse();
 }
 
 function handleAlertPost(request, response) {
@@ -425,6 +471,10 @@ const server = http.createServer(function (request, response) {
         }
 
         return sendJSON(response, metrics);
+    }
+
+    if (requestURL.pathname === "/api/thresholds") {
+        return sendJSON(response, readThresholds());
     }
 
     if (requestURL.pathname === "/api/prediction") {
