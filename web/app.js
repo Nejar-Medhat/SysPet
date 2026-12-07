@@ -445,59 +445,6 @@ function renderAlerts() {
     });
 }
 
-function checkSystemAlerts(metrics) {
-    if (!isNotificationEnabled("system-alerts")) return;
-
-    const checks = [
-        {
-            key: "cpu",
-            value: Number(metrics.CPU),
-            threshold: 70,
-            title: "High CPU Usage",
-            message: value => "CPU usage reached " + value.toFixed(1) + "%."
-        },
-        {
-            key: "ram",
-            value: Number(metrics.RAM),
-            threshold: 85,
-            title: "High RAM Usage",
-            message: value => "RAM usage reached " + value.toFixed(1) + "%."
-        },
-        {
-            key: "disk",
-            value: Number(metrics.Disk),
-            threshold: 85,
-            title: "Low Disk Space",
-            message: value => "Disk usage reached " + value.toFixed(1) + "%."
-        },
-        {
-            key: "zombies",
-            value: Number(metrics.Zombie_Count),
-            threshold: 2,
-            title: "Zombie Processes Detected",
-            message: value => value + " zombie process(es) detected."
-        }
-    ];
-
-    checks.forEach(check => {
-        const triggered =
-            Number.isFinite(check.value) &&
-            (check.key === "zombies"
-                ? check.value > check.threshold
-                : check.value >= check.threshold);
-
-        if (triggered) {
-            addAlert(
-                "system",
-                check.title,
-                check.message(check.value),
-                "system-" + check.key
-            );
-        } else {
-            activeAlertKeys.delete("system-" + check.key);
-        }
-    });
-}
 
 function checkPredictionAlerts(prediction) {
     if (!isNotificationEnabled("prediction-alerts")) return;
@@ -622,7 +569,6 @@ async function loadMetrics() {
         }
 
         updateMood(metrics);
-        checkSystemAlerts(metrics);
 
         console.log("SysPet metrics updated:", metrics);
 

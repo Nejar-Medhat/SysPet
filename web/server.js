@@ -203,27 +203,40 @@ function sendJSON(response, data, statusCode) {
 
 const ALERTS_FILE = path.join(__dirname, "alerts.log");
 
-function readAlerts() {
-    if (!fs.existsSync(ALERTS_FILE)) return [];
+// The Senses raise the threshold alerts themselves and write them next to
+// their own log, which is mounted here read-only. Reading both files means
+// an alert still exists when no browser is open.
+const SENSES_ALERTS_FILE = "/data/alerts.log";
+
+function readAlertLines(file) {
+    if (!fs.existsSync(file)) return [];
 
     try {
-        return fs.readFileSync(ALERTS_FILE, "utf8")
-            .split(/\r?\n/)
-            .filter(Boolean)
-            .map(line => {
-                try {
-                    return JSON.parse(line);
-                } catch (error) {
-                    return null;
-                }
-            })
-            .filter(Boolean)
-            .slice(-5)
-            .reverse();
+        return fs.readFileSync(file, "utf8").split(/\r?\n/).filter(Boolean);
     } catch (error) {
         console.error("Alerts read error:", error.message);
         return [];
     }
+}
+
+function readAlerts() {
+    const lines = [
+        ...readAlertLines(ALERTS_FILE),
+        ...readAlertLines(SENSES_ALERTS_FILE)
+    ];
+
+    return lines
+        .map(line => {
+            try {
+                return JSON.parse(line);
+            } catch (error) {
+                return null;
+            }
+        })
+        .filter(Boolean)
+        .sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)))
+        .slice(-5)
+        .reverse();
 }
 
 function handleAlertPost(request, response) {

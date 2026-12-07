@@ -13,6 +13,34 @@ HOST_ROOT="/host/project"
 
 NETWORK_INTERFACE="ens33"
 
+# Thresholds. The Senses watch these themselves, so an alert does not need
+# a browser open to be raised.
+CPU_THRESHOLD=50
+RAM_THRESHOLD=80
+DISK_THRESHOLD=85
+ZOMBIE_THRESHOLD=3
+ALERTS_FILE="$(dirname "$0")/alerts.log"
+
+declare -A HIGH_STATE
+
+log_alert() {
+    printf '{"timestamp":"%s","type":"system","title":"%s","message":"%s","key":"%s"}\n' \
+        "$(date -u '+%Y-%m-%dT%H:%M:%S.000Z')" "$2" "$3" "$1" >> "$ALERTS_FILE"
+}
+
+check_threshold() {
+    local key="$1" label="$2" value="$3" threshold="$4"
+    if awk -v v="$value" -v t="$threshold" 'BEGIN { exit !(v >= t) }'; then
+        if [ "${HIGH_STATE[$key]:-0}" = "0" ]; then
+            HIGH_STATE[$key]=1
+            log_alert "$key" "$label High" "$label reached ${value}%, over the ${threshold}% threshold."
+        fi
+    elif [ "${HIGH_STATE[$key]:-0}" = "1" ]; then
+        HIGH_STATE[$key]=0
+        log_alert "$key-recovered" "$label Back to Normal" "$label is back to ${value}%."
+    fi
+}
+
 # CPU Usage
 get_cpu_usage() {
     read -r cpu user nice system idle iowait irq softirq steal rest < "$HOST_PROC/stat"
@@ -129,6 +157,11 @@ do
     LOAD_15=$(echo "$LOAD_VALUES" | cut -d',' -f3)
 
     ZOMBIE_COUNT=$(get_zombie_count)
+
+    check_threshold "system-cpu" "CPU" "$CPU_USAGE" "$CPU_THRESHOLD"
+    check_threshold "system-ram" "RAM" "$RAM_USAGE" "$RAM_THRESHOLD"
+    check_threshold "system-disk" "Disk" "$DISK_USAGE" "$DISK_THRESHOLD"
+    check_threshold "system-zombies" "Zombie Processes" "$ZOMBIE_COUNT" "$ZOMBIE_THRESHOLD"
 
     TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
