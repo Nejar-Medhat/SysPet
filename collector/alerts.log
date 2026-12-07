@@ -19,3 +19,11 @@
 {"timestamp":"2026-12-07T16:07:34.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 41.48%.","key":"system-cpu-recovered"}
 {"timestamp":"2026-12-07T16:07:49.000Z","type":"system","title":"CPU High","message":"CPU reached 64.32%, over the 50% threshold.","key":"system-cpu"}
 {"timestamp":"2026-12-07T16:26:58.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 36.18%.","key":"system-cpu-recovered"}
+{"timestamp":"2026-12-07T16:48:41.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 43.65%.","key":"system-cpu-recovered"}
+{"timestamp":"2026-12-07T16:49:33.000Z","type":"system","title":"CPU High","message":"CPU reached 77.00%, over the 50% threshold.","key":"system-cpu"}
+{"timestamp":"2026-12-07T16:49:43.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 40.70%.","key":"system-cpu-recovered"}
+{"timestamp":"2026-12-07T16:50:15.000Z","type":"system","title":"CPU High","message":"CPU reached 100.00%, over the 50% threshold.","key":"system-cpu"}
+{"timestamp":"2026-12-07T16:56:23.000Z","type":"system","title":"Disk High","message":"Disk reached 92%, over the 85% threshold.","key":"system-disk"}
+{"timestamp":"2026-12-07T16:58:01.000Z","type":"system","title":"CPU Back to Normal","message":"CPU is back to 38.81%.","key":"system-cpu-recovered"}
+{"timestamp":"2026-12-07T16:58:17.000Z","type":"system","title":"CPU High","message":"CPU reached 58.28%, over the 50% threshold.","key":"system-cpu"}
+{"timestamp":"2026-12-07T16:59:15.000Z","type":"system","title":"Disk Back to Normal","message":"Disk is back to 59%.","key":"system-disk-recovered"}
