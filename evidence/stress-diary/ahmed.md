@@ -1,51 +1,50 @@
-# Stress Diary - Ahmed Hisham
+# Stress diary: Ahmed
 
-Machine: HP laptop, Windows 11, Ubuntu running under WSL 2.
-Host: eatsh@eatsh
+Machine: HP laptop, Windows 11, Ubuntu on WSL 2. Host: eatsh@eatsh. Date: 2026-12-08.
 SysPet running in Docker (brain, collector, web), dashboard at http://localhost:3000.
-Run date: 8 December 2026, 17:52-17:58 EET.
+Thresholds from config/thresholds.env: CPU 50%, RAM 80%, DISK 85%, one reading every 4 s, and a mood needs 3 readings over the threshold (12 s).
 
-## Experiment 1 - CPU
-
-Command:
-    date; top -bn1 | head -20
-
-No process was using more than 10% CPU. The highest line was top itself at 10.0% for the single sample; every other process was at 0.4% or below.
-
-SysPet's own reading, from the collector log:
-    Time: 2026-12-08 17:21:23
-    CPU: 0.37%
-    Load Average: 0.20, 0.09, 0.08
-
-The live Monitoring page at 17:58 showed CPU Usage 0.00%.
-
-## Experiment 2 - Disk
+## 1. CPU to Tired, 18:45:49 - 18:47:07
 
 Command:
-    date; df -h
-Time printed: Tue Dec 8 17:52:28 EET 2026
+    for i in $(seq 1 $(nproc)); do yes > /dev/null & done
+    ... then, 30 seconds later: pkill yes
 
-The WSL filesystem (/dev/sdd) is 1007G with 2.3G used and 954G available, 1% used. The Windows C: drive is 238G with 150G used and 88G available (64%). E: and F: are at 1% each.
+Eight loops on the eight cores. CPU sat at 99.75 - 99.88% and the load average rose from 7.06 to 7.73, so the pet turned Tired. After pkill yes the CPU fell back, the pet returned to Happy, and once it stayed idle it went to Sleeping.
 
-SysPet reported the same: Disk: 1%.
+History lines from collector/system.log:
+    2026-12-08 18:45:49,99.75,7.85,1,960525,602254,7.06,2.71,1.00,0.00,0.00
+    2026-12-08 18:47:07,99.75,7.75,1,971598,622291,7.73,3.89,1.54,0.00,0.00
 
-## Experiment 3 - Memory
+Screenshot: ahmed-cpu-tired.jpeg
+
+## 2. Disk to Hungry, 18:54:02 - 18:56:01
 
 Command:
-    date; free -h
-Time printed: Tue Dec 8 17:53:08 EET 2026
+    date; fallocate -l 900G big.tmp; df -h
+    ... then: date; rm big.tmp
 
-7.7Gi total, 602Mi used, 6.8Gi free, 462Mi in buff/cache, 7.1Gi available. Swap: 2.0Gi total, 0B used.
+The 1 GB the brief suggests is 0.1% of a 1 TB filesystem, so it cannot reach the 85% threshold. We allocated a large sparse file instead: fallocate reserves the blocks without writing data, so it is quick and safe to delete.
 
-SysPet reported RAM 7.72% and Swap Used 0.00%. 602Mi out of 7.7Gi is about 7.8%, so the two agree.
+df showed /dev/sdd at 903G used, 54G available, 95%. The pet turned Hungry. After rm big.tmp the disk went back to 1% and the pet returned to Sleeping.
 
-## What the runs show
+History lines: collector/system.log between 18:54:02 and 18:56:01, disk column at 95.
 
-The laptop stayed far inside its limits: CPU idle, 1% of the 1TB filesystem used, about 8% of RAM. SysPet's readings match what the system commands reported. Because the machine was idle, Fatosa's mood moved from "Happy" to "Sleeping - your system has been inactive", which is what the mood logic should do.
+Screenshot: ahmed-disk-hungry.jpeg
 
-## Evidence
+## 3. Memory to 86%, 19:00:09 - 19:08:42
 
-- ahmed-1-cpu.jpeg - top output with the dashboard open
-- ahmed-2-disk.jpeg - date; df -h
-- ahmed-3-memory.jpeg - date; free -h
-- ahmed-4-collector.jpeg - collector log lines with timestamps and the live Monitoring page
+Command:
+    date; python3 -c "x=bytearray(6*1024**3); input()"
+
+6 GB held until Enter. RAM reached 86.05%, above the 80% RAM threshold, while CPU stayed at 0% and the disk at 1%, so the change came from memory alone. After Enter the memory was released and RAM fell back to 7.86%.
+
+History lines from collector/system.log:
+    2026-12-08 19:07:12,0.00,86.08,1,1133654,870724,0.07,0.12,0.45,0.00,0.00
+    2026-12-08 19:08:28,0.12,85.84,1,1139161,878333,0.07,0.10,0.42,0.00,0.00
+
+Screenshot: ahmed-memory.jpeg
+
+## What the three runs show
+
+Each experiment moved one metric over its threshold and the pet followed: CPU to Tired at 99.75%, disk to Hungry at 95%, memory to 86% with the CPU and disk untouched. The history lines carry the same numbers as the screenshots, so the moods and the recorded data agree.
