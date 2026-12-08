@@ -1,6 +1,6 @@
 # Bug stories
 
-Each story is recorded from the log lines and terminal output below. There is no screenshot for these three: each bug only showed in the broken state, and that code no longer exists.
+Each story is recorded from the log lines and terminal output below. Stories 1 and 2 have no screenshot: those bugs only showed in the broken state and that code no longer exists. Story 3 has a screenshot, and it is a reproduction taken on 2026-12-08, not the original incident.
 
 ## 1. The pet got stuck on Scared
 
@@ -52,6 +52,8 @@ behaved exactly as before.
 **The real error.** The container kept
 printing the old output, while `git diff` showed my change was definitely saved
 on disk.
+
+**Screenshot (reproduction, 2026-12-08).** `3-edit-no-effect.png`: the file on disk says EDITED while the running container still prints the old line. I redid the edit on purpose to capture it, because the original incident was not photographed.
 
 **What I thought.** I thought my edit was wrong, so I rewrote the same logic
 three different ways and none of them worked.
