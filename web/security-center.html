@@ -3,170 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#081426">
+    <meta name="theme-color" content="#141311">
 
     <title>SysPet | Security Center</title>
 
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="security-center.css">
 </head>
 
 <body>
 
-<div class="app-container">
+    <div class="app-container">
 
-    <!-- LEFT SIDEBAR -->
-    <aside class="sidebar">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">🐾</div>
-            <div>
-                <h2>SysPet</h2>
-                <span>Fatosa System</span>
-            </div>
-        </div>
-
-        <div class="sidebar-section">
-            <p class="section-label">MAIN MENU</p>
-
-            <nav class="navigation">
-                <a href="/dashboard.html" class="nav-link">
-                    <span>⌂</span>
-                    Dashboard
-                </a>
-
-                <a href="/monitoring.html" class="nav-link">
-                    <span>▤</span>
-                    Monitoring
-                </a>
-
-                <a href="/mood-lab.html" class="nav-link">
-                    <span>◉</span>
-                    Mood Lab
-                </a>
-
-                <a href="/security-center.html" class="nav-link active">
-                    <span>🛡</span>
-                    Security Center
-                </a>
-
-                <a href="/brain-center.html" class="nav-link">
-                    <span>🧠</span>
-                    Brain Center
-                </a>
-
-                <a href="/reports.html" class="nav-link">
-                    <span>▥</span>
-                    Reports
-                </a>
-            </nav>
-        </div>
-
-        <div class="sidebar-section">
-            <p class="section-label">PERSONAL</p>
-
-            <nav class="navigation">
-                <a href="/achievements.html" class="nav-link">
-                    <span>🏆</span>
-                    Achievements
-                </a>
-
-                <a href="/settings.html" class="nav-link">
-                    <span>⚙</span>
-                    Settings
-                </a>
-            </nav>
-        </div>
-
-        <div class="sidebar-footer">
-            <div class="status-dot"></div>
-            <span>SysPet Interface</span>
-        </div>
-
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- TOP BAR -->
-        <header class="topbar">
-            <div>
-                <p class="topbar-label">SYSTEM PROTECTION</p>
-                <h1>Security Center</h1>
+            <div class="brand">
+                <div class="brand-name">SysPet</div>
+                <div class="brand-sub">Fatosa &middot; system companion</div>
             </div>
 
-            <div class="topbar-right">
-                <div class="mode-indicator">
-                    <span class="status-dot"></span>
-                    <span id="security-connection">Connecting...</span>
+            <nav class="navigation">
+                <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="/monitoring.html" class="nav-link">Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link">Mood Lab</a>
+                <a href="#" class="nav-link active">Security Center</a>
+                <a href="/brain-center.html" class="nav-link">Brain Center</a>
+                <a href="/reports.html" class="nav-link">Reports</a>
+            </nav>
+
+            <nav class="navigation personal">
+                <p class="section-label">Personal</p>
+                <a href="/achievements.html" class="nav-link">Achievements</a>
+                <a href="/settings.html" class="nav-link">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>live &middot; 4s</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="topbar-label">System protection</p>
+                    <h1>Security Center</h1>
                 </div>
 
-                <div class="profile-icon">🛡</div>
+                <div class="topbar-right">
+                    <div class="mode-indicator">
+                        <span id="security-connection">Connecting...</span>
+                    </div>
+
+                    <div class="profile-icon">&#128737;</div>
+                </div>
+
+            </header>
+
+
+            <div class="content">
+
+                <section class="security-split">
+
+                    <!-- GUARD DOG REPORT -->
+                    <div class="card report-panel">
+
+                        <div class="panel-head">
+                            <p class="welcome-label">Guard Dog</p>
+                            <h2 class="card-title">Security Report</h2>
+                            <p class="panel-sub">Latest saved security scan results.</p>
+                        </div>
+
+                        <pre id="security-report" class="report-body">Loading security report...</pre>
+
+                    </div>
+
+
+                    <!-- OVERVIEW + CHECK LIST -->
+                    <aside class="security-side">
+
+                        <div class="card intro-card">
+
+                            <p class="welcome-label">Fatosa&rsquo;s Guard Dog</p>
+                            <h2>Security Overview</h2>
+                            <p class="intro-copy">
+                                Monitor system security checks and review
+                                the latest Guard Dog report.
+                            </p>
+
+                            <div class="intro-cta">
+                                <p id="last-scan" class="lastscan">Waiting for security report...</p>
+                                <button id="refresh-security" type="button">&#8635; Run Security Scan</button>
+                            </div>
+
+                        </div>
+
+
+                        <div class="card status-list">
+
+                            <div class="status-row">
+                                <span class="ic">&#128268;</span>
+                                <h3>Listening Ports</h3>
+                                <p id="ports-status" class="security-status">Waiting...</p>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="ic">&#128272;</span>
+                                <h3>Failed Login Attempts</h3>
+                                <p id="login-status" class="security-status">Waiting...</p>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="ic">&#9881;</span>
+                                <h3>High CPU Processes</h3>
+                                <p id="cpu-process-status" class="security-status">Waiting...</p>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="ic">&#128193;</span>
+                                <h3>File Integrity</h3>
+                                <p id="integrity-status" class="security-status">Waiting...</p>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </section>
+
+
+                <p id="security-error" class="security-error"></p>
+
+
+                <footer class="footer">
+                    <span class="load" id="load-line">load -- &middot; swap --</span>
+                    <span>SysPet &copy; 2026 &middot; Fatosa is watching over your system</span>
+                </footer>
+
             </div>
-        </header>
 
-        <!-- SECURITY INTRO -->
-        <section class="security-intro">
-            <div>
-                <p class="welcome-label">FATOSA'S GUARD DOG</p>
-                <h2>Security Overview</h2>
-                <p>Monitor system security checks and review the latest Guard Dog report.</p>
-                <p id="last-scan">Waiting for security report...</p>
-            </div>
+        </main>
 
-            <button id="refresh-security" type="button">
-                ↻ Run Security Scan
-            </button>
-        </section>
+    </div>
 
-        <!-- SECURITY CARDS -->
-        <section class="security-overview-grid">
-
-            <article class="security-card">
-                <span class="security-icon">🔌</span>
-                <h3>Listening Ports</h3>
-                <p id="ports-status">Waiting...</p>
-            </article>
-
-            <article class="security-card">
-                <span class="security-icon">🔐</span>
-                <h3>Failed Login Attempts</h3>
-                <p id="login-status">Waiting...</p>
-            </article>
-
-            <article class="security-card">
-                <span class="security-icon">⚙️</span>
-                <h3>High CPU Processes</h3>
-                <p id="cpu-process-status">Waiting...</p>
-            </article>
-
-            <article class="security-card">
-                <span class="security-icon">📁</span>
-                <h3>File Integrity</h3>
-                <p id="integrity-status">Waiting...</p>
-            </article>
-
-        </section>
-
-        <!-- SECURITY REPORT -->
-        <section class="security-report-section">
-
-            <div class="security-section-heading">
-                <p class="welcome-label">GUARD DOG</p>
-                <h2>Security Report</h2>
-                <p>Latest saved security scan results.</p>
-            </div>
-
-            <pre id="security-report">Loading security report...</pre>
-
-        </section>
-
-        <p id="security-error" class="security-error"></p>
-
-    </main>
-</div>
-
-<script src="security-center.js"></script>
+    <script src="security-center.js"></script>
+    <script src="security-center-live.js"></script>
 
 </body>
 </html>

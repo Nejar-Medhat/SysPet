@@ -1,240 +1,170 @@
-/* ==========================================
-   SysPet - Brain Center
-   ========================================== */
+/* SysPet dashboard - hybrid design (settled option 2)
+   Same markup hooks as before: every id and class that app.js and the /api
+   endpoints touch is kept, so only the look changes. */
 
-.brain-intro {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding: 28px 32px;
-    margin-bottom: 30px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: linear-gradient(120deg, rgba(18, 43, 78, 0.95), rgba(24, 35, 70, 0.92));
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#141311; --ink:#F2EFE9; --muted:#B5AFA2; --dim:#8B8579; --dim2:#7A756A;
+  --line:#2E2C26; --card:#191714; --card2:#1C1A16;
+  --accent:#E97448; --green:#57C08A; --amber:#E5B45E; --blue:#7FB3F2; --red:#E2705A;
+  --mono:'JetBrains Mono','Noto Color Emoji',monospace;
 }
 
-.brain-intro h2 {
-    margin: 8px 0;
-    color: #fff;
-    font-size: 25px;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;overflow:hidden;padding:14px;display:flex;
+  background:var(--bg);color:var(--ink);
+  font-family:'Inter','Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;
 }
 
-.brain-intro p:not(.welcome-label) {
-    max-width: 650px;
-    color: #aabbd2;
-    line-height: 1.7;
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.welcome-label,.topbar-label,.section-label{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
 }
 
-.brain-icon {
-    font-size: 58px;
-    filter: drop-shadow(0 0 15px rgba(0, 220, 255, 0.35));
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;
+  flex:0 0 auto;box-shadow:0 0 0 3px rgba(87,192,138,.14)}
+
+/* ---------- framed app shell ---------- */
+.app-container{position:relative;flex:1 1 auto;min-width:0;display:flex;overflow:hidden;
+  border:1px solid #35312A;border-radius:4px;background:#161512}
+.app-container:before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-340px;
+  border-radius:50%;background:radial-gradient(circle,rgba(233,116,72,.11) 0%,rgba(233,116,72,0) 62%)}
+.app-container>*{position:relative;z-index:2}
+
+/* ---------- sidebar ---------- */
+.sidebar{width:216px;flex:0 0 216px;border-right:1px solid var(--line);
+  padding:30px 22px 24px;display:flex;flex-direction:column;min-height:0}
+.brand-name{font-size:20px;font-weight:700;letter-spacing:-.03em}
+.brand-sub{font-size:11px;color:var(--dim);margin-top:3px}
+
+.navigation{margin-top:32px;display:flex;flex-direction:column;gap:1px}
+.navigation .section-label{padding-left:12px;margin-bottom:6px}
+.nav-link{font-size:13px;color:#A5A093;padding:7px 0 7px 12px;border-left:2px solid transparent}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:var(--ink);font-weight:600;border-left:2px solid var(--accent)}
+.navigation.personal{margin-top:22px}
+
+.sidebar-footer{margin-top:auto;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap}
+
+/* ---------- main column ---------- */
+.main-content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+
+.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px 30px 16px;border-bottom:1px solid var(--line)}
+.topbar h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.mode-indicator{display:flex;align-items:center;gap:7px;border:1px solid #3A372F;border-radius:999px;
+  padding:5px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#D6D1C6}
+.profile-icon{width:30px;height:30px;border-radius:50%;border:1px solid #3A372F;background:#1C1A16;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.content{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:14px 30px 4px;
+  min-height:760px}
+
+/* ---------- welcome line ---------- */
+.welcome-section{flex:0 0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.welcome-section h2{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.welcome-line{font-size:11px;color:var(--muted);margin-left:auto;text-align:right}
+
+/* ---------- shared card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  display:flex;flex-direction:column;min-height:0}
+.card-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+
+/* ---------- footer ---------- */
+.footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 2px;font-family:var(--mono);font-size:9.5px;color:var(--dim2)}
+.footer .load{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Brain Center ---------- */
+.content{padding:16px 30px 8px;gap:10px;min-height:0}
+
+.brain-head{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.brain-intro h2{font-size:20px;font-weight:600;letter-spacing:-.03em;margin-top:5px}
+.brain-intro p:not(.welcome-label){font-size:11.5px;color:var(--muted);max-width:660px;margin-top:5px;line-height:1.6}
+.brain-actions{flex:0 0 auto;display:flex;align-items:center;gap:16px;padding-bottom:2px}
+
+.brain-connection{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+
+#refresh-brain{border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:#1A1512;
+  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;padding:9px 14px;
+  white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+#refresh-brain:hover{background:#F0834F;border-color:#F0834F}
+#refresh-brain:disabled{opacity:.55;cursor:default}
+
+.brain-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+  border:1px solid #35312A;border-radius:3px;background:#1B1915;font-size:16px}
+
+/* one sheet, hairline-divided sections */
+.brain-sheet{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.brain-sheet>section{border-top:1px solid var(--line);padding:13px 22px}
+.brain-sheet>section:first-child{border-top:0}
+
+.sheet-heading h2{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+
+.brain-prediction{flex:1.15 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.prediction-body{flex:0 0 auto;display:flex;align-items:center;gap:26px;margin-top:14px;min-height:0}
+.prediction-text{flex:1 1 auto;min-width:0}
+.prediction-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.prediction-text h2{font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1;margin-top:10px;color:var(--accent)}
+#prediction-reason{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.55;max-width:700px}
+.prediction-symbol{width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center;
+  border:1px solid #35312A;border-radius:3px;background:#1B1915;font-size:34px}
+
+.brain-averages{flex:.75 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.brain-trends{flex:.55 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+.brain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:13px}
+.trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.brain-grid>div{padding:0 22px;border-left:1px solid var(--line);min-width:0}
+.brain-grid>div:first-child{border-left:0;padding-left:0}
+
+.brain-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;color:var(--muted)}
+.brain-card-top span:last-child{font-size:13px;color:var(--dim)}
+
+.brain-averages h3{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:10px}
+.brain-averages h3 i{font-style:normal;font-size:14px;font-weight:400;color:var(--dim);margin-left:2px}
+
+.brain-progress{margin-top:11px;height:4px;background:#2A2823;overflow:hidden}
+.brain-progress-fill{height:100%;width:0;background:var(--accent);transition:width .5s ease}
+
+.brain-trends h3{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-top:7px}
+.brain-trends h3 i{font-style:normal;font-size:11px;font-weight:400;color:var(--dim);margin-left:5px}
+.trend-cell p{font-size:10px;color:var(--dim2);margin-top:4px}
+
+.brain-info{flex:0 0 auto;display:flex;align-items:center;gap:34px}
+.brain-info div{display:flex;flex-direction:column;gap:4px}
+.brain-info span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.brain-info strong{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--ink)}
+
+.brain-error{flex:0 0 auto;min-height:15px;font-size:12px;color:var(--red);padding:0 2px}
+.brain-error:empty{display:none}
+
+/* ---------- smaller windows ---------- */
+@media (max-width:1180px){
+  .brain-actions{gap:12px}
+  .prediction-text h2{font-size:38px}
+  .prediction-symbol{width:88px;height:88px;flex:0 0 88px;font-size:28px}
 }
-
-.prediction-section,
-.brain-data-section {
-    margin-bottom: 30px;
+@media (max-height:820px){
+  .brain-sheet>section{padding:11px 22px}
+  .prediction-text h2{font-size:38px}
+  .brain-averages h3{font-size:25px}
+  .brain-trends h3{font-size:21px}
+  .brain-info{gap:28px}
 }
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 18px;
-}
-
-.section-heading h2 {
-    margin-top: 5px;
-    color: #fff;
-    font-size: 21px;
-}
-
-.brain-connection {
-    color: #aabbd2;
-    font-size: 13px;
-}
-
-.prediction-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    min-height: 175px;
-    padding: 28px 32px;
-    border: 1px solid rgba(0, 210, 255, 0.25);
-    border-radius: 18px;
-    background: linear-gradient(120deg, rgba(13, 48, 76, 0.95), rgba(30, 35, 75, 0.95));
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
-}
-
-.prediction-label {
-    color: #61dff5;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.prediction-main h2 {
-    margin: 12px 0;
-    color: #fff;
-    font-size: 34px;
-}
-
-.prediction-main p {
-    max-width: 650px;
-    color: #b7c6d9;
-    line-height: 1.6;
-}
-
-.prediction-symbol {
-    font-size: 55px;
-    filter: drop-shadow(0 0 15px rgba(0, 220, 255, 0.35));
-}
-
-.brain-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.brain-card {
-    min-width: 0;
-    padding: 23px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--card);
-}
-
-.brain-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    color: #aabbd2;
-    font-size: 14px;
-}
-
-.brain-card-top span:last-child {
-    font-size: 20px;
-}
-
-.brain-card h3 {
-    margin: 18px 0;
-    color: #fff;
-    font-size: 29px;
-}
-
-.brain-progress {
-    width: 100%;
-    height: 8px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: rgba(150, 175, 205, 0.15);
-}
-
-.brain-progress-fill {
-    width: 0%;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #00c6e8, #647bff);
-    transition: width 0.5s ease;
-}
-
-.trend-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.trend-card h3 {
-    color: #61dff5;
-}
-
-.trend-card p {
-    color: #91a5bd;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.brain-info {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    padding: 20px 23px;
-    margin-bottom: 15px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--card);
-}
-
-.brain-info div {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    flex: 1;
-}
-
-.brain-info span {
-    color: #91a5bd;
-    font-size: 12px;
-}
-
-.brain-info strong {
-    color: #fff;
-    font-size: 14px;
-}
-
-.brain-info button {
-    padding: 11px 17px;
-    border: 1px solid rgba(0, 210, 255, 0.35);
-    border-radius: 9px;
-    background: rgba(0, 190, 230, 0.12);
-    color: #61dff5;
-    cursor: pointer;
-    font: inherit;
-    transition: 0.2s ease;
-}
-
-.brain-info button:hover {
-    background: rgba(0, 190, 230, 0.22);
-}
-
-.brain-error {
-    min-height: 18px;
-    margin-top: 10px;
-    color: #ff8585;
-    font-size: 13px;
-}
-
-@media (max-width: 1000px) {
-    .brain-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .brain-intro,
-    .prediction-card {
-        align-items: flex-start;
-        padding: 22px;
-    }
-
-    .brain-icon,
-    .prediction-symbol {
-        font-size: 38px;
-    }
-
-    .brain-grid,
-    .trend-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .prediction-main h2 {
-        font-size: 27px;
-    }
-
-    .brain-info {
-        align-items: stretch;
-        flex-direction: column;
-    }
+@media (max-width:980px){
+  .brain-head{align-items:flex-start;flex-direction:column;gap:14px}
+  .brain-grid{grid-template-columns:1fr}
+  .brain-grid>div{border-left:0;padding-left:0;padding-top:14px;border-top:1px solid var(--line)}
+  .brain-grid>div:first-child{border-top:0;padding-top:0}
+  .trend-grid{grid-template-columns:1fr}
 }

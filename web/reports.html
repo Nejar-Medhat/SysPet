@@ -3,263 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#081426">
+    <meta name="theme-color" content="#141311">
 
     <title>SysPet | Reports</title>
 
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="reports.css">
 </head>
 
 <body>
 
-<div class="app-container">
+    <div class="app-container">
 
-    <aside class="sidebar">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">🐾</div>
-            <div>
-                <h2>SysPet</h2>
-                <span>Fatosa System</span>
+            <div class="brand">
+                <div class="brand-name">SysPet</div>
+                <div class="brand-sub">Fatosa &middot; system companion</div>
             </div>
-        </div>
-
-        <div class="sidebar-section">
-            <p class="section-label">MAIN MENU</p>
 
             <nav class="navigation">
-                <a href="/dashboard.html" class="nav-link">
-                    <span>⌂</span> Dashboard
-                </a>
-                <a href="/monitoring.html" class="nav-link">
-                    <span>▤</span> Monitoring
-                </a>
-                <a href="/mood-lab.html" class="nav-link">
-                    <span>◉</span> Mood Lab
-                </a>
-                <a href="/security-center.html" class="nav-link">
-                    <span>🛡</span> Security Center
-                </a>
-                <a href="/brain-center.html" class="nav-link">
-                    <span>🧠</span> Brain Center
-                </a>
-                <a href="/reports.html" class="nav-link active">
-                    <span>▥</span> Reports
-                </a>
+                <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="/monitoring.html" class="nav-link">Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link">Mood Lab</a>
+                <a href="/security-center.html" class="nav-link">Security Center</a>
+                <a href="/brain-center.html" class="nav-link">Brain Center</a>
+                <a href="#" class="nav-link active">Reports</a>
             </nav>
-        </div>
 
-        <div class="sidebar-section">
-            <p class="section-label">PERSONAL</p>
-
-            <nav class="navigation">
-                <a href="/achievements.html" class="nav-link">
-                    <span>🏆</span> Achievements
-                </a>
-                <a href="/settings.html" class="nav-link">
-                    <span>⚙</span> Settings
-                </a>
+            <nav class="navigation personal">
+                <p class="section-label">Personal</p>
+                <a href="/achievements.html" class="nav-link">Achievements</a>
+                <a href="/settings.html" class="nav-link">Settings</a>
             </nav>
-        </div>
 
-        <div class="sidebar-footer">
-            <div class="status-dot"></div>
-            <span>SysPet Interface</span>
-        </div>
-
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <p class="topbar-label">SYSTEM COMPANION</p>
-                <h1>System Reports</h1>
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>live &middot; 4s</span>
             </div>
 
-            <div class="topbar-right">
-                <div class="mode-indicator">
-                    <span class="status-dot"></span>
-                    <span id="report-connection">Connecting...</span>
-                </div>
-                <div class="profile-icon">🐾</div>
-            </div>
-        </header>
+        </aside>
 
-        <section class="welcome-section">
-            <div>
-                <p class="welcome-label">SYSTEM PERFORMANCE SUMMARY</p>
-                <h2>Your system activity report.</h2>
-                <p>Review system performance, resource usage, and activity during the last 60 minutes.</p>
-                <p id="report-generated">Waiting for report...</p>
-            </div>
 
-            <button id="refresh-report" class="report-refresh">
-                ↻ Refresh Report
-            </button>
-        </section>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
 
-        <section class="report-coverage">
-            <div>
-                <p class="report-label">REPORT PERIOD</p>
-                <h2 id="report-period">Last 60 Minutes</h2>
-                <p id="report-times">Waiting for data...</p>
-            </div>
+            <!-- TOP BAR -->
+            <header class="topbar">
 
-            <div class="coverage-status">
-                <span id="coverage-badge">Checking...</span>
-                <p id="coverage-message">Checking available data coverage...</p>
-            </div>
-        </section>
-
-        <section class="report-grid">
-
-            <article class="report-card">
-                <div class="report-card-heading">
-                    <h3>CPU Average</h3>
-                    <span>⚡</span>
-                </div>
-                <strong id="cpu-average">--</strong>
-                <p>Maximum: <span id="cpu-maximum">--</span></p>
-            </article>
-
-            <article class="report-card">
-                <div class="report-card-heading">
-                    <h3>RAM Average</h3>
-                    <span>🧠</span>
-                </div>
-                <strong id="ram-average">--</strong>
-                <p>Maximum: <span id="ram-maximum">--</span></p>
-            </article>
-
-            <article class="report-card">
-                <div class="report-card-heading">
-                    <h3>Disk Usage</h3>
-                    <span>💾</span>
-                </div>
-                <strong id="disk-average">--</strong>
-                <p>Average storage utilization</p>
-            </article>
-
-            <article class="report-card">
-                <div class="report-card-heading">
-                    <h3>System Readings</h3>
-                    <span>📊</span>
-                </div>
-                <strong id="sample-count">--</strong>
-                <p>Collected samples</p>
-            </article>
-
-        </section>
-
-        <section class="report-section">
-            <div class="report-section-heading">
                 <div>
-                    <p class="welcome-label">NETWORK ACTIVITY</p>
-                    <h2>Data Transfer</h2>
+                    <p class="topbar-label">System companion</p>
+                    <h1>System Reports</h1>
                 </div>
-            </div>
 
-            <div class="report-grid two-columns">
-
-                <article class="report-card">
-                    <div class="report-card-heading">
-                        <h3>Data Received</h3>
-                        <span>⬇️</span>
+                <div class="topbar-right">
+                    <div class="mode-indicator">
+                        <span class="status-dot"></span>
+                        <span id="report-connection">Connecting...</span>
                     </div>
-                    <strong id="network-received">--</strong>
-                    <p>Incoming network traffic</p>
-                </article>
 
-                <article class="report-card">
-                    <div class="report-card-heading">
-                        <h3>Data Sent</h3>
-                        <span>⬆️</span>
-                    </div>
-                    <strong id="network-sent">--</strong>
-                    <p>Outgoing network traffic</p>
-                </article>
-
-            </div>
-        </section>
-
-        <section class="report-section">
-            <div class="report-section-heading">
-                <div>
-                    <p class="welcome-label">SYSTEM ACTIVITY</p>
-                    <h2>Additional Statistics</h2>
+                    <div class="profile-icon">&#128062;</div>
                 </div>
+
+            </header>
+
+
+            <div class="content">
+
+                <!-- INTRO ROW -->
+                <section class="report-head">
+
+                    <div class="report-intro">
+                        <p class="welcome-label">System performance summary</p>
+                        <h2>Your system activity report.</h2>
+                        <p class="report-sub">
+                            Review system performance, resource usage, and activity during the last 60 minutes.
+                        </p>
+                    </div>
+
+                    <div class="report-actions">
+                        <span id="report-generated" class="report-generated">Waiting for report...</span>
+                        <button id="refresh-report" class="report-refresh" type="button">&#8635; Refresh Report</button>
+                    </div>
+
+                </section>
+
+
+                <!-- REPORT PERIOD -->
+                <section class="report-coverage">
+
+                    <div>
+                        <p class="welcome-label">Report period</p>
+                        <h2 id="report-period">Last 60 Minutes</h2>
+                        <p id="report-times" class="report-times">Waiting for data...</p>
+                    </div>
+
+                    <div class="coverage-side">
+                        <span id="coverage-badge">Checking...</span>
+                        <p id="coverage-message" class="coverage-message">Checking available data coverage...</p>
+                    </div>
+
+                </section>
+
+
+                <!-- CHART AND AVERAGES -->
+                <section class="report-main">
+
+                    <section class="chart-card">
+
+                        <div class="chart-head">
+                            <h2>Last hour</h2>
+                            <div class="chart-legend">
+                                <span><i class="cpu"></i>CPU</span>
+                                <span><i class="ram"></i>RAM</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-plot">
+                            <div class="chart-ylab">
+                                <span>100</span>
+                                <span>75</span>
+                                <span>50</span>
+                                <span>25</span>
+                                <span>0</span>
+                            </div>
+
+                            <div class="chart-canvas">
+                                <canvas id="cpuChart" width="1200" height="300"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-xlab">
+                            <span id="chart-start">--:--</span>
+                            <span id="chart-end">--:--</span>
+                        </div>
+
+                    </section>
+
+
+                    <div class="report-cards">
+
+                        <article class="report-card">
+                            <div class="report-card-heading">
+                                <span>CPU Average</span>
+                                <span>&#9889;</span>
+                            </div>
+                            <strong id="cpu-average">--</strong>
+                            <p>Maximum: <span id="cpu-maximum">--</span></p>
+                        </article>
+
+                        <article class="report-card">
+                            <div class="report-card-heading">
+                                <span>RAM Average</span>
+                                <span>&#129504;</span>
+                            </div>
+                            <strong id="ram-average">--</strong>
+                            <p>Maximum: <span id="ram-maximum">--</span></p>
+                        </article>
+
+                        <article class="report-card">
+                            <div class="report-card-heading">
+                                <span>Disk Usage</span>
+                                <span>&#128190;</span>
+                            </div>
+                            <strong id="disk-average">--</strong>
+                            <p>Average storage utilization</p>
+                        </article>
+
+                        <article class="report-card">
+                            <div class="report-card-heading">
+                                <span>System Readings</span>
+                                <span>&#128202;</span>
+                            </div>
+                            <strong id="sample-count">--</strong>
+                            <p>Collected samples</p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PET MEMORY -->
+                <section class="report-mem">
+
+                    <div class="mem-head">
+                        <p class="welcome-label">Pet memory</p>
+                        <h2>Worst Day of the Week</h2>
+                    </div>
+
+                    <div class="mem-cards">
+
+                        <article class="report-card mem-card">
+                            <div class="report-card-heading">
+                                <span>Worst Day Fatosa Remembers</span>
+                                <span>&#129504;</span>
+                            </div>
+                            <strong id="memory-worst-day">--</strong>
+                            <p><span id="memory-worst-average">--</span> average CPU</p>
+                        </article>
+
+                        <article class="report-card mem-card">
+                            <div class="report-card-heading">
+                                <span>History Behind It</span>
+                                <span>&#128202;</span>
+                            </div>
+                            <strong id="memory-readings">--</strong>
+                            <p id="memory-history">Waiting for Fatosa's memory...</p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NETWORK AND EXTRA STATISTICS -->
+                <section class="report-bottom">
+
+                    <div class="report-net">
+
+                        <div class="report-section-heading">
+                            <p class="welcome-label">Network activity</p>
+                            <h2>Data Transfer</h2>
+                        </div>
+
+                        <div class="report-net-cards">
+
+                            <article class="report-card">
+                                <div class="report-card-heading">
+                                    <span>Data Received</span>
+                                    <span>&#11015;</span>
+                                </div>
+                                <strong id="network-received">--</strong>
+                                <p>Incoming network traffic</p>
+                            </article>
+
+                            <article class="report-card">
+                                <div class="report-card-heading">
+                                    <span>Data Sent</span>
+                                    <span>&#11014;</span>
+                                </div>
+                                <strong id="network-sent">--</strong>
+                                <p>Outgoing network traffic</p>
+                            </article>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="report-stats">
+
+                        <div class="report-section-heading">
+                            <p class="welcome-label">System activity</p>
+                            <h2>Additional Statistics</h2>
+                        </div>
+
+                        <table class="stats-table">
+                            <tr>
+                                <td>Load Average (1 min)</td>
+                                <td class="value" id="load-1">--</td>
+                            </tr>
+                            <tr>
+                                <td>Load Average (5 min)</td>
+                                <td class="value" id="load-5">--</td>
+                            </tr>
+                            <tr>
+                                <td>Load Average (15 min)</td>
+                                <td class="value" id="load-15">--</td>
+                            </tr>
+                            <tr>
+                                <td>Maximum Zombie Processes</td>
+                                <td class="value" id="zombie-maximum">--</td>
+                            </tr>
+                            <tr>
+                                <td>Readings With Zombies</td>
+                                <td class="value" id="zombie-readings">--</td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <p id="report-error" class="report-error"></p>
+
+                <div class="footer">
+                    <span class="load" id="load-line">load &ndash;</span>
+                    <span>SysPet &copy; 2026 &middot; Fatosa is watching over your system</span>
+                </div>
+
             </div>
 
-            <div class="report-grid">
+        </main>
 
-                <article class="report-card">
-                    <h3>Load Average (1 min)</h3>
-                    <strong id="load-1">--</strong>
-                </article>
+    </div>
 
-                <article class="report-card">
-                    <h3>Load Average (5 min)</h3>
-                    <strong id="load-5">--</strong>
-                </article>
-
-                <article class="report-card">
-                    <h3>Load Average (15 min)</h3>
-                    <strong id="load-15">--</strong>
-                </article>
-
-                <article class="report-card">
-                    <h3>Maximum Zombie Processes</h3>
-                    <strong id="zombie-maximum">--</strong>
-                </article>
-
-                <article class="report-card">
-                    <h3>Readings With Zombies</h3>
-                    <strong id="zombie-readings">--</strong>
-                </article>
-
-            </div>
-        </section>
-
-        <p id="report-error" class="report-error"></p>
-
-    <h2 style="margin-top:28px">Last hour</h2>
-<canvas id="cpuChart" width="1200" height="300" style="width:100%;border-radius:8px;margin-top:8px"></canvas>
-<script>
-(function(){
-  var c=document.getElementById('cpuChart');
-  if(!c) return;
-  var ctx=c.getContext('2d');
-  fetch('/api/report').then(function(r){return r.json()}).then(function(d){
-    var s=d.series||[];
-    var W=c.width,H=c.height,pad=30;
-    ctx.fillStyle='#12151c';ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='#2a3140';ctx.lineWidth=1;
-    for(var g=0;g<=4;g++){var y=pad+(H-2*pad)*g/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();}
-    if(s.length<2){ctx.fillStyle='#8b93a3';ctx.font='13px sans-serif';ctx.fillText('Not enough data yet',pad,H/2);return;}
-    function px(i){return pad+(W-2*pad)*i/(s.length-1);}
-    function py(v){return pad+(H-2*pad)*(1-Math.min(100,Math.max(0,v))/100);}
-    ctx.strokeStyle='#ff5a5f';ctx.lineWidth=2;ctx.beginPath();
-    s.forEach(function(p,i){var x=px(i),y=py(p.cpu);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-    ctx.stroke();
-    ctx.strokeStyle='#4aa8ff';ctx.lineWidth=2;ctx.beginPath();
-    s.forEach(function(p,i){var x=px(i),y=py(p.ram);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-    ctx.stroke();
-    ctx.fillStyle='#8b93a3';ctx.font='11px sans-serif';
-    ctx.fillText('100',4,pad+4);ctx.fillText('0',10,H-pad+4);
-    ctx.fillText(s[0].t.slice(11,16),pad,H-8);
-    ctx.fillText(s[s.length-1].t.slice(11,16),W-pad-34,H-8);
-    ctx.fillStyle='#ff5a5f';ctx.fillText('CPU',W-pad-64,pad-10);
-    ctx.fillStyle='#4aa8ff';ctx.fillText('RAM',W-pad-24,pad-10);
-  });
-})();
-</script>
-</main>
-</div>
-
-<script src="reports.js"></script>
-
-
+    <script src="/reports.js"></script>
+    <script src="/reports-live.js"></script>
 </body>
 </html>

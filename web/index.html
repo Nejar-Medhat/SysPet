@@ -3,111 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#081426">
+    <meta name="theme-color" content="#141311">
     <title>SysPet | Welcome to Fatosa</title>
     <link rel="stylesheet" href="welcome.css">
 </head>
 
 <body>
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
+    <div class="shell">
+        <div class="bar">
+            <div class="brandblock">
+                <b>SysPet</b>
+                <span class="label">Your system companion</span>
+            </div>
 
-    <header class="welcome-header">
-        <a class="brand" href="/">
-            <span class="brand-icon">🐾</span>
-            <span>
-                <strong>SysPet</strong>
-                <small>YOUR SYSTEM COMPANION</small>
-            </span>
-        </a>
-
-        <div class="online-status">
-            <span class="status-dot"></span>
-            SYSTEM INTERFACE
+            <div class="bar-right">
+                <div class="status"><span class="dot"></span>system interface</div>
+                <a class="enter" href="/dashboard.html">Enter SysPet <span>&rarr;</span></a>
+            </div>
         </div>
-    </header>
 
-    <main class="hero">
-        <section class="hero-content">
-            <div class="eyebrow">
-                <span class="eyebrow-line"></span>
-                MEET YOUR NEW SYSTEM COMPANION
-            </div>
+        <div class="body">
+            <div class="well">
+                <div class="ring r2"></div>
+                <div class="ring r1"></div>
 
-            <h1>
-                Your computer<br>
-                has <span>feelings.</span>
-            </h1>
+                <img src="/fatosa.svg" alt="Fatosa, the SysPet robot red panda">
 
-            <p class="description">
-                Meet Fatosa! Your intelligent system companion.
-                She monitors your computer, understands its condition,
-                detects unusual activity, and predicts possible problems.
-            </p>
+                <div class="float ft"><span style="color:var(--accent)">&#10022;</span>smart companion</div>
+                <div class="float fb"><span style="color:var(--green)">&#9679;</span>always watching</div>
 
-            <div class="hero-actions">
-                <a class="enter-button" href="/dashboard.html">
-                    Enter SysPet
-                    <span>→</span>
-                </a>
-
-                <div class="version-label">
-                    <span class="status-dot"></span>
-                    Fatosa is ready
-                </div>
-            </div>
-
-            <div class="feature-preview">
-                <div class="feature">
-                    <span class="feature-icon">📊</span>
-                    <span>Live Monitoring</span>
-                </div>
-
-                <div class="feature">
-                    <span class="feature-icon">🧠</span>
-                    <span>Smart Predictions</span>
-                </div>
-
-                <div class="feature">
-                    <span class="feature-icon">🛡️</span>
-                    <span>System Protection</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="hero-character">
-            <div class="character-orbit orbit-one"></div>
-            <div class="character-orbit orbit-two"></div>
-
-            <div class="character-glow"></div>
-
-            <div class="character-card">
-                <img src="/fatosa.svg"
-                     alt="Fatosa, the SysPet robot red panda">
-
-                <div class="character-name">
-                    <span class="status-dot"></span>
+                <div class="plate">
+                    <span class="dot"></span>
                     <div>
-                        <strong>FATOSA</strong>
-                        <small>YOUR DIGITAL COMPANION</small>
+                        <b>FATOSA</b>
+                        <small>Your digital companion</small>
                     </div>
                 </div>
             </div>
 
-            <div class="floating-tag tag-top">
-                <span>✦</span> SMART COMPANION
-            </div>
+            <div class="copy">
+                <div class="eyebrow"><i></i>Meet your new system companion</div>
 
-            <div class="floating-tag tag-bottom">
-                <span>●</span> ALWAYS WATCHING
-            </div>
-        </section>
-    </main>
+                <h1>Your computer<br>has <em>feelings.</em></h1>
 
-    <footer class="welcome-footer">
-        <span>SysPet © 2026</span>
+                <p class="desc">
+                    Meet Fatosa! Your intelligent system companion.
+                    She monitors your computer, understands its condition,
+                    detects unusual activity, and predicts possible problems.
+                </p>
+
+                <div class="ready"><span class="dot"></span>Fatosa is ready</div>
+
+                <div class="crew">
+                    <div class="k">Made by</div>
+                    <div class="names">
+                        <span class="n">Nejar Medhat</span><span class="n">Nada Khaled</span>
+                        <span class="n">Ahmed Hisham</span><span class="n">Youssef Mahmoud</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="strip">
+            <div class="cell">
+                <div class="k"><b></b>Live monitoring</div>
+                <div class="v">cpu &middot; memory &middot; disk</div>
+            </div>
+            <div class="cell">
+                <div class="k"><b></b>Smart predictions</div>
+                <div class="v">fatosa's brain</div>
+            </div>
+            <div class="cell">
+                <div class="k"><b></b>System protection</div>
+                <div class="v">guard dog</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span>SysPet &copy; 2026</span>
         <span>Built to understand your system.</span>
-        <span>Powered by Fatosa 🐾</span>
+        <span>Powered by Fatosa &#128062;</span>
     </footer>
 </body>
 </html>

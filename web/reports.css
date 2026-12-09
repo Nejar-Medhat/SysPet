@@ -1,212 +1,191 @@
-/* ==========================================
-   SysPet - Reports Page
-========================================== */
+/* SysPet dashboard - hybrid design (settled option 2)
+   Same markup hooks as before: every id and class that app.js and the /api
+   endpoints touch is kept, so only the look changes. */
 
-.report-refresh {
-    padding: 13px 20px;
-    border: 1px solid rgba(0, 220, 255, 0.35);
-    border-radius: 12px;
-    background: rgba(0, 210, 255, 0.12);
-    color: #62eaff;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s ease;
-    white-space: nowrap;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#141311; --ink:#F2EFE9; --muted:#B5AFA2; --dim:#8B8579; --dim2:#7A756A;
+  --line:#2E2C26; --card:#191714; --card2:#1C1A16;
+  --accent:#E97448; --green:#57C08A; --amber:#E5B45E; --blue:#7FB3F2; --red:#E2705A;
+  --mono:'JetBrains Mono','Noto Color Emoji',monospace;
 }
 
-.report-refresh:hover {
-    background: rgba(0, 210, 255, 0.22);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(0, 210, 255, 0.12);
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;overflow:hidden;padding:14px;display:flex;
+  background:var(--bg);color:var(--ink);
+  font-family:'Inter','Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;
 }
 
-.report-coverage {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-    padding: 25px;
-    margin-bottom: 28px;
-    border: 1px solid rgba(0, 210, 255, 0.15);
-    border-radius: 18px;
-    background: linear-gradient(
-        120deg,
-        rgba(12, 37, 65, 0.95),
-        rgba(10, 27, 50, 0.95)
-    );
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.welcome-label,.topbar-label,.section-label{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
 }
 
-.report-label {
-    color: #58dff5;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    margin-bottom: 8px;
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;
+  flex:0 0 auto;box-shadow:0 0 0 3px rgba(87,192,138,.14)}
+
+/* ---------- framed app shell ---------- */
+.app-container{position:relative;flex:1 1 auto;min-width:0;display:flex;overflow:hidden;
+  border:1px solid #35312A;border-radius:4px;background:#161512}
+.app-container:before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-340px;
+  border-radius:50%;background:radial-gradient(circle,rgba(233,116,72,.11) 0%,rgba(233,116,72,0) 62%)}
+.app-container>*{position:relative;z-index:2}
+
+/* ---------- sidebar ---------- */
+.sidebar{width:216px;flex:0 0 216px;border-right:1px solid var(--line);
+  padding:30px 22px 24px;display:flex;flex-direction:column;min-height:0}
+.brand-name{font-size:20px;font-weight:700;letter-spacing:-.03em}
+.brand-sub{font-size:11px;color:var(--dim);margin-top:3px}
+
+.navigation{margin-top:32px;display:flex;flex-direction:column;gap:1px}
+.navigation .section-label{padding-left:12px;margin-bottom:6px}
+.nav-link{font-size:13px;color:#A5A093;padding:7px 0 7px 12px;border-left:2px solid transparent}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:var(--ink);font-weight:600;border-left:2px solid var(--accent)}
+.navigation.personal{margin-top:22px}
+
+.sidebar-footer{margin-top:auto;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap}
+
+/* ---------- main column ---------- */
+.main-content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+
+.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px 30px 16px;border-bottom:1px solid var(--line)}
+.topbar h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.mode-indicator{display:flex;align-items:center;gap:7px;border:1px solid #3A372F;border-radius:999px;
+  padding:5px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#D6D1C6}
+.profile-icon{width:30px;height:30px;border-radius:50%;border:1px solid #3A372F;background:#1C1A16;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.content{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:14px 30px 4px;
+  min-height:760px}
+
+/* ---------- welcome line ---------- */
+.welcome-section{flex:0 0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.welcome-section h2{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.welcome-line{font-size:11px;color:var(--muted);margin-left:auto;text-align:right}
+
+/* ---------- shared card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  display:flex;flex-direction:column;min-height:0}
+.card-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+
+/* ---------- footer ---------- */
+.footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 2px;font-family:var(--mono);font-size:9.5px;color:var(--dim2)}
+.footer .load{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Reports ---------- */
+.content{padding:16px 30px 8px;gap:10px;min-height:0}
+
+/* intro row */
+.report-head{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.report-intro h2{font-size:20px;font-weight:600;letter-spacing:-.03em;margin-top:5px}
+.report-sub{font-size:11.5px;color:var(--muted);margin-top:4px;max-width:620px;line-height:1.55}
+.report-actions{flex:0 0 auto;display:flex;align-items:center;gap:16px;padding-bottom:2px}
+.report-generated{font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap}
+
+#refresh-report{border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:#1A1512;
+  font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;padding:9px 14px;
+  white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+#refresh-report:hover{background:#F0834F;border-color:#F0834F}
+#refresh-report:disabled{opacity:.55;cursor:default}
+
+/* report period strip */
+.report-coverage{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:26px;
+  border:1px solid var(--line);border-radius:3px;background:var(--card);padding:11px 18px}
+.report-coverage h2{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.report-times{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:6px}
+.coverage-side{text-align:right;max-width:540px}
+#coverage-badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+  padding:4px 8px;border-radius:2px;background:#201E1A;color:var(--dim)}
+#coverage-badge.complete{background:#1B2A21;color:var(--green)}
+#coverage-badge.partial{background:#2A2118;color:var(--amber)}
+.coverage-message{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.4}
+
+/* chart beside the four averages */
+.report-main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:11px;min-height:0}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 16px 0}
+.chart-head h2{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.chart-legend{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+.chart-legend i{display:inline-block;width:9px;height:2px;margin-right:5px;vertical-align:middle}
+.chart-legend .cpu{background:var(--accent)}
+.chart-legend .ram{background:var(--blue)}
+.chart-plot{flex:1 1 auto;display:flex;gap:9px;padding:10px 16px 0;min-height:0}
+.chart-ylab{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;
+  flex:0 0 auto;font-family:var(--mono);font-size:9px;color:var(--dim2);padding-bottom:1px}
+.chart-canvas{flex:1 1 auto;min-width:0;position:relative}
+.chart-canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart-xlab{display:flex;justify-content:space-between;padding:4px 16px 10px;margin-left:26px;
+  font-family:var(--mono);font-size:9px;color:var(--dim2)}
+
+.report-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+
+.report-card{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:11px 15px;display:flex;flex-direction:column;min-height:0}
+.report-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;color:var(--muted)}
+.report-card-heading span:last-child{font-size:13px;color:var(--dim)}
+.report-card strong{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:9px}
+.report-card p{font-size:10px;color:var(--dim2);margin-top:auto;padding-top:6px;line-height:1.4}
+.report-card p span{font-family:var(--mono);color:var(--muted)}
+
+/* pet memory band */
+.report-mem{flex:0 0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;align-items:center}
+.mem-head h2{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.mem-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+.report-card.mem-card{padding:10px 15px}
+.report-card.mem-card strong{font-size:21px;margin-top:7px}
+.report-card.mem-card p{margin-top:5px;padding-top:0}
+
+/* network and the extra statistics */
+.report-bottom{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+.report-section-heading{margin-bottom:8px}
+.report-section-heading h2{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.report-net{display:flex;flex-direction:column;min-height:0}
+.report-net-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1 1 auto;min-height:0}
+.report-stats{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:11px 15px;display:flex;flex-direction:column;min-height:0}
+
+.stats-table{width:100%;border-collapse:collapse}
+.stats-table tr{border-top:1px dotted #2A2822}
+.stats-table tr:first-child{border-top:0}
+.stats-table td{padding:6px 0;font-size:11.5px;color:var(--muted);vertical-align:baseline}
+.stats-table td.value{text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+
+.report-error{display:none}
+.report-error.visible{display:block;font-size:12px;color:var(--red);padding:0 2px}
+
+/* ---------- smaller windows ---------- */
+@media (max-height:820px){
+  .report-coverage{padding:9px 16px}
+  .report-card{padding:9px 13px}
+  .report-card strong{font-size:23px}
+  .stats-table td{padding:5px 0}
+  /* a 768-tall window has to give the chart its room back */
+  .report-sub{display:none}
+  .report-card.mem-card{padding:8px 14px}
+  .report-card.mem-card strong{font-size:19px;margin-top:6px}
+  .report-mem .mem-head h2{font-size:14px}
+  .chart-card{min-height:140px}
 }
-
-.report-coverage h2 {
-    color: #f1f8ff;
-    font-size: 23px;
-    margin-bottom: 8px;
+@media (max-width:1180px){
+  .report-main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .report-card strong{font-size:23px}
 }
-
-.report-coverage p {
-    color: #91a8bf;
-    font-size: 13px;
-}
-
-.coverage-status {
-    text-align: right;
-    max-width: 300px;
-}
-
-#coverage-badge {
-    display: inline-block;
-    padding: 8px 14px;
-    border-radius: 20px;
-    background: rgba(0, 210, 255, 0.12);
-    color: #60eaff;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-#coverage-badge.partial {
-    background: rgba(255, 184, 77, 0.12);
-    color: #ffc36b;
-}
-
-#coverage-badge.complete {
-    background: rgba(62, 220, 155, 0.12);
-    color: #58e5ad;
-}
-
-.report-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 28px;
-}
-
-.report-grid.two-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.report-card {
-    min-width: 0;
-    padding: 23px;
-    border: 1px solid rgba(91, 171, 220, 0.13);
-    border-radius: 17px;
-    background: linear-gradient(
-        145deg,
-        rgba(15, 39, 66, 0.96),
-        rgba(10, 27, 49, 0.96)
-    );
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-    transition: 0.25s ease;
-}
-
-.report-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 220, 255, 0.35);
-}
-
-.report-card-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-}
-
-.report-card h3 {
-    color: #b7cbe0;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.report-card-heading span {
-    font-size: 21px;
-}
-
-.report-card strong {
-    display: block;
-    color: #60eaff;
-    font-size: 30px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    overflow-wrap: anywhere;
-}
-
-.report-card p {
-    color: #819ab4;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.report-card p span {
-    color: #d5e9fa;
-    font-weight: 600;
-}
-
-.report-section {
-    margin-top: 32px;
-}
-
-.report-section-heading {
-    margin-bottom: 18px;
-}
-
-.report-section-heading h2 {
-    color: #eff7ff;
-    font-size: 22px;
-    margin-top: 5px;
-}
-
-.report-error {
-    display: none;
-    padding: 15px 18px;
-    margin: 20px 0;
-    border: 1px solid rgba(255, 100, 100, 0.3);
-    border-radius: 12px;
-    background: rgba(255, 70, 70, 0.08);
-    color: #ff9999;
-    font-size: 13px;
-}
-
-.report-error.visible {
-    display: block;
-}
-
-/* Responsive layout */
-
-@media (max-width: 1100px) {
-    .report-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .report-coverage {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .coverage-status {
-        text-align: left;
-    }
-
-    .report-grid,
-    .report-grid.two-columns {
-        grid-template-columns: 1fr;
-    }
-
-    .report-refresh {
-        width: 100%;
-    }
-
-    .report-card {
-        padding: 19px;
-    }
+@media (max-width:980px){
+  .report-head{align-items:flex-start;flex-direction:column;gap:12px}
+  .report-main,.report-bottom{grid-template-columns:minmax(0,1fr)}
+  .chart-card{min-height:220px}
 }

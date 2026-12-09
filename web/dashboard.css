@@ -1,0 +1,328 @@
+/* SysPet dashboard - hybrid design (settled option 2)
+   Same markup hooks as before: every id and class that app.js and the /api
+   endpoints touch is kept, so only the look changes. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#141311; --ink:#F2EFE9; --muted:#B5AFA2; --dim:#8B8579; --dim2:#7A756A;
+  --line:#2E2C26; --card:#191714; --card2:#1C1A16;
+  --accent:#E97448; --green:#57C08A; --amber:#E5B45E; --blue:#7FB3F2; --red:#E2705A;
+  --mono:'JetBrains Mono','Noto Color Emoji',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;overflow:hidden;padding:14px;display:flex;
+  background:var(--bg);color:var(--ink);
+  font-family:'Inter','Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.welcome-label,.topbar-label,.section-label{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+}
+
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;
+  flex:0 0 auto;box-shadow:0 0 0 3px rgba(87,192,138,.14)}
+
+/* ---------- framed app shell ---------- */
+.app-container{position:relative;flex:1 1 auto;min-width:0;display:flex;overflow:hidden;
+  border:1px solid #35312A;border-radius:4px;background:#161512}
+.app-container:before{content:"";position:absolute;width:820px;height:820px;right:-260px;top:-340px;
+  border-radius:50%;background:radial-gradient(circle,rgba(233,116,72,.11) 0%,rgba(233,116,72,0) 62%)}
+.app-container>*{position:relative;z-index:2}
+
+/* ---------- sidebar ---------- */
+.sidebar{width:216px;flex:0 0 216px;border-right:1px solid var(--line);
+  padding:30px 22px 24px;display:flex;flex-direction:column;min-height:0}
+.brand-name{font-size:20px;font-weight:700;letter-spacing:-.03em}
+.brand-sub{font-size:11px;color:var(--dim);margin-top:3px}
+
+.navigation{margin-top:32px;display:flex;flex-direction:column;gap:1px}
+.navigation .section-label{padding-left:12px;margin-bottom:6px}
+.nav-link{font-size:13px;color:#A5A093;padding:7px 0 7px 12px;border-left:2px solid transparent}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:var(--ink);font-weight:600;border-left:2px solid var(--accent)}
+.navigation.personal{margin-top:22px}
+
+.sidebar-footer{margin-top:auto;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap}
+
+/* ---------- main column ---------- */
+.main-content{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+
+.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px 30px 16px;border-bottom:1px solid var(--line)}
+.topbar h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:4px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.mode-indicator{display:flex;align-items:center;gap:7px;border:1px solid #3A372F;border-radius:999px;
+  padding:5px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#D6D1C6}
+.profile-icon{width:30px;height:30px;border-radius:50%;border:1px solid #3A372F;background:#1C1A16;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.content{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:14px 30px 4px;
+  min-height:760px}
+
+/* ---------- welcome line ---------- */
+.welcome-section{flex:0 0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.welcome-section h2{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.welcome-line{font-size:11px;color:var(--muted);margin-left:auto;text-align:right}
+
+/* ---------- pet hero + metrics ---------- */
+.pet-section{flex:1 1 auto;min-height:298px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  display:flex;flex-direction:column;min-height:0}
+
+.mood-card{flex-direction:row;align-items:stretch;justify-content:space-between;gap:20px;padding:22px 24px}
+.pet-information{display:flex;flex-direction:column;justify-content:center;min-width:0;max-width:520px}
+.pet-status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mood-name{font-size:38px;line-height:1;font-weight:600;letter-spacing:-.045em;margin-top:14px}
+.mood-description{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+.pet-message{font-size:12.5px;color:var(--ink);margin-top:12px;padding-left:11px;
+  border-left:2px solid var(--accent);line-height:1.5}
+.ascii-face{font-family:var(--mono);font-size:11px;line-height:1.15;color:var(--dim);
+  white-space:pre;margin-top:12px;min-height:62px}
+.time-of-day{font-size:11px;color:var(--dim2);margin-top:10px}
+
+.pet-display{display:flex;align-items:center;justify-content:center;flex:0 0 300px}
+.portrait{position:relative;width:100%;height:100%;min-height:230px;display:flex;
+  align-items:center;justify-content:center}
+.portrait .ring{position:absolute;width:240px;height:240px;border-radius:50%;border:1px solid #2A2822;
+  background:radial-gradient(circle at 50% 42%,#262219 0%,#191714 70%)}
+.fatosa-container{position:relative;z-index:2;width:100%;display:flex;align-items:center;
+  justify-content:center;animation:fatosa-float 3s ease-in-out infinite}
+.fatosa-container img,.fatosa-container svg{display:block;width:100%;max-width:230px;height:auto;
+  overflow:visible;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+
+@keyframes fatosa-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* ---------- metric rail ---------- */
+.metrics-section{display:flex;flex-direction:column;gap:10px;min-width:0}
+.metric-card{flex:1 1 0;min-height:66px;background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:9px 14px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.metric-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.metric-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.metric-value{font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.metric-caption{font-size:10px;color:var(--dim2);margin-top:4px}
+.metric-status{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim2);margin-top:7px}
+.metric-bar{flex:0 0 7px;margin-top:7px;height:7px;border-radius:1px;
+  background:repeating-linear-gradient(90deg,#2A2822 0 5px,transparent 5px 7px)}
+.metric-progress{height:100%;width:0;border-radius:1px;transition:width .4s ease;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 7px)}
+
+/* ---------- alerts + brain ---------- */
+.bottom-section{flex:1 1 auto;min-height:196px;display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+
+.alerts-section,.brain-section{padding:12px 14px;min-height:0}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:0 0 auto}
+.card-title{font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.alert-count{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);border:1px solid #3A372F;border-radius:2px;padding:4px 8px;white-space:nowrap}
+
+.alerts-list{margin-top:10px;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.alert-item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;
+  padding:5px 0 5px 12px;border-top:1px dotted #2A2822}
+.alert-item:first-child{border-top:0}
+.alert-item:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+  border-radius:1px;background:var(--dim)}
+.alert-system:before{background:var(--amber)}
+.alert-security:before{background:var(--red)}
+.alert-prediction:before{background:var(--blue)}
+.alert-item strong{grid-column:2;grid-row:1;font-size:11px;font-weight:500;color:var(--ink);
+  line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.alert-item small{grid-column:1;grid-row:1;font-family:var(--mono);font-size:9px;color:var(--dim2);
+  white-space:nowrap;align-self:center}
+.alert-item p{grid-column:2;grid-row:2;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4}
+.empty-alert{display:flex;align-items:center;gap:10px;padding:16px 0;color:var(--dim)}
+.empty-alert span{color:var(--green);font-size:13px}
+.empty-alert p{font-size:11.5px}
+
+.brain-icon{font-size:13px;line-height:1;opacity:.85}
+.prediction-title{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+.prediction-reason{font-size:11px;color:var(--muted);line-height:1.55;margin-top:9px;max-width:420px}
+
+/* ---------- development tools row ---------- */
+.mood-test-section{flex:0 0 auto;flex-direction:row;align-items:center;gap:18px;padding:8px 16px}
+.section-heading{display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
+.section-heading .card-title{white-space:nowrap}
+.section-note{font-size:9.5px;color:var(--dim2);margin-top:3px;white-space:nowrap}
+.mood-test-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.mood-test-btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted);
+  border:1px solid #3A372F;background:#1C1A16;border-radius:2px;padding:5px 10px;white-space:nowrap}
+.mood-test-btn:hover{color:var(--ink);border-color:#4A463C}
+.mood-test-btn.automatic{flex:0 0 auto;color:#D6D1C6;padding:6px 12px}
+
+/* ---------- footer ---------- */
+.footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 2px;font-family:var(--mono);font-size:9.5px;color:var(--dim2)}
+
+/* ---------- smaller windows ---------- */
+@media (max-width:1180px){
+  .pet-section{grid-template-columns:minmax(0,1fr) 320px}
+  .pet-display{flex:0 0 230px}
+  .mood-name{font-size:36px}
+}
+@media (max-width:980px){
+  .pet-section{grid-template-columns:1fr}
+  .metrics-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bottom-section{grid-template-columns:1fr}
+  .mood-test-section{flex-direction:column;align-items:flex-start;gap:10px}
+  .section-note{white-space:normal}
+}
+
+/* ---------- Fatosa expressions (carried over from style.css) ---------- */
+
+/* Smooth expression transitions */
+#fatosa-character #left-eye,
+#fatosa-character #right-eye,
+#fatosa-character #left-brow,
+#fatosa-character #right-brow,
+#fatosa-character #smile,
+#fatosa-character #mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* HAPPY */
+#fatosa-character.mood-happy #smile {
+    filter: drop-shadow(0 0 5px #31d9f5);
+}
+
+/* TIRED */
+#fatosa-character.mood-tired #left-eye,
+#fatosa-character.mood-tired #right-eye {
+    transform: scaleY(0.45);
+}
+
+/* HUNGRY */
+#fatosa-character.mood-hungry #left-eye,
+#fatosa-character.mood-hungry #right-eye {
+    transform: scale(1.12);
+}
+
+#fatosa-character.mood-hungry #mouth {
+    transform: translateY(5px) scale(0.9);
+}
+
+/* FEVERISH */
+#fatosa-character.mood-feverish #cheeks {
+    filter: sepia(1) saturate(3) hue-rotate(315deg);
+}
+
+/* SCARED */
+#fatosa-character.mood-scared #left-eye,
+#fatosa-character.mood-scared #right-eye {
+    transform: scale(1.25);
+}
+
+#fatosa-character.mood-scared #left-brow {
+    transform: translateY(-5px) rotate(-10deg);
+}
+
+#fatosa-character.mood-scared #right-brow {
+    transform: translateY(-5px) rotate(10deg);
+}
+
+/* WORRIED */
+#fatosa-character.mood-worried #left-brow {
+    transform: rotate(12deg);
+}
+
+#fatosa-character.mood-worried #right-brow {
+    transform: rotate(-12deg);
+}
+
+/* SLEEPING */
+#fatosa-character.mood-sleeping #left-eye,
+#fatosa-character.mood-sleeping #right-eye {
+    transform: scaleY(0.08);
+}
+
+#fatosa-character.mood-sleeping #smile {
+    opacity: 0.5;
+}
+
+
+/* ==========================================
+   FATOSA - IMPROVED EYE EXPRESSIONS
+========================================== */
+
+#fatosa-character #eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s ease;
+}
+
+/* Tired: sleepy eyes */
+#fatosa-character.mood-tired #eyes {
+    transform: scaleY(0.45);
+}
+
+/* Sleeping: completely closed eyes */
+#fatosa-character.mood-sleeping #eyes {
+    transform: scaleY(0.08);
+}
+
+/* Scared: wide open eyes */
+#fatosa-character.mood-scared #eyes {
+    transform: scale(1.2);
+}
+
+
+/* ---------- trend chart ---------- */
+.chart-card,.tail-card,.mood-history-card{padding:12px 14px;min-height:0}
+.mood-history-card{flex:0 0 auto}
+.chart-legend{display:flex;gap:12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim)}
+.chart-legend span{display:flex;align-items:center;gap:5px}
+.chart-legend i{display:block;width:12px;height:2px;background:var(--accent)}
+.chart-legend i.mem{background:var(--green)}
+.chart-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.trend-svg{width:100%;flex:1 1 auto;min-height:0;display:block;overflow:visible}
+.trend-svg .grid line{stroke:#242219;stroke-width:1;vector-effect:non-scaling-stroke}
+.trend-svg .line{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.trend-svg .line.cpu{stroke:var(--accent);stroke-width:2}
+.trend-svg .line.mem{stroke:var(--green);stroke-width:1.5}
+.xaxis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;
+  letter-spacing:.08em;color:var(--dim2)}
+.panel-note{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:8.5px;
+  letter-spacing:.08em;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- collector tail ---------- */
+.tail-table{width:100%;border-collapse:collapse;margin-top:8px}
+.tail-table th{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dim2);text-align:right;font-weight:400;padding:0 0 6px}
+.tail-table th:first-child{text-align:left}
+.tail-table td{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-align:right;
+  padding:3px 0;border-top:1px dotted #2A2822}
+.tail-table td:first-child{text-align:left;color:var(--dim)}
+
+/* ---------- mood history ---------- */
+.mood-legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;
+  font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2)}
+.mood-legend span{display:flex;align-items:center;gap:4px}
+.mood-legend i{display:block;width:7px;height:7px;border-radius:1px}
+.mood-legend i.happy{background:#57C08A}
+.mood-legend i.tired{background:#E5B45E}
+.mood-legend i.hungry{background:#E97448}
+.mood-legend i.feverish{background:#E2705A}
+.mood-legend i.scared{background:#9C7BD6}
+.mood-legend i.worried{background:#7FB3F2}
+.mood-legend i.sleeping{background:#4C5A72}
+.mood-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:9px}
+.mood-cell{display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--dim2)}
+.mood-cell i{display:block;width:100%;height:11px;border-radius:1px;background:#2A2822}
+.mood-cell span{white-space:nowrap}

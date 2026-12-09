@@ -3,206 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#141311">
+
     <title>SysPet | Brain Center</title>
 
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/brain-center.css">
+    <link rel="stylesheet" href="brain-center.css">
 </head>
+
 <body>
 
-<div class="app-container">
+    <div class="app-container">
 
-    <aside class="sidebar">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
 
-        <div class="brand">
-            <div class="brand-icon">🐾</div>
-            <div>
-                <h2>SysPet</h2>
-                <span>Fatosa System</span>
+            <div class="brand">
+                <div class="brand-name">SysPet</div>
+                <div class="brand-sub">Fatosa &middot; system companion</div>
             </div>
-        </div>
-
-        <div class="sidebar-section">
-            <p class="section-label">MAIN MENU</p>
 
             <nav class="navigation">
-                <a href="/dashboard.html" class="nav-link"><span>⌂</span>Dashboard</a>
-                <a href="/monitoring.html" class="nav-link"><span>▤</span>Monitoring</a>
-                <a href="/mood-lab.html" class="nav-link"><span>◉</span>Mood Lab</a>
-                <a href="/security-center.html" class="nav-link"><span>🛡</span>Security Center</a>
-                <a href="/brain-center.html" class="nav-link active"><span>🧠</span>Brain Center</a>
-                <a href="/reports.html" class="nav-link"><span>▥</span>Reports</a>
+                <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="/monitoring.html" class="nav-link">Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link">Mood Lab</a>
+                <a href="/security-center.html" class="nav-link">Security Center</a>
+                <a href="#" class="nav-link active">Brain Center</a>
+                <a href="/reports.html" class="nav-link">Reports</a>
             </nav>
-        </div>
 
-        <div class="sidebar-section">
-            <p class="section-label">PERSONAL</p>
-
-            <nav class="navigation">
-                <a href="/achievements.html" class="nav-link"><span>🏆</span>Achievements</a>
-                <a href="/settings.html" class="nav-link"><span>⚙</span>Settings</a>
+            <nav class="navigation personal">
+                <p class="section-label">Personal</p>
+                <a href="/achievements.html" class="nav-link">Achievements</a>
+                <a href="/settings.html" class="nav-link">Settings</a>
             </nav>
-        </div>
 
-        <div class="sidebar-footer">
-            <div class="status-dot"></div>
-            <span>SysPet Interface</span>
-        </div>
-
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <p class="topbar-label">INTELLIGENT SYSTEM ANALYSIS</p>
-                <h1>Brain Center</h1>
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>live &middot; 4s</span>
             </div>
 
-            <div class="topbar-right">
-                <div class="mode-indicator">
-                    <span class="status-dot"></span>
-                    Live Analysis
-                </div>
-                <div class="profile-icon">🐾</div>
-            </div>
-        </header>
+        </aside>
 
-        <section class="brain-intro">
-            <div>
-                <p class="welcome-label">FATOSA'S INTELLIGENCE</p>
-                <h2>System Prediction Center</h2>
-                <p>
-                    Fatosa analyzes system history, monitors resource trends,
-                    and predicts possible system conditions.
-                </p>
-            </div>
-            <div class="brain-icon">🧠</div>
-        </section>
 
-        <section class="prediction-section">
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
 
-            <div class="section-heading">
+            <!-- TOP BAR -->
+            <header class="topbar">
+
                 <div>
-                    <p class="welcome-label">AI PREDICTION</p>
-                    <h2>Current Prediction</h2>
+                    <p class="topbar-label">Intelligent system analysis</p>
+                    <h1>Brain Center</h1>
                 </div>
-                <span id="brain-connection" class="brain-connection">Connecting...</span>
+
+                <div class="topbar-right">
+                    <div class="mode-indicator">
+                        <span class="status-dot"></span>
+                        Live Analysis
+                    </div>
+
+                    <div class="profile-icon">&#128062;</div>
+                </div>
+
+            </header>
+
+
+            <div class="content">
+
+                <!-- INTRO ROW -->
+                <section class="brain-head">
+
+                    <div class="brain-intro">
+                        <p class="welcome-label">Fatosa's intelligence</p>
+                        <h2>System Prediction Center</h2>
+                        <p>
+                            Fatosa analyzes system history, monitors resource trends,
+                            and predicts possible system conditions.
+                        </p>
+                    </div>
+
+                    <div class="brain-actions">
+                        <span id="brain-connection" class="brain-connection">Connecting...</span>
+                        <button id="refresh-brain" type="button">&#8635; Refresh Analysis</button>
+                        <div class="brain-mark">&#129504;</div>
+                    </div>
+
+                </section>
+
+
+                <!-- ONE SHEET, DIVIDED BY HAIRLINES -->
+                <section class="brain-sheet">
+
+                    <!-- PREDICTION -->
+                    <section class="brain-prediction">
+
+                        <div class="sheet-heading">
+                            <p class="welcome-label">AI prediction</p>
+                            <h2>Current Prediction</h2>
+                        </div>
+
+                        <div class="prediction-body">
+
+                            <div class="prediction-text">
+                                <p class="prediction-label">Fatosa's predicted mood</p>
+                                <h2 id="prediction-value">Loading...</h2>
+                                <p id="prediction-reason">Waiting for brain analysis...</p>
+                            </div>
+
+                            <div class="prediction-symbol">&#128302;</div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- AVERAGES -->
+                    <section class="brain-averages">
+
+                        <div class="sheet-heading">
+                            <p class="welcome-label">Resource analysis</p>
+                            <h2>System Averages</h2>
+                        </div>
+
+                        <div class="brain-grid">
+
+                            <div class="brain-cell">
+                                <div class="brain-card-top">
+                                    <span>CPU Average</span>
+                                    <span>&#9889;</span>
+                                </div>
+                                <h3 id="cpu-average">--%</h3>
+                                <div class="brain-progress">
+                                    <div id="cpu-average-bar" class="brain-progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <div class="brain-cell">
+                                <div class="brain-card-top">
+                                    <span>RAM Average</span>
+                                    <span>&#9638;</span>
+                                </div>
+                                <h3 id="ram-average">--%</h3>
+                                <div class="brain-progress">
+                                    <div id="ram-average-bar" class="brain-progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <div class="brain-cell">
+                                <div class="brain-card-top">
+                                    <span>Disk Average</span>
+                                    <span>&#9636;</span>
+                                </div>
+                                <h3 id="disk-average">--%</h3>
+                                <div class="brain-progress">
+                                    <div id="disk-average-bar" class="brain-progress-fill"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- TRENDS -->
+                    <section class="brain-trends">
+
+                        <div class="sheet-heading">
+                            <p class="welcome-label">Trend analysis</p>
+                            <h2>Resource Trends</h2>
+                        </div>
+
+                        <div class="brain-grid trend-grid">
+
+                            <div class="brain-cell trend-cell">
+                                <div class="brain-card-top">
+                                    <span>CPU Trend</span>
+                                    <span>&#128200;</span>
+                                </div>
+                                <h3 id="cpu-trend">--</h3>
+                                <p>Change between the recorded readings</p>
+                            </div>
+
+                            <div class="brain-cell trend-cell">
+                                <div class="brain-card-top">
+                                    <span>RAM Trend</span>
+                                    <span>&#128202;</span>
+                                </div>
+                                <h3 id="ram-trend">--</h3>
+                                <p>Change between the recorded readings</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- HORIZON AND TIME -->
+                    <section class="brain-info">
+                        <div>
+                            <span>Prediction Horizon</span>
+                            <strong id="prediction-window">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Last Analysis</span>
+                            <strong id="prediction-time">Waiting...</strong>
+                        </div>
+                    </section>
+
+                </section>
+
+                <p id="brain-error" class="brain-error"></p>
+
+                <div class="footer">
+                    <span class="load" id="load-line">load &ndash;</span>
+                    <span>SysPet &copy; 2026 &middot; Fatosa is watching over your system</span>
+                </div>
+
             </div>
 
-            <div class="prediction-card">
-                <div class="prediction-main">
-                    <span class="prediction-label">FATOSA'S PREDICTED MOOD</span>
-                    <h2 id="prediction-value">Loading...</h2>
-                    <p id="prediction-reason">Waiting for brain analysis...</p>
-                </div>
+        </main>
 
-                <div class="prediction-symbol">🔮</div>
-            </div>
+    </div>
 
-        </section>
-
-        <section class="brain-data-section">
-
-            <div class="section-heading">
-                <div>
-                    <p class="welcome-label">RESOURCE ANALYSIS</p>
-                    <h2>System Averages</h2>
-                </div>
-            </div>
-
-            <div class="brain-grid">
-
-                <div class="brain-card">
-                    <div class="brain-card-top">
-                        <span>CPU Average</span>
-                        <span>⚡</span>
-                    </div>
-                    <h3 id="cpu-average">--%</h3>
-                    <div class="brain-progress">
-                        <div id="cpu-average-bar" class="brain-progress-fill"></div>
-                    </div>
-                </div>
-
-                <div class="brain-card">
-                    <div class="brain-card-top">
-                        <span>RAM Average</span>
-                        <span>▦</span>
-                    </div>
-                    <h3 id="ram-average">--%</h3>
-                    <div class="brain-progress">
-                        <div id="ram-average-bar" class="brain-progress-fill"></div>
-                    </div>
-                </div>
-
-                <div class="brain-card">
-                    <div class="brain-card-top">
-                        <span>Disk Average</span>
-                        <span>▤</span>
-                    </div>
-                    <h3 id="disk-average">--%</h3>
-                    <div class="brain-progress">
-                        <div id="disk-average-bar" class="brain-progress-fill"></div>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="brain-data-section">
-
-            <div class="section-heading">
-                <div>
-                    <p class="welcome-label">TREND ANALYSIS</p>
-                    <h2>Resource Trends</h2>
-                </div>
-            </div>
-
-            <div class="brain-grid trend-grid">
-
-                <div class="brain-card trend-card">
-                    <div class="brain-card-top">
-                        <span>CPU Trend</span>
-                        <span>📈</span>
-                    </div>
-                    <h3 id="cpu-trend">--</h3>
-                    <p>Change between the recorded readings</p>
-                </div>
-
-                <div class="brain-card trend-card">
-                    <div class="brain-card-top">
-                        <span>RAM Trend</span>
-                        <span>📊</span>
-                    </div>
-                    <h3 id="ram-trend">--</h3>
-                    <p>Change between the recorded readings</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <section class="brain-info">
-            <div>
-                <span>Prediction Horizon</span>
-                <strong id="prediction-window">--</strong>
-            </div>
-
-            <div>
-                <span>Last Analysis</span>
-                <strong id="prediction-time">Waiting...</strong>
-            </div>
-
-            <button id="refresh-brain" type="button">↻ Refresh Analysis</button>
-        </section>
-
-        <p id="brain-error" class="brain-error"></p>
-
-    </main>
-
-</div>
-
-<script src="/brain-center.js"></script>
+    <script src="/brain-center.js"></script>
+    <script src="/brain-center-live.js"></script>
 </body>
 </html>

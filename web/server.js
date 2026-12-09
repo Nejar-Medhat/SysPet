@@ -3,6 +3,8 @@ const http = require("http");
 const net = require("net");
 const fs = require("fs");
 const path = require("path");
+const { readWeekdayMemory } = require("./memory.js");
+const { readAchievements } = require("./achievement-data.js");
 
 const PORT = 3000;
 const GUARD_SOCKET_PATH = "/run/syspet-guard/guard.sock";
@@ -509,6 +511,67 @@ function requestGuardScan() {
     });
 }
 
+
+// ---- Mood history for the dashboard strip ----
+// One small JSON file next to the server. It starts empty: history can only
+// be recorded from the moment this runs, so the strip fills up over the next
+// twelve hours instead of being back-filled with guesses.
+const MOOD_HISTORY_FILE = path.join(__dirname, "mood-history.json");
+// If the app folder is not writable the strip still works, but the history
+// then lives in the container's /tmp and is lost when the container restarts.
+const MOOD_HISTORY_FALLBACK = path.join("/tmp", "syspet-mood-history.json");
+const MOOD_HISTORY_WINDOW_MS = 12 * 60 * 60 * 1000;
+const MOOD_HEARTBEAT_MS = 5 * 60 * 1000;
+const MOOD_NAMES = ["Happy", "Tired", "Hungry", "Feverish", "Scared", "Worried", "Sleeping"];
+let moodHistoryOnFallback = false;
+
+function moodHistoryPath() {
+    return moodHistoryOnFallback ? MOOD_HISTORY_FALLBACK : MOOD_HISTORY_FILE;
+}
+
+function readMoodHistory() {
+    const moodFile = moodHistoryPath();
+
+    if (!fs.existsSync(moodFile)) {
+        return [];
+    }
+
+    try {
+        const parsed = JSON.parse(fs.readFileSync(moodFile, "utf8"));
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.error("Mood history read error:", error.message);
+        return [];
+    }
+}
+
+function trimMoodHistory(entries, now) {
+    return entries.filter(function (entry) {
+        const stamp = Date.parse(entry.t);
+        return Number.isFinite(stamp) && now - stamp <= MOOD_HISTORY_WINDOW_MS;
+    });
+}
+
+function saveMoodHistory(entries, done) {
+    fs.writeFile(moodHistoryPath(), JSON.stringify(entries), "utf8", function (error) {
+        if (!error) {
+            return done(null);
+        }
+
+        const blocked = error.code === "EACCES" || error.code === "EPERM"
+            || error.code === "EROFS" || error.code === "ENOENT";
+
+        if (!moodHistoryOnFallback && blocked) {
+            moodHistoryOnFallback = true;
+            console.warn("Mood history: " + MOOD_HISTORY_FILE
+                + " is not writable, using " + MOOD_HISTORY_FALLBACK + " instead.");
+            return saveMoodHistory(entries, done);
+        }
+
+        done(error);
+    });
+}
+
 const server = http.createServer(function (request, response) {
     const requestURL = new URL(request.url, "http://localhost");
 
@@ -527,6 +590,120 @@ const server = http.createServer(function (request, response) {
         return sendJSON(response, {
             status: "online",
             service: "SysPet Web Server"
+        });
+    }
+
+    // ---- Collector CSV tail (dashboard) ----
+    if (requestURL.pathname === "/api/collector-tail") {
+        const tailFile = logFile();
+
+        if (!fs.existsSync(tailFile)) {
+            return sendJSON(response, {
+                error: "Collector data is not available yet."
+            }, 503);
+        }
+
+        const tailLines = fs.readFileSync(tailFile, "utf8").trim().split(/\r?\n/);
+        const tailHeaders = (tailLines[0] || "")
+            .split(",")
+            .map(function (name) { return name.trim(); });
+
+        const tailRows = tailLines
+            .slice(1)
+            .slice(-5)
+            .reverse()
+            .map(function (line) {
+                const values = line.split(",");
+                const row = {};
+
+                tailHeaders.forEach(function (name, index) {
+                    row[name] = (values[index] || "").trim();
+                });
+
+                return row;
+            });
+
+        return sendJSON(response, {
+            headers: tailHeaders,
+            rows: tailRows,
+            total_rows: Math.max(0, tailLines.length - 1)
+        });
+    }
+
+    // ---- Mood history (dashboard) ----
+    if (requestURL.pathname === "/api/mood-history") {
+        if (request.method === "POST") {
+            let moodBody = "";
+
+            request.on("data", function (chunk) {
+                moodBody += chunk.toString("utf8");
+
+                if (Buffer.byteLength(moodBody, "utf8") > 1024) {
+                    request.destroy();
+                }
+            });
+
+            request.on("end", function () {
+                try {
+                    const payload = JSON.parse(moodBody);
+                    const mood = payload && typeof payload.mood === "string"
+                        ? payload.mood.trim()
+                        : "";
+
+                    if (!MOOD_NAMES.includes(mood)) {
+                        return sendJSON(response, {
+                            success: false,
+                            error: "Unknown mood."
+                        }, 400);
+                    }
+
+                    const now = Date.now();
+                    const history = trimMoodHistory(readMoodHistory(), now);
+                    const last = history[history.length - 1];
+                    const changed = !last || last.mood !== mood;
+                    const stale = !last || now - Date.parse(last.t) > MOOD_HEARTBEAT_MS;
+
+                    if (changed || stale) {
+                        history.push({
+                            t: new Date(now).toISOString(),
+                            mood: mood
+                        });
+                    }
+
+                    const kept = trimMoodHistory(history, now);
+
+                    saveMoodHistory(kept, function (error) {
+                        if (error) {
+                            console.error("Mood history save error:", error.message);
+                            return sendJSON(response, {
+                                success: false,
+                                error: "Could not save mood history."
+                            }, 500);
+                        }
+
+                        return sendJSON(response, {
+                            success: true,
+                            entries: kept.length,
+                            storage: moodHistoryOnFallback ? "tmp" : "app"
+                        });
+                    });
+                } catch (error) {
+                    return sendJSON(response, {
+                        success: false,
+                        error: "Invalid JSON request."
+                    }, 400);
+                }
+            });
+
+            return;
+        }
+
+        const now = Date.now();
+
+        return sendJSON(response, {
+            entries: trimMoodHistory(readMoodHistory(), now),
+            window_hours: 12,
+            storage: moodHistoryOnFallback ? "tmp" : "app"
         });
     }
 
@@ -564,6 +741,28 @@ const server = http.createServer(function (request, response) {
         return sendJSON(response, Object.assign({}, prediction, {
             prediction_age_seconds: fileAgeSeconds(PREDICTION_FILE)
         }));
+    }
+
+    // Pet memory (bonus): the worst day of the week.
+    if (requestURL.pathname === "/api/memory") {
+      const memory = readWeekdayMemory(logFile());
+
+      if (!memory) {
+        return sendJSON(response, {
+          error: "The system history is not available yet."
+        }, 503);
+      }
+
+      return sendJSON(response, memory);
+    }
+
+    // Achievements (bonus): every badge from real files.
+    if (requestURL.pathname === "/api/achievements") {
+      return sendJSON(response, readAchievements({
+        log: logFile(),
+        guardReport: securityReportFile(),
+        prediction: PREDICTION_FILE
+      }));
     }
 
     if (requestURL.pathname === "/api/report") {
@@ -715,3 +914,145 @@ server.listen(PORT, "0.0.0.0", function () {
     console.log("Metrics API: http://localhost:" + PORT + "/api/metrics");
     console.log("Prediction API: http://localhost:" + PORT + "/api/prediction");
 });
+
+// ==========================================================
+// Pet memory: GET /api/memory
+// Appended block. Everything above this line is untouched. It puts one
+// extra JSON route in front of the request handler that is already running,
+// so the server does not need to be rebuilt. Delete these lines to undo it.
+// ==========================================================
+(function () {
+    if (global.__syspetPetMemoryRoute) {
+        return;
+    }
+
+    try {
+        const fs = require("fs");
+        const path = require("path");
+
+        if (typeof server === "undefined" || !server || typeof server.listeners !== "function") {
+            console.error("Pet memory route: no http server in scope, route not registered.");
+            return;
+        }
+
+        function memoryLogFile() {
+            return fs.existsSync("/data/system.log")
+                ? "/data/system.log"
+                : path.resolve(__dirname, "../collector/system.log");
+        }
+
+        // What Fatosa remembers about the week: every reading in the log is
+        // grouped by the weekday it was taken on, then averaged.
+        function readMemory() {
+            const file = memoryLogFile();
+
+            if (!fs.existsSync(file)) {
+                return null;
+            }
+
+            try {
+                const content = fs.readFileSync(file, "utf8").trim();
+
+                if (!content) {
+                    return null;
+                }
+
+                const lines = content.split(/\r?\n/);
+                const headers = lines[0].split(",");
+                const stampIndex = headers.findIndex(name => name.trim() === "Timestamp");
+                const cpuIndex = headers.findIndex(name => name.trim() === "CPU");
+
+                if (stampIndex === -1 || cpuIndex === -1) {
+                    return null;
+                }
+
+                const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                const buckets = dayNames.map(name => ({ name: name, total: 0, count: 0 }));
+                const dates = new Set();
+                let readings = 0;
+
+                for (let index = 1; index < lines.length; index += 1) {
+                    const values = lines[index].split(",");
+                    const stamp = (values[stampIndex] || "").trim();
+                    const cpu = Number(values[cpuIndex]);
+
+                    if (!stamp || !Number.isFinite(cpu)) {
+                        continue;
+                    }
+
+                    const time = Date.parse(stamp.replace(" ", "T"));
+
+                    if (!Number.isFinite(time)) {
+                        continue;
+                    }
+
+                    const bucket = buckets[new Date(time).getDay()];
+
+                    bucket.total += cpu;
+                    bucket.count += 1;
+                    dates.add(stamp.slice(0, 10));
+                    readings += 1;
+                }
+
+                const known = buckets
+                    .filter(bucket => bucket.count > 0)
+                    .map(bucket => ({
+                        day: bucket.name,
+                        averageCpu: Number((bucket.total / bucket.count).toFixed(2)),
+                        readings: bucket.count
+                    }))
+                    .sort((left, right) => right.averageCpu - left.averageCpu);
+
+                if (!known.length) {
+                    return null;
+                }
+
+                return {
+                    status: "available",
+                    worstDay: known[0].day,
+                    worstAverageCpu: known[0].averageCpu,
+                    readings: readings,
+                    daysOfHistory: dates.size,
+                    runnerUpDay: known.length > 1 ? known[1].day : null,
+                    runnerUpAverageCpu: known.length > 1 ? known[1].averageCpu : null
+                };
+            } catch (error) {
+                console.error("Pet memory error:", error.message);
+                return null;
+            }
+        }
+
+        // The handler the server was built with stays exactly as it is: this
+        // one answers /api/memory and hands everything else straight to it.
+        const previousListeners = server.listeners("request");
+
+        server.removeAllListeners("request");
+
+        server.on("request", function petMemoryRoute(request, response) {
+            const pathname = String(request.url || "").split("?")[0];
+
+            if (pathname !== "/api/memory") {
+                previousListeners.forEach(function (listener) {
+                    listener.call(server, request, response);
+                });
+                return;
+            }
+
+            const memory = readMemory();
+
+            if (!memory) {
+                response.writeHead(503, { "Content-Type": "application/json" });
+                response.end(JSON.stringify({ error: "Fatosa has no memory of a full day yet." }));
+                return;
+            }
+
+            response.writeHead(200, { "Content-Type": "application/json" });
+            response.end(JSON.stringify(memory));
+        });
+
+        global.__syspetPetMemoryRoute = true;
+        console.log("Pet memory API: http://localhost:" + PORT + "/api/memory");
+    } catch (error) {
+        console.error("Pet memory route error:", error.message);
+    }
+})();
