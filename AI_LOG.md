@@ -6,11 +6,7 @@ can be judged honestly.
 
 ## Short version
 
-The four parts of SysPet were designed and written by the team named in the
-README. AI tools were not used to generate a file and paste it in. They were
-used as a debugging aid in the final week: reading an error message, explaining
-why something failed, and pointing at where to look. Every change was applied by
-hand, tested on the VM, and committed only after it worked.
+SysPet was designed by the team named in the README, and the work was divided as the table below shows. AI tools were used as a coding assistant throughout: explaining error messages, suggesting fixes, and drafting parts of the JavaScript, the CSS and the server routes. Nothing was committed without being applied by hand, tested on the VM, and understood by the member who owns that part.
 
 ## Who built what
 
@@ -37,6 +33,7 @@ Every row below is a debugging question, not generated code.
 | Final week | Why does the security flag stay on after a mistyped sudo password? | The diagnosis: the login check was matching the user's own sudo mistake | The pattern was narrowed to real `sshd` failures |
 | Final week | Why does the pet never show its feverish mood? | The trace: the text came from `moodDetails`, not from `determineMood` | The feverish wording was corrected to describe zombies |
 | Final week | Review of the alert path after the threshold checks moved out of the browser | Confirmation that the alert keys are raised and cleared correctly | Nothing |
+| Final week | Rebuilding the look of the nine dashboard pages | Suggested markup, CSS and page JavaScript | Applied by hand to each page, checked in the browser, committed in 6009f58 |
 
 ## Per component
 
@@ -61,12 +58,11 @@ writes a report. AI use: one debugging question, the sudo password above.
 ### web/ - Dashboard and server
 Written by Nejar Medhat. Node server plus the browser dashboard, the mood
 logic, the Brain Centre page and the alerts page. AI use: two debugging
-questions and one review, the feverish mood and the alert path above.
+questions and one review, the feverish mood, the alert path above, and the page layout and styling pass.
 
 ### docker-compose.yml and the Dockerfiles
 Hand-written by Nejar Medhat. AI use: none.
 
 ## What AI did not do
 
-No architecture decisions, no design of the moods or the metrics, no ASCII art,
-no report text, and no commits. The commit history is the record of the work.
+No architecture decisions, no design of the moods or the metrics, no ASCII art, no report text, and no commits. The team decided what the system does; AI helped with parts of how it is written, mostly in the web interface. The commit history is the record of the work.
