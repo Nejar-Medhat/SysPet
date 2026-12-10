@@ -180,6 +180,12 @@ sudo docker compose down
 | `/api/security/scan` | Runs a security scan. |
 | `/api/alerts` | Reads and manages alerts. |
 | `/alerts.log` | Provides access to the alerts log. |
+| `/api/memory` | Worst weekday by average CPU. |
+| `/api/achievements` | Badge state, from the log, the guard report and the prediction. |
+| `/api/mood-history` | Last 12 hours of moods (GET), records one (POST). |
+| `/api/collector-tail` | The last five rows of `collector/system.log`. |
+| `/api/thresholds` | The numbers in `config/thresholds.env`. |
+| `/api/faces` | The seven ASCII faces. |
 
 ## 10. Monitoring and Reports
 
@@ -208,7 +214,7 @@ The Web Interface provides monitoring and report pages.
 
 These are implemented and can be shown in the discussion:
 
-- Achievements page (`web/achievements.html`). The badges are a fixed list written into the page; nothing unlocks from the history yet.
+- Achievements page (`web/achievements.html`). Every badge is unlocked from real data by `GET /api/achievements`.
 - Settings page with alert toggles. The toggles are saved, but no browser notification is sent yet.
 - System statistics and an HTML report over the recorded history.
 - A Mood Lab for testing each of the seven moods by hand, without waiting for a real event.
