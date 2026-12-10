@@ -65,3 +65,21 @@ services:
       - collector
       - brain
     restart: unless-stopped
+
+  guard:
+    build:
+      context: .
+      dockerfile: guard/Dockerfile
+      network: host
+    image: syspet-guard:latest
+    container_name: syspet-guard
+    user: "${UID:-1000}:${GID:-1000}"
+    network_mode: host
+    pid: host
+    environment:
+      - TZ=Africa/Cairo
+    volumes:
+      - ./:/app
+      - /var/log:/var/log:ro
+      - ./config:/config:ro
+    restart: unless-stopped
