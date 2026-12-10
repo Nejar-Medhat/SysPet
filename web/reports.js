@@ -96,39 +96,6 @@ function updateCoverage(data) {
     );
 }
 
-// Pet memory (bonus): the worst day of the week, from /api/memory.
-async function loadWeekdayMemory() {
-    try {
-        const response = await fetch("/api/memory");
-
-        if (!response.ok) {
-            throw new Error(`Server returned HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        const worst = data.worstDay;
-
-        if (!worst) {
-            throw new Error("No weekday history yet.");
-        }
-
-        setText("worst-day", worst.day);
-        setText("worst-day-detail", `${formatNumber(worst.averageCpu)}% average CPU`);
-        setText("memory-readings", `${data.sampleCount} readings`);
-        setText(
-            "memory-note",
-            data.daysCovered > 1 && data.nextWorst
-                ? `${data.daysCovered} days of history. Next worst: ${data.nextWorst.day} at ${formatNumber(data.nextWorst.averageCpu)}%.`
-                : "One day of history so far, so this is today."
-        );
-    } catch (error) {
-        console.error("Weekday memory error:", error);
-        setText("worst-day", "--");
-        setText("worst-day-detail", "No history yet");
-        setText("memory-readings", "--");
-        setText("memory-note", "Fatosa has not seen a full day of readings yet.");
-    }
-}
 
 async function loadReport() {
     if (refreshButton) {
@@ -224,7 +191,6 @@ if (refreshButton) {
 
 // Initial report
 loadReport();
-loadWeekdayMemory();
 
 // Automatically refresh every 60 seconds
 setInterval(loadReport, 60000);

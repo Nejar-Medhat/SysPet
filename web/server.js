@@ -3,7 +3,6 @@ const http = require("http");
 const net = require("net");
 const fs = require("fs");
 const path = require("path");
-const { readWeekdayMemory } = require("./memory.js");
 const { readAchievements } = require("./achievement-data.js");
 
 const PORT = 3000;
@@ -741,19 +740,6 @@ const server = http.createServer(function (request, response) {
         return sendJSON(response, Object.assign({}, prediction, {
             prediction_age_seconds: fileAgeSeconds(PREDICTION_FILE)
         }));
-    }
-
-    // Pet memory (bonus): the worst day of the week.
-    if (requestURL.pathname === "/api/memory") {
-      const memory = readWeekdayMemory(logFile());
-
-      if (!memory) {
-        return sendJSON(response, {
-          error: "The system history is not available yet."
-        }, 503);
-      }
-
-      return sendJSON(response, memory);
     }
 
     // Achievements (bonus): every badge from real files.
