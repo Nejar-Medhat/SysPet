@@ -40,8 +40,10 @@ Each reading contains:
 - Network sent bytes
 - Load average (1, 5, and 15 minutes)
 - Zombie processes count
+- Swap usage percentage
 
-The collector writes one reading approximately every 5 seconds.
+The collector writes one reading approximately every 5 seconds. The first line of the log is the header row, written once when the file is created:
+`Timestamp,CPU,RAM,Disk,Network_RX_Bytes,Network_TX_Bytes,Load_1min,Load_5min,Load_15min,Zombie_Count,Swap_Used_Percent`
 
 ## 6. Extra Metric
 Selected Metric: Zombie Processes Count.
@@ -59,7 +61,7 @@ Fatosa has seven moods:
    All monitored metrics are below their warning thresholds.
 
 2. Tired:
-   CPU usage reaches 50% or higher.
+   CPU usage reaches 50% or higher, or the 1-minute load average reaches 6 or higher.
 
 3. Hungry:
    Disk usage reaches 85% or higher.
@@ -75,7 +77,12 @@ Fatosa has seven moods:
    The Brain predicts a possible system problem within the next 30 minutes.
 
 7. Sleeping:
-   CPU activity remains low for several minutes.
+   CPU usage stays below 15% for several consecutive readings.
+
+Mood Priority:
+When more than one condition is true, Scared, Feverish, Hungry, Tired and Sleeping are checked in that order and the first match wins. Hungry is checked before Tired on purpose: a full disk does not fix itself, while a busy CPU usually does. It also matters in this VM, where the browser alone keeps the CPU over 50 percent, so if Tired came first the disk could fill up without Fatosa ever looking hungry.
+
+Worried is raised by the Brain prediction rather than by a live metric, and Happy is the default when nothing else applies.
 
 Additional Monitoring Threshold:
 - RAM usage warning: 80%.
