@@ -114,13 +114,14 @@ The seven ASCII faces are documented in:
 
 ## 7. Docker Services
 
-The project runs using three Docker Compose services:
+The project runs using four Docker Compose services:
 
 | Service | Responsibility |
 |---|---|
 | collector | Collects system metrics. |
 | brain | Analyzes metrics and predicts system conditions. |
 | web | Runs the web dashboard and APIs. |
+| guard | Runs the security checks on demand and writes the latest security report. |
 
 Security configuration includes:
 
