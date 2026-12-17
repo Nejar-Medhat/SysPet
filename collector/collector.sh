@@ -14,7 +14,16 @@ HOST_ROOT="/host/project"
 # The interface name is different on every machine (ens33, enp0s3, eth0,
 # wlan0...). Pick the first real one instead of hardcoding it, and say which.
 if [ -z "$NETWORK_INTERFACE" ]; then
-    NETWORK_INTERFACE=$(ls "$HOST_SYS/class/net" 2>/dev/null | grep -v '^lo$' | head -n 1)
+    for syspet_dir in "$HOST_SYS"/class/net/*; do
+        syspet_name=${syspet_dir##*/}
+        syspet_bytes=$(cat "$syspet_dir/statistics/rx_bytes" 2>/dev/null)
+        if [ -z "$syspet_bytes" ]; then continue; fi
+        if [ "$syspet_name" = "lo" ]; then continue; fi
+        if [ "$syspet_bytes" -gt "${syspet_best:-0}" ]; then
+            syspet_best=$syspet_bytes
+            NETWORK_INTERFACE=$syspet_name
+        fi
+    done
 fi
 [ -n "$NETWORK_INTERFACE" ] || NETWORK_INTERFACE="lo"
 echo "Senses: watching network interface $NETWORK_INTERFACE"
