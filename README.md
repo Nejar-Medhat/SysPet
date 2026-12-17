@@ -234,21 +234,22 @@ https://github.com/Nejar-Medhat/SysPet
 
 ## Security scan
 
-The Guard Dog runs as a small service on the host rather than inside Docker,
-because it reads the host's own security state. The web container reaches it
-through a socket in `guard/socket/`, which `docker-compose.yml` mounts at
+The Guard Dog runs as the `guard` service in `docker-compose.yml`, because it
+reads the host's own security state. The web container reaches it through a
+socket in `guard/socket/`, which `docker-compose.yml` mounts at
 `/run/syspet-guard`.
 
-Start it once before using the Scan button:
+It starts with the rest of the stack:
 
-    mkdir -p guard/reports
-    nohup python3 guard/guard_service.py > guard/reports/guard.log 2>&1 &
+    docker compose up -d
 
-Without it the Scan button answers 503 and Fatosa cannot become Scared.
+If the Scan button answers 503 and Fatosa cannot become Scared, the guard
+service is not running; `docker compose logs guard` shows why.
 
 If you edit `DESIGN.md`, refresh the integrity baseline, otherwise the next
 scan reports the file as changed and Fatosa stays Scared:
 
-    sha256sum DESIGN.md > guard/baseline/design.sha256 If you
-only want the report in the terminal, `bash guard/guard.sh` runs the same checks
-once.
+    sha256sum DESIGN.md > guard/baseline/design.sha256
+
+If you only want the report in the terminal, `bash guard/guard.sh` runs the
+same checks once.
