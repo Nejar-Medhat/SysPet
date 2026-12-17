@@ -161,6 +161,12 @@ while true; do
     if awk -v d="$DISK_AVG" -v t="$DISK_THRESHOLD" 'BEGIN { exit !(d >= t) }'; then
         PREDICTION="Worried"
         REASON="Disk is at ${DISK_AVG}%, over the ${DISK_THRESHOLD}% threshold."
+    elif awk -v c="$LAST_CPU" -v t="$CPU_THRESHOLD" 'BEGIN { exit !(c >= t) }'; then
+        PREDICTION="Worried"
+        REASON="CPU is already at ${LAST_CPU}%, over the ${CPU_THRESHOLD}% threshold."
+    elif awk -v c="$LAST_RAM" -v t="$RAM_THRESHOLD" 'BEGIN { exit !(c >= t) }'; then
+        PREDICTION="Worried"
+        REASON="RAM is already at ${LAST_RAM}%, over the ${RAM_THRESHOLD}% threshold."
     elif awk -v n="$CPU_NEXT" -v s="$CPU_SLOPE" -v t="$CPU_THRESHOLD" -v w="$ANALYSIS_WINDOW_MINUTES" -v c="$LAST_CPU" 'BEGIN { exit !(s > 0 && w >= 5 && n >= t && c < t) }'; then
         PREDICTION="Worried"
         REASON="CPU is climbing ${CPU_SLOPE}%/min. On that trend it hits ${CPU_NEXT}% within 30 minutes, past the ${CPU_THRESHOLD}% threshold."
