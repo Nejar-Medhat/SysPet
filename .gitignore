@@ -22,3 +22,5 @@ guard/socket/*
 .env.*
 !.env.example
 web/alerts.log
+collector/alerts.log
+web/mood-history.json
