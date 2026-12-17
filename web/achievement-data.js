@@ -58,7 +58,7 @@ function readAchievements(paths) {
 
   const badges = [
     { id: "first-launch", unlocked: history.readings > 0, detail: history.readings > 0 ? "SysPet is running: " + history.readings + " readings recorded." : "No readings yet." },
-    { id: "system-watcher", unlocked: history.readings >= LIMITS.readings, detail: history.readings + " of " + LIMITS.readings + " readings watched." },
+    { id: "system-watcher", unlocked: history.readings >= LIMITS.readings, detail: history.readings + " readings watched, " + LIMITS.readings + " needed." },
     { id: "guardian", unlocked: guardRan, detail: guardRan ? "A guard report exists: the security checks ran." : "No guard report yet." },
     { id: "future-thinker", unlocked: predicted, detail: predicted ? "The brain has written a health prediction." : "No prediction yet." },
     { id: "pet-companion", unlocked: history.busy, detail: history.busy ? "Fatosa reacted to a real problem at least once." : "Fatosa has not seen a problem yet." },
