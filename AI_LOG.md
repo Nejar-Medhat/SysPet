@@ -35,6 +35,7 @@ Each row records what was asked, what was kept and what the team changed. Most r
 | Final week | Review of the alert path after the threshold checks moved out of the browser | Confirmation that the alert keys are raised and cleared correctly | Nothing |
 | Final week | Rebuilding the look of the nine dashboard pages | Suggested markup, CSS and page JavaScript | Applied by hand to each page, checked in the browser, committed in 6009f58 |
 | Final week | Python is not allowed by the brief and the guard service was written in Python | The plan for the same socket protocol in Bash with socat and jq | Rewritten in Bash, the Python file removed, the image rebuilt, and a scan checked end to end |
+| Final week | How can the Senses show a desktop notification when a threshold is crossed? | notify-send needs the desktop session bus, and a container is blocked from it by AppArmor | notify-send is called inside log_alert, the session bus is mounted into the collector, and apparmor:unconfined is set for that one service and explained in the README |
 
 ## Per component
 

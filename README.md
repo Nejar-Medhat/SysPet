@@ -129,6 +129,7 @@ Security configuration includes:
 - Read-only container root filesystems.
 - Temporary writable `/tmp` directories.
 - Read-only access to monitoring data where required.
+- One documented exception: the collector runs with apparmor:unconfined so it can reach the desktop session bus and raise a notify-send alert. The other three services keep the default profile.
 
 ## 8. Installation and Running
 
@@ -217,6 +218,7 @@ These are implemented and can be shown in the discussion:
 
 - Achievements page (`web/achievements.html`). Every badge is unlocked from real data by `GET /api/achievements`.
 - Settings page with alert toggles. The toggles are saved, but no browser notification is sent yet.
+- Desktop notifications: when a threshold alert is raised, the Senses also show a notify-send notification on the desktop (collector/collector.sh, log_alert), not only a line in alerts.log.
 - System statistics and an HTML report over the recorded history.
 - A Mood Lab for testing each of the seven moods by hand, without waiting for a real event.
 - Sleeping: the face detects a quiet CPU from the last 18 dashboard readings. The dashboard polls every 10 seconds by default (5 if you change it in Settings), so that is about 3 minutes of quiet, and the count starts again whenever the page is reloaded.
