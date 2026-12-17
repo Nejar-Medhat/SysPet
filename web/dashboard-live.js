@@ -204,6 +204,12 @@ async function reportMood() {
         return;
     }
 
+    // Manual Test Mode writes its mood into this same element, so posting it
+    // here would record a demonstration as if it were real history.
+    if (typeof manualMoodOverride !== "undefined" && manualMoodOverride) {
+        return;
+    }
+
     const mood = nameElement.textContent.trim();
 
     if (!mood) {
