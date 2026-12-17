@@ -24,7 +24,7 @@ The seven ASCII faces were drawn by the members credited in
 
 ## Where AI was used
 
-Every row below is a debugging question, not generated code.
+Each row records what was asked, what was kept and what the team changed. Most rows are debugging questions; the last one is code the AI suggested, which the team applied, tested and committed.
 
 | When | What was asked | What was kept | What was changed |
 | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Every row below is a debugging question, not generated code.
 | Final week | Why does the pet never show its feverish mood? | The trace: the text came from `moodDetails`, not from `determineMood` | The feverish wording was corrected to describe zombies |
 | Final week | Review of the alert path after the threshold checks moved out of the browser | Confirmation that the alert keys are raised and cleared correctly | Nothing |
 | Final week | Rebuilding the look of the nine dashboard pages | Suggested markup, CSS and page JavaScript | Applied by hand to each page, checked in the browser, committed in 6009f58 |
+| Final week | Python is not allowed by the brief and the guard service was written in Python | The plan for the same socket protocol in Bash with socat and jq | Rewritten in Bash, the Python file removed, the image rebuilt, and a scan checked end to end |
 
 ## Per component
 
@@ -52,7 +53,7 @@ Hand-written. Maps a mood to an ASCII face, drawn by the members credited in
 `faces/ascii-faces.txt`. AI use: none.
 
 ### guard/ - Fatosa's Guard Dog
-Written by Nada Khaled. Runs the port, login and file-integrity checks and
+Written by Nada Khaled. Runs the port, login, high-CPU process and file-integrity checks and
 writes a report. AI use: one debugging question, the sudo password above.
 
 ### web/ - Dashboard and server
@@ -61,8 +62,8 @@ logic, the Brain Centre page and the alerts page. AI use: two debugging
 questions and one review, the feverish mood, the alert path above, and the page layout and styling pass.
 
 ### docker-compose.yml and the Dockerfiles
-Hand-written by Nejar Medhat. AI use: none.
+Hand-written by Nejar Medhat. AI use: the guard service wiring and the read-only hardening below.
 
 ## What AI did not do
 
-No architecture decisions, no design of the moods or the metrics, no ASCII art, no report text, and no commits. The team decided what the system does; AI helped with parts of how it is written, mostly in the web interface. The commit history is the record of the work.
+No architecture decisions, no design of the moods or the metrics, no ASCII art, no report text, and no commits. The team decided what the system does; AI helped with parts of how it is written, in the web interface and, in the final week, the guard service. The commit history is the record of the work.
