@@ -42,7 +42,7 @@ function displaySecurityReport(data) {
 
     setStatus(
         elements.logins,
-        checks.failedLogins ? "Records Available" : "No Records Available",
+        checks.failedLogins ? "Failed Logins Found" : "No Failed Logins",
         checks.failedLogins ? "status-warning" : "status-ok"
     );
 

@@ -157,7 +157,7 @@ function readSecurityReport() {
             lastUpdated: fileInfo.mtime.toISOString(),
             checks: {
                 listeningPorts: report.includes("Security Check 1: Listening Ports"),
-                failedLogins: report.includes("Security Check 2: Failed Login Attempts"),
+                failedLogins: report.includes("Failed password"),
                 highCPUProcesses: report.includes("Security Check 3: High CPU Process Review"),
                 fileIntegrity: report.includes("Status: SAFE")
                     ? "safe"
