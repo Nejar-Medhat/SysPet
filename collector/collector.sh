@@ -50,6 +50,11 @@ declare -A HIGH_COUNT
 log_alert() {
     printf '{"timestamp":"%s","type":"system","title":"%s","message":"%s","key":"%s"}\n' \
         "$(date -u '+%Y-%m-%dT%H:%M:%S.000Z')" "$2" "$3" "$1" >> "$ALERTS_FILE"
+
+    # The same alert as a desktop notification, when one can be delivered.
+    if command -v notify-send >/dev/null 2>&1; then
+        timeout 5 notify-send -a "SysPet" "$2" "$3" >/dev/null 2>&1 || true
+    fi
 }
 
 check_threshold() {

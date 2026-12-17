@@ -7,14 +7,20 @@ services:
     image: syspet-collector:latest
     container_name: syspet-collector
     user: "${UID:-1000}:${GID:-1000}"
+    # Only the collector may reach the desktop session bus, so it can
+    # raise a notify-send alert. The other three keep the default profile.
+    security_opt:
+      - apparmor:unconfined
     read_only: true
     tmpfs:
       - /tmp
     environment:
       - TZ=Africa/Cairo
+      - DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${UID:-1000}/bus
     pid: host
     volumes:
       - ./config:/config:ro
+      - /run/user/${UID:-1000}:/run/user/${UID:-1000}
       - ./collector:/app
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro

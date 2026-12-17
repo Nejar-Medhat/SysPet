@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y \
     gawk \
     util-linux \
     tzdata \
+    libnotify-bin \
     && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
     && echo $TZ > /etc/timezone \
     && rm -rf /var/lib/apt/lists/*
