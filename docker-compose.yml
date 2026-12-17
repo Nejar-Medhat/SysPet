@@ -73,6 +73,9 @@ services:
       network: host
     image: syspet-guard:latest
     container_name: syspet-guard
+    read_only: true
+    tmpfs:
+      - /tmp
     user: "${UID:-1000}:${GID:-1000}"
     network_mode: host
     group_add:
