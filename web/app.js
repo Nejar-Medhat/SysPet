@@ -129,64 +129,18 @@ let recentCpuReadings = [];
 let securityEventActive = false;
 
 function determineMood(metrics) {
-    const cpu = Number(metrics.CPU);
-    const ram = Number(metrics.RAM);
-    const disk = Number(metrics.Disk);
-    const zombies = Number(metrics.Zombie_Count);
-    const load = Number(metrics.Load_1min);
-
-    if (securityEventActive) {
-        return {
-            name: "Scared",
-            description: "The Guard Dog reported a security event.",
-            message: "Something unusual is happening!"
-        };
-    }
-
-    if (zombies >= ZOMBIE_FEVER_LIMIT) {
-        return {
-            name: "Feverish",
-            description: "Zombie processes are piling up.",
-            message: "I'm feeling feverish!"
-        };
-    }
-
-    // Hungry is checked before Tired on purpose: a full disk does not fix
-    // itself, while a busy CPU usually does. It also matters because the
-    // browser alone keeps the CPU over 50 percent, so if Tired came first the
-    // disk could fill up without Fatosa ever looking hungry.
-    if (disk >= DISK_HUNGRY_LIMIT) {
-        return {
-            name: "Hungry",
-            description: "The disk is almost full.",
-            message: "I am getting hungry!"
-        };
-    }
-
-    if (cpu >= CPU_TIRED_LIMIT || load >= LOAD_TIRED_LIMIT) {
-        return {
-            name: "Tired",
-            description: cpu >= CPU_TIRED_LIMIT ? "The CPU is working hard." : "The load average is high, so work is queuing up.",
-            message: "Phew... I need a break!"
-        };
-    }
-
-    if (
-        recentCpuReadings.length >= SLEEPING_READINGS &&
-        recentCpuReadings.every(value => value < SLEEPING_CPU_LIMIT)
-    ) {
-        return {
-            name: "Sleeping",
-            description: "The CPU has been quiet for several minutes.",
-            message: "Zzz... wake me when you need me."
-        };
-    }
-
-    return {
-        name: "Happy",
-        description: "Your system is operating normally.",
-        message: "Everything looks good!"
-    };
+    return window.SysPetMoodRule.decide(metrics, {
+        securityEventActive: securityEventActive,
+        recentCpuReadings: recentCpuReadings,
+        limits: {
+            zombies: ZOMBIE_FEVER_LIMIT,
+            disk: DISK_HUNGRY_LIMIT,
+            cpu: CPU_TIRED_LIMIT,
+            load: LOAD_TIRED_LIMIT,
+            sleepingCpu: SLEEPING_CPU_LIMIT,
+            sleepingReadings: SLEEPING_READINGS
+        }
+    });
 }
 
 // ==========================================

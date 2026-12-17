@@ -124,3 +124,162 @@ document.addEventListener("DOMContentLoaded", () => {
     loadMoodCharacters();
     setupMoodPreview();
 });
+
+// The preview starts on the mood the system is really in, and keeps following it
+// until a mood is picked by hand. "Automatic" goes back to following the system.
+// The rule itself lives in mood-rule.js, shared with the Dashboard.
+(function () {
+    let manual = false;
+    let recentCpuReadings = [];
+    let cachedLimits = null;
+    let securityCheckedAt = 0;
+    let securityEventActive = false;
+
+    function showMood(mood, note) {
+        const information = moodInformation[mood];
+
+        if (!information) {
+            return;
+        }
+
+        document.querySelectorAll(".mood-card").forEach(function (card) {
+            card.classList.toggle("selected", card.dataset.mood === mood);
+        });
+
+        const name = document.getElementById("selected-mood-name");
+        const description = document.getElementById("selected-mood-description");
+        const noteElement = document.getElementById("moodlab-note");
+
+        if (name) {
+            name.textContent = information.name;
+        }
+
+        if (description) {
+            description.textContent = information.description;
+        }
+
+        if (noteElement && note) {
+            noteElement.textContent = note;
+        }
+    }
+
+    async function loadLimits() {
+        if (cachedLimits) {
+            return cachedLimits;
+        }
+
+        try {
+            const response = await fetch("/api/thresholds", { cache: "no-store" });
+
+            if (response.ok) {
+                const data = await response.json();
+
+                cachedLimits = {
+                    cpu: Number(data.CPU_THRESHOLD),
+                    disk: Number(data.DISK_THRESHOLD),
+                    zombies: Number(data.ZOMBIE_THRESHOLD),
+                    sleepingCpu: Number(data.SLEEPING_CPU_LIMIT),
+                    sleepingReadings: Number(data.SLEEPING_READINGS)
+                };
+            }
+        } catch (error) {
+            console.error("Mood Lab could not read the thresholds:", error.message);
+        }
+
+        return cachedLimits;
+    }
+
+    async function loadSecurityState() {
+        if (Date.now() - securityCheckedAt < 30000) {
+            return securityEventActive;
+        }
+
+        try {
+            const response = await fetch("/api/security", { cache: "no-store" });
+
+            if (response.ok) {
+                const data = await response.json();
+                const report = String(data.report || "");
+                const failedLogins =
+                    /sshd.*(failed password|authentication failure|invalid user)/i.test(report);
+                const integrityWarning =
+                    Boolean(data.checks) && data.checks.fileIntegrity === "warning";
+
+                securityEventActive = failedLogins || integrityWarning;
+                securityCheckedAt = Date.now();
+            }
+        } catch (error) {
+            console.error("Mood Lab could not read the security state:", error.message);
+        }
+
+        return securityEventActive;
+    }
+
+    async function followSystem() {
+        if (manual || !window.SysPetMoodRule) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/metrics", { cache: "no-store" });
+
+            if (!response.ok) {
+                return;
+            }
+
+            const metrics = await response.json();
+            const cpu = Number(metrics.CPU);
+
+            if (Number.isFinite(cpu)) {
+                recentCpuReadings.push(cpu);
+
+                if (recentCpuReadings.length > 18) {
+                    recentCpuReadings.shift();
+                }
+            }
+
+            const limits = await loadLimits();
+            const scared = await loadSecurityState();
+            const mood = window.SysPetMoodRule.decide(metrics, {
+                securityEventActive: scared,
+                recentCpuReadings: recentCpuReadings,
+                limits: limits
+            });
+
+            const key = String(mood.name || "").toLowerCase();
+
+            if (moodInformation[key]) {
+                showMood(key, "Following the system: Fatosa is " + mood.name + " right now.");
+            }
+        } catch (error) {
+            console.error("Mood Lab could not read the system mood:", error.message);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".mood-preview-btn").forEach(function (button) {
+            button.addEventListener("click", function () {
+                manual = true;
+            }, true);
+        });
+
+        const link = document.querySelector(".moodlab-dashboard-link");
+
+        if (link && !document.querySelector(".mood-automatic-btn")) {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "mood-automatic-btn";
+            button.textContent = "Automatic";
+            button.addEventListener("click", function () {
+                manual = false;
+                followSystem();
+            });
+
+            link.insertAdjacentElement("beforebegin", button);
+        }
+
+        followSystem();
+        setInterval(followSystem, 5000);
+    });
+})();

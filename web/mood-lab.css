@@ -223,3 +223,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mood-worried #mood-aura-ring{stroke:#7FB3F2}
 .mood-sleeping #mood-aura{fill:#4C5A72}
 .mood-sleeping #mood-aura-ring{stroke:#4C5A72}
+
+/* The card grows a little and lifts when the pointer is over it. */
+.mood-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.mood-card:hover{transform:scale(1.035);box-shadow:0 12px 28px rgba(0,0,0,.5);z-index:3}
+
+/* The button that goes back to following the system's real mood. */
+.mood-automatic-btn{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+  color:var(--muted);background:none;border:1px solid #3A372F;border-radius:3px;
+  padding:7px 14px;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.mood-automatic-btn:hover{color:var(--ink);border-color:#4A463C}
