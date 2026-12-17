@@ -45,7 +45,10 @@ else
     # Only real sshd failures count. A mistyped sudo password writes
     # "authentication failure" to auth.log too, and that is not a login
     # attempt against the machine, so the pattern is narrowed to sshd.
-    FAILED_LOGINS=$(grep -iE "sshd.*(failed password|invalid user)" "$AUTH_LOG" | tail -n 10)
+    # Only today counts: a failure from last week is not an event happening
+    # now, and it must not keep Fatosa scared forever.
+    TODAY=$(date '+%b %e')
+    FAILED_LOGINS=$(grep "^$TODAY " "$AUTH_LOG" | grep -iE "sshd.*(failed password|invalid user)" | tail -n 10)
 
     if [ -z "$FAILED_LOGINS" ]; then
         echo "No matching failed login records found."
