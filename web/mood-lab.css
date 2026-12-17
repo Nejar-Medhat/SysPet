@@ -198,3 +198,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .mood-grid.first,.mood-grid.second{grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 auto}
   .mood-card{min-height:230px}
 }
+
+/* The mood colour and the mood prop, for the cloned Fatosa in each preview card. */
+#props-happy,#props-tired,#props-hungry,#props-feverish,#props-scared,#props-worried,#props-sleeping{display:none}
+.mood-happy #props-happy{display:inline}
+.mood-tired #props-tired{display:inline}
+.mood-hungry #props-hungry{display:inline}
+.mood-feverish #props-feverish{display:inline}
+.mood-scared #props-scared{display:inline}
+.mood-worried #props-worried{display:inline}
+.mood-sleeping #props-sleeping{display:inline}
+#mood-aura,#mood-aura-ring{transition:fill .4s ease,stroke .4s ease}
+.mood-happy #mood-aura{fill:#57C08A}
+.mood-happy #mood-aura-ring{stroke:#57C08A}
+.mood-tired #mood-aura{fill:#E5B45E}
+.mood-tired #mood-aura-ring{stroke:#E5B45E}
+.mood-hungry #mood-aura{fill:#E97448}
+.mood-hungry #mood-aura-ring{stroke:#E97448}
+.mood-feverish #mood-aura{fill:#E2705A}
+.mood-feverish #mood-aura-ring{stroke:#E2705A}
+.mood-scared #mood-aura{fill:#9C7BD6}
+.mood-scared #mood-aura-ring{stroke:#9C7BD6}
+.mood-worried #mood-aura{fill:#7FB3F2}
+.mood-worried #mood-aura-ring{stroke:#7FB3F2}
+.mood-sleeping #mood-aura{fill:#4C5A72}
+.mood-sleeping #mood-aura-ring{stroke:#4C5A72}
