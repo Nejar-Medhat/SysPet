@@ -75,6 +75,8 @@ services:
     container_name: syspet-guard
     user: "${UID:-1000}:${GID:-1000}"
     network_mode: host
+    group_add:
+      - "4"
     pid: host
     environment:
       - TZ=Africa/Cairo
