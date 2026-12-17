@@ -36,6 +36,7 @@ Each row records what was asked, what was kept and what the team changed. Most r
 | Final week | Rebuilding the look of the nine dashboard pages | Suggested markup, CSS and page JavaScript | Applied by hand to each page, checked in the browser, committed in 6009f58 |
 | Final week | Python is not allowed by the brief and the guard service was written in Python | The plan for the same socket protocol in Bash with socat and jq | Rewritten in Bash, the Python file removed, the image rebuilt, and a scan checked end to end |
 | Final week | How can the Senses show a desktop notification when a threshold is crossed? | notify-send needs the desktop session bus, and a container is blocked from it by AppArmor | notify-send is called inside log_alert, the session bus is mounted into the collector, and apparmor:unconfined is set for that one service and explained in the README |
+| Final week | The Mood Lab always opened on Happy instead of the mood the system was really in | The recorded mood history is stale, because it is only written while the Dashboard page is open; the live mood is computed in app.js from /api/metrics | The mood rule was moved out of app.js into web/mood-rule.js, which both pages now use, and the Mood Lab follows /api/metrics every five seconds until a mood is picked by hand |
 
 ## Per component
 
@@ -60,7 +61,7 @@ writes a report. AI use: one debugging question, the sudo password above.
 ### web/ - Dashboard and server
 Written by Nejar Medhat. Node server plus the browser dashboard, the mood
 logic, the Brain Centre page and the alerts page. AI use: two debugging
-questions and one review, the feverish mood, the alert path above, and the page layout and styling pass.
+questions and one review, the feverish mood, the alert path above, and the page layout and styling pass, and the shared mood rule above.
 
 ### docker-compose.yml and the Dockerfiles
 Hand-written by Nejar Medhat. AI use: the guard service wiring and the read-only hardening below.
