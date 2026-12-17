@@ -118,6 +118,11 @@ let ZOMBIE_FEVER_LIMIT = 3;
 let SLEEPING_CPU_LIMIT = 15;
 let SLEEPING_READINGS = 18;
 let CPU_TIRED_LIMIT = 50;
+
+// The brief allows CPU usage or load average for Tired. This VM idles at
+// load 3-4 and 8 busy loops push it to about 9.7, so 6 is where the queue
+// is genuinely out of hand.
+let LOAD_TIRED_LIMIT = 6;
 let DISK_HUNGRY_LIMIT = 85;
 
 let recentCpuReadings = [];
@@ -128,6 +133,7 @@ function determineMood(metrics) {
     const ram = Number(metrics.RAM);
     const disk = Number(metrics.Disk);
     const zombies = Number(metrics.Zombie_Count);
+    const load = Number(metrics.Load_1min);
 
     if (securityEventActive) {
         return {
@@ -157,10 +163,10 @@ function determineMood(metrics) {
         };
     }
 
-    if (cpu >= CPU_TIRED_LIMIT) {
+    if (cpu >= CPU_TIRED_LIMIT || load >= LOAD_TIRED_LIMIT) {
         return {
             name: "Tired",
-            description: "The CPU is working hard.",
+            description: cpu >= CPU_TIRED_LIMIT ? "The CPU is working hard." : "The load average is high, so work is queuing up.",
             message: "Phew... I need a break!"
         };
     }
