@@ -28,7 +28,7 @@ Every row below is a debugging question, not generated code.
 
 | When | What was asked | What was kept | What was changed |
 | --- | --- | --- | --- |
-| Final week | Why do the network columns stay empty in `system.log`? | The diagnosis: the VM's network adapter was down, not a bug in the script | Nothing in the code; the adapter was brought up |
+| Final week | Why do the network columns stay empty in system.log? | First read as the VM's adapter being down; the real cause was the interface picker taking the first name in /sys/class/net, which can be a file or a Docker bridge instead of the real card | Rewrote the picker to take the interface with the most traffic, so it lands on ens33 instead of docker0 or a bridge |
 | Final week | Why does the brain keep reporting an old reading after the script was edited? | The explanation: the running process was still executing the previous version | The container is restarted after an edit |
 | Final week | Why does the security flag stay on after a mistyped sudo password? | The diagnosis: the login check was matching the user's own sudo mistake | The pattern was narrowed to real `sshd` failures |
 | Final week | Why does the pet never show its feverish mood? | The trace: the text came from `moodDetails`, not from `determineMood` | The feverish wording was corrected to describe zombies |
