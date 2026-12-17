@@ -1,6 +1,6 @@
 # Bug stories
 
-Each story is recorded from the log lines and terminal output below. Stories 1 and 2 have no screenshot: those bugs only showed in the broken state and that code no longer exists. Story 3 has a screenshot, and it is a reproduction taken on 2026-12-08, not the original incident.
+Each story is recorded from the log lines and terminal output below. All three have a screenshot, and all three are reproductions: the bugs only showed in the broken state, so each was replayed on purpose on a throwaway copy and labelled with the date it was replayed. Story 3 was reproduced on 2026-12-08; stories 1 and 2 on 2026-12-17.
 
 ## 1. The pet got stuck on Scared
 
@@ -9,6 +9,8 @@ though nothing suspicious was running on the machine.
 
 **The real error.** The guard dog wrote an
 alert on a line that was not a failed login at all.
+
+**Screenshot (reproduction, 2026-12-17).** `1-sudo-scared.png`: the failed-login line from `guard/guard.sh` at `1879399^` reports my own mistyped sudo password next to the real SSH failure, while the current line reports the SSH failure only. I replayed the old check on purpose with a two-line sample `auth.log`, because the original incident was not photographed.
 
 **What I thought.** I thought the guard dog had caught a real brute-force
 attempt on SSH, so I spent a long time reading `/var/log/auth.log` looking for
@@ -32,6 +34,8 @@ I made.
 **The real error.** The face kept
 reporting Tired while `Zombie_Count` in the log was clearly over my threshold of
 3.
+
+**Screenshot (reproduction, 2026-12-17).** `2-feverish-masked.png`: the same readings (CPU 72%, four zombies) run through the mood chain from `4b997cf` and from HEAD, where the old chain stops at Tired before the zombie check and has no Feverish branch at all, and the current one returns Feverish first. I replayed the branch order on purpose, because the original incident was not photographed.
 
 **What I thought.** I thought my zombie count was wrong, so I checked `ps` again
 and again, and the zombies were definitely there.
