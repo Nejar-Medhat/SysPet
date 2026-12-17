@@ -7,6 +7,7 @@ const BADGE_BY_TITLE = {
     "Pet Companion": "pet-companion",
     "Report Master": "report-master",
     "Always Active": "always-active",
+    "Fever Free": "fever-free",
     "SysPet Expert": "syspet-expert"
 };
 
