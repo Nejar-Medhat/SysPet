@@ -44,6 +44,9 @@
          fill="#00dfff" opacity=".2" filter="url(#soft-shadow)"/>
 
 <!-- Big striped red panda tail -->
+<circle id="mood-aura" cx="300" cy="300" r="270" fill="#57C08A" opacity="0.13"/>
+<circle id="mood-aura-ring" cx="300" cy="300" r="270" fill="none" stroke="#57C08A" stroke-width="6" opacity="0.55"/>
+
 <g id="tail">
   <path d="M385 420
            C465 390 555 420 565 490
@@ -330,4 +333,35 @@
   <circle cx="300" cy="390" r="4"/>
 </g>
 
+
+<!-- One prop per mood. Hidden by default so the file still renders on its own;
+     the dashboard shows the matching one from CSS. -->
+<g id="props-happy" display="none">
+  <text x="34" y="100" font-size="52" font-family="monospace" fill="#57C08A">+</text>
+  <text x="516" y="96" font-size="40" font-family="monospace" fill="#57C08A">+</text>
+</g>
+<g id="props-tired" display="none">
+  <text x="510" y="106" font-size="46" font-family="monospace" fill="#E5B45E">z</text>
+  <text x="548" y="70" font-size="30" font-family="monospace" fill="#E5B45E">z</text>
+</g>
+<g id="props-hungry" display="none">
+  <path d="M462 476 Q505 524 548 476" fill="none" stroke="#E97448" stroke-width="8" stroke-linecap="round"/>
+  <text x="470" y="556" font-size="40" font-family="monospace" fill="#E97448">...</text>
+</g>
+<g id="props-feverish" display="none">
+  <path d="M474 132 q16 -20 0 -40 q-16 -20 0 -40" fill="none" stroke="#E2705A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M512 140 q16 -20 0 -40 q-16 -20 0 -40" fill="none" stroke="#E2705A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M550 132 q16 -20 0 -40 q-16 -20 0 -40" fill="none" stroke="#E2705A" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="props-scared" display="none">
+  <text x="26" y="130" font-size="60" font-family="monospace" font-weight="bold" fill="#9C7BD6">!</text>
+  <text x="520" y="130" font-size="60" font-family="monospace" font-weight="bold" fill="#9C7BD6">!</text>
+</g>
+<g id="props-worried" display="none">
+  <text x="520" y="130" font-size="56" font-family="monospace" font-weight="bold" fill="#7FB3F2">?</text>
+</g>
+<g id="props-sleeping" display="none">
+  <text x="516" y="120" font-size="50" font-family="monospace" fill="#8FA6C9">Z</text>
+  <text x="556" y="76" font-size="32" font-family="monospace" fill="#8FA6C9">z</text>
+</g>
 </svg>
