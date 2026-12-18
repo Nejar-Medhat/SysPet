@@ -131,3 +131,150 @@
 .chat-disclaimer{color:var(--dim);font-family:var(--mono);font-size:9px}
 .plant{display:none}
 .desk-lamp{display:none}
+
+/* --- mood: the weather outside the window --- */
+.room-scene .window{z-index:1}
+.window-sky .wx-rain,.window-sky .wx-stars,.window-sky .wx-haze,.window-sky .wx-bolt{position:absolute;inset:0;opacity:0;transition:opacity .7s;pointer-events:none}
+.window-sky .wx-moon{position:absolute;right:14%;top:10%;width:34px;height:34px;border-radius:50%;background:#f7f2d8;box-shadow:0 0 24px #f7f2d8aa,0 0 56px #f7f2d84d;opacity:0;transition:opacity .7s;pointer-events:none}
+.wx-rain{background-image:repeating-linear-gradient(101deg,transparent 0 8px,#d6ebf7 8px 9px)}
+.wx-stars{background-image:radial-gradient(2px 2px at 16% 24%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 16%,#fff,transparent),radial-gradient(2px 2px at 38% 46%,#fff,transparent),radial-gradient(1.4px 1.4px at 78% 38%,#fff,transparent),radial-gradient(1.6px 1.6px at 28% 68%,#fff,transparent),radial-gradient(1.3px 1.3px at 84% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 52% 78%,#fff,transparent)}
+.wx-haze{background:radial-gradient(circle at 50% 88%,#ff8a3d66,transparent 64%)}
+.wx-bolt{background:linear-gradient(104deg,transparent 46%,#ffffff 47% 49%,transparent 50%)}
+@keyframes wx-fall{from{background-position:0 -12px}to{background-position:-6px 26px}}
+@keyframes wx-twinkle{50%{opacity:.4}}
+@keyframes wx-flash{0%,86%,100%{opacity:0}88%{opacity:.85}90%{opacity:0}92%{opacity:.7}94%{opacity:0}}
+.room-scene.mood-happy .window-sky{background:linear-gradient(#8fd4f2,#e6f5ea)}
+.room-scene.mood-happy .sun{box-shadow:0 0 44px #ffe9a1}
+.room-scene.mood-tired .window-sky{background:linear-gradient(#7c8fa6,#aab6bd)}
+.room-scene.mood-tired .sun{opacity:.22}
+.room-scene.mood-tired .cloud{background:#c6d1d9}
+.room-scene.mood-tired .wx-rain{opacity:.5;animation:wx-fall .9s linear infinite}
+.room-scene.mood-hungry .window-sky{background:linear-gradient(#f3c58a,#f7e2c0)}
+.room-scene.mood-hungry .sun{background:#ffd88a;box-shadow:0 0 40px #ffb96a}
+.room-scene.mood-hungry .wx-haze{opacity:.65}
+.room-scene.mood-feverish .window-sky{background:linear-gradient(#e08a6a,#f4bb9d)}
+.room-scene.mood-feverish .sun{background:#ff8f6a;box-shadow:0 0 40px #ff6a4a}
+.room-scene.mood-feverish .wx-haze{opacity:1;background:radial-gradient(circle at 50% 92%,#ff4a3a88,transparent 62%)}
+.room-scene.mood-worried .window-sky{background:linear-gradient(#8394a8,#bac5cd)}
+.room-scene.mood-worried .sun{opacity:.18}
+.room-scene.mood-worried .cloud{background:#d2dae0}
+.room-scene.mood-scared .window-sky{background:linear-gradient(#1b2138,#2a3150)}
+.room-scene.mood-scared .sun{opacity:0}
+.room-scene.mood-scared .cloud{background:#3a4260}
+.room-scene.mood-scared .wx-rain{opacity:1;animation:wx-fall .34s linear infinite}
+.room-scene.mood-scared .wx-bolt{animation:wx-flash 4.2s linear infinite}
+.room-scene.mood-sleeping .window-sky{background:linear-gradient(#0d1630,#1e2a52)}
+.room-scene.mood-sleeping .sun{opacity:0}
+.room-scene.mood-sleeping .cloud{background:#2a3358}
+.room-scene.mood-sleeping .wx-moon{opacity:1}
+.room-scene.mood-sleeping .wx-stars{opacity:1;animation:wx-twinkle 2.6s ease-in-out infinite}
+/* --- lighting: only Sleeping and Scared change the room light --- */
+.room-scene.mood-happy .room-tint,.room-scene.mood-tired .room-tint,.room-scene.mood-hungry .room-tint,.room-scene.mood-feverish .room-tint,.room-scene.mood-worried .room-tint{opacity:0}
+.room-scene.mood-sleeping{filter:brightness(.92)}
+.room-scene.mood-sleeping .room-tint{opacity:1;background:radial-gradient(circle at 50% 58%,#ffcf9a2e,#0b112499)}
+.room-scene.mood-scared{filter:brightness(.5) saturate(.55)}
+/* --- what Fatosa wears for each mood --- */
+.pet-party,.pet-blanket,.pet-bib,.pet-compress,.pet-drop{display:none;position:absolute;pointer-events:none;z-index:6}
+.fatosa-wrap.mo-happy .pet-party{display:block;left:50%;top:-26%;width:0;height:0;transform:translateX(-50%) rotate(-8deg);border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:33px solid #ff8fb1;filter:drop-shadow(0 3px 6px #0005)}
+.fatosa-wrap.mo-feverish .pet-compress{display:block;left:50%;top:-4%;width:44%;height:11%;transform:translateX(-50%) rotate(-6deg);background:linear-gradient(#bfe6f7,#8fc6e8);border-radius:8px;box-shadow:0 3px 8px #0004}
+.fatosa-wrap.mo-worried .pet-drop{display:block;right:16%;top:4%;width:10px;height:14px;background:#9fd8f2;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:pet-drip 2.4s ease-in-out infinite}
+@keyframes pet-drip{0%,70%,100%{opacity:.9;transform:translateY(0)}85%{opacity:1;transform:translateY(6px)}}
+.fatosa-wrap.mo-hungry .pet-bib{display:block;left:50%;bottom:20%;width:46%;height:20%;transform:translateX(-50%);background:linear-gradient(#ffe3ec,#f8b9cf);border-radius:0 0 50% 50%;box-shadow:0 3px 8px #0004}
+.fatosa-wrap.mo-tired .pet-blanket{display:block;left:6%;bottom:4%;width:88%;height:26%;border-radius:18px 18px 14px 14px;background:linear-gradient(#f2b9a6,#d98a86);box-shadow:0 6px 14px #0004;z-index:4}
+.fatosa-wrap.mo-scared .fatosa-character{animation:pet-shiver .16s linear infinite}
+@keyframes pet-shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-1.5deg)}75%{transform:translateX(2px) rotate(1.5deg)}}
+
+/* --- keep the speech bubble off Fatosa's head --- */
+.speech-bubble{bottom:63%}
+.fatosa-wrap.mo-happy .pet-party{top:-15%;border-left-width:12px;border-right-width:12px;border-bottom-width:26px;transform:translateX(-50%) rotate(-16deg)}
+.fatosa-wrap.mo-happy .pet-party{top:-5%;border-left-width:13px;border-right-width:13px;border-bottom-width:30px;transform:translateX(-50%) rotate(-12deg)}
+.fatosa-wrap.mo-happy .pet-party{display:none}
+/* --- softer daylight in the window --- */
+.room-scene.mood-happy .window-sky{background:linear-gradient(#5aa4d2,#a2cec7)}
+.room-scene.mood-happy .sun{box-shadow:0 0 26px #ffe9a1aa}
+.room-scene.mood-tired .window-sky{background:linear-gradient(#6b7c92,#94a2aa)}
+.room-scene.mood-hungry .window-sky{background:linear-gradient(#cf9a5f,#e2c69c)}
+.room-scene.mood-feverish .window-sky{background:linear-gradient(#c0705c,#dda088)}
+.room-scene.mood-worried .window-sky{background:linear-gradient(#6f8095,#a2adb6)}
+/* --- calmer drizzle for Tired, and a blanket that looks tucked in --- */
+.room-scene.mood-tired .sun{opacity:0}
+.room-scene.mood-tired .wx-rain{opacity:.22;background-image:repeating-linear-gradient(101deg,transparent 0 11px,#d6ebf7 11px 12px);animation:wx-fall 1.7s linear infinite}
+.fatosa-wrap.mo-tired .pet-blanket{left:4%;bottom:2%;width:92%;height:24%;border-radius:16px 16px 10px 10px;background:linear-gradient(#f9d0bd,#e8a49d 58%,#d98a86);box-shadow:0 6px 14px #0004,inset 0 4px 0 #ffe6da;z-index:4}
+.fatosa-wrap.mo-tired .pet-blanket:after{content:"";position:absolute;left:12%;right:12%;top:22%;height:2px;background:#c97f7c55;border-radius:2px}
+
+/* --- a chair in the room, and Fatosa sits on it when Tired --- */
+.room-chair{position:absolute;left:65%;bottom:14%;width:10%;height:24%;z-index:1;pointer-events:none}
+.room-chair i{position:absolute;display:block}
+.ch-back{left:12%;top:0;width:76%;height:54%;border-radius:10px 10px 4px 4px;background:linear-gradient(#8b9ac2,#5f6e96);box-shadow:inset 0 3px 0 #aebad9}
+.ch-seat{left:4%;top:50%;width:92%;height:15%;border-radius:6px;background:linear-gradient(#a3b0d2,#7180a8);box-shadow:0 4px 0 #4d597a}
+.ch-leg{top:64%;width:9%;height:36%;background:#5a6788;border-radius:0 0 3px 3px}
+.ch-leg.l{left:10%}
+.ch-leg.r{right:10%}
+.fatosa-wrap.mo-tired .pet-blanket{display:none}
+.fatosa-wrap.mo-tired{left:64% !important;bottom:23% !important}
+/* --- Hungry: she sits on the chair holding a bowl of food --- */
+.fatosa-wrap.mo-hungry{left:64% !important;bottom:23% !important}
+.fatosa-wrap.mo-hungry .pet-bib{display:block;left:50%;bottom:3%;width:48%;height:15%;transform:translateX(-50%);background:linear-gradient(#dbe3ef,#93a3bf);border-radius:0 0 50% 50%/0 0 100% 100%;box-shadow:0 5px 12px #0005;z-index:7}
+.fatosa-wrap.mo-hungry .pet-bib:after{content:"";position:absolute;left:5%;right:5%;top:-16%;height:42%;border-radius:50%;background:radial-gradient(circle at 40% 38%,#f0c07d,#d99a56)}
+/* --- Feverish: she lies on the bed, compress on her head, thermometer beside her --- */
+.fatosa-wrap.mo-feverish{left:21% !important;bottom:26% !important}
+.fatosa-wrap.mo-feverish .fatosa-character{animation:none;transform:rotate(-78deg) scale(.95)}
+.fatosa-wrap.mo-feverish .pet-compress{top:4%;left:52%;width:40%;height:10%;transform:translateX(-50%) rotate(-4deg)}
+.fatosa-wrap.mo-feverish .pet-party{display:block;left:72%;bottom:0;width:5%;height:24%;border:0;background:linear-gradient(#f4f7fa,#cbd5e0);border-radius:4px;box-shadow:0 3px 8px #0005;z-index:7;transform:rotate(16deg)}
+.fatosa-wrap.mo-feverish .pet-party:after{content:"";position:absolute;left:0;right:0;bottom:-16%;height:28%;background:#e0574f;border-radius:50%}
+/* --- Feverish: smaller, properly on the bed --- */
+.fatosa-wrap.mo-feverish{left:23% !important;bottom:20% !important}
+.fatosa-wrap.mo-feverish .fatosa-character{animation:none;transform:rotate(-80deg) scale(.62)}
+.fatosa-wrap.mo-feverish .pet-compress{display:none}
+.fatosa-wrap.mo-feverish .pet-party{left:5%;bottom:3%;width:4%;height:15%;transform:rotate(14deg)}
+/* --- Feverish: compress back on her head, thermometer and medicine on the floor --- */
+.fatosa-wrap.mo-feverish .pet-compress{display:block;left:-4%;top:85%;width:26%;height:8%;transform:rotate(-80deg)}
+.fatosa-wrap.mo-feverish .pet-party{display:none}
+.room-meds{position:absolute;left:31%;bottom:2%;width:9%;height:12%;display:none;pointer-events:none;z-index:3}
+.room-scene.mood-feverish .room-meds{display:block}
+.med-thermo{position:absolute;left:0;bottom:0;width:12%;height:100%;background:linear-gradient(#f4f7fa,#cbd5e0);border-radius:6px;transform:rotate(12deg);box-shadow:0 2px 6px #0005}
+.med-thermo:after{content:"";position:absolute;left:0;right:0;bottom:-14%;height:24%;background:#e0574f;border-radius:50%}
+.med-box{position:absolute;left:28%;bottom:0;width:72%;height:50%;background:linear-gradient(#f7f9fc,#c9d3e0);border-radius:4px;box-shadow:0 3px 8px #0005}
+.med-box:after{content:"";position:absolute;left:36%;top:32%;width:28%;height:36%;background:#e0574f;border-radius:2px}
+/* --- tidier compress, thermometer and medicine box --- */
+.fatosa-wrap.mo-feverish .pet-compress{left:-14%;top:77%;width:18%;height:6%;transform:rotate(-80deg)}
+.room-meds{left:33%;bottom:1%;width:8%;height:10%}
+.med-thermo{width:7%;background:linear-gradient(90deg,#eef3f8,#ffffff 40%,#d3dbe5);border-radius:5px;transform:rotate(12deg)}
+.med-thermo:after{left:-1px;right:-1px;bottom:-8%;height:16%}
+.med-box{background:linear-gradient(#ffffff,#dbe2ec);box-shadow:0 3px 7px #0005,inset 0 2px 0 #fff}
+.med-box:after{left:18%;top:38%;width:64%;height:24%;background:#e0574f;border-radius:2px}
+.med-box:before{content:"";position:absolute;left:38%;top:14%;width:24%;height:72%;background:#e0574f;border-radius:2px}
+/* --- compress sits on her head, thermometer a bit higher off the floor edge --- */
+.fatosa-wrap.mo-feverish .pet-compress{left:-7%;top:74%;width:20%;height:7%}
+.room-meds{bottom:3%}
+/* --- compress lower on her head so it reads clearly --- */
+.fatosa-wrap.mo-feverish .pet-compress{left:-4%;top:82%;width:22%;height:8%}
+/* --- make every mood's weather unmistakable --- */
+.fatosa-wrap.mo-happy,.fatosa-wrap.mo-worried,.fatosa-wrap.mo-scared{left:52% !important;bottom:15% !important}
+.room-scene.mood-happy .window-sky{background:linear-gradient(#3ea3e0,#bfe8f0)}
+.room-scene.mood-happy .sun{background:#ffe066;box-shadow:0 0 30px #ffe066,0 0 70px #ffe06666}
+.room-scene.mood-tired .window-sky{background:linear-gradient(#5c6b7d,#8b98a4)}
+.room-scene.mood-tired .wx-rain{opacity:.55;background-image:repeating-linear-gradient(101deg,transparent 0 9px,#cfe4f4 9px 10px);animation:wx-fall 1.1s linear infinite}
+.room-scene.mood-hungry .window-sky{background:linear-gradient(#c9822f,#f0c98a)}
+.room-scene.mood-hungry .sun{background:#ffb347;box-shadow:0 0 34px #ff8c2b}
+.room-scene.mood-hungry .wx-haze{opacity:.8;background:radial-gradient(circle at 50% 95%,#ff9a3caa,transparent 60%)}
+.room-scene.mood-feverish .window-sky{background:linear-gradient(#b23a2a,#e07a55)}
+.room-scene.mood-feverish .sun{background:#ff5a3c;box-shadow:0 0 34px #ff3b1f}
+.room-scene.mood-feverish .wx-haze{opacity:1;background:radial-gradient(circle at 50% 100%,#ff2d1a99,transparent 62%)}
+.room-scene.mood-worried .window-sky{background:linear-gradient(#4a5a6e,#7d8b99)}
+.room-scene.mood-worried .sun{opacity:0}
+.room-scene.mood-worried .wx-rain{opacity:.28;animation:wx-fall 2.4s linear infinite}
+.room-scene.mood-scared .window-sky{background:linear-gradient(#0d1226,#1c2340)}
+.room-scene.mood-scared .wx-rain{opacity:1;animation:wx-fall .3s linear infinite}
+.room-scene.mood-scared .wx-bolt{animation:wx-flash 2.6s linear infinite}
+.room-scene.mood-sleeping .window-sky{background:linear-gradient(#070d22,#152047)}
+.room-scene.mood-sleeping .wx-moon{opacity:1;width:42px;height:42px;box-shadow:0 0 30px #f7f2d8,0 0 70px #f7f2d855}
+.room-scene.mood-sleeping .wx-stars{opacity:1}
+.fatosa-wrap.mo-worried .pet-drop{right:12%;top:1%;width:16px;height:21px;background:#7cc7f0}
+/* --- Sleeping: no cap, lying on the bed under a blanket --- */
+.fatosa-wrap.mo-sleeping{left:23% !important;bottom:20% !important}
+.fatosa-wrap.mo-sleeping .fatosa-character{animation:none;transform:rotate(-80deg) scale(.62)}
+.fatosa-wrap.mo-sleeping .nightcap{display:none}
+.fatosa-wrap.mo-sleeping .pet-blanket{display:block;left:8%;top:94%;width:36%;height:26%;border-radius:12px;background:linear-gradient(#9db9ff,#5f7fd4);box-shadow:0 5px 12px #0005,inset 0 3px 0 #c6d6ff;z-index:6}
+/* --- the blanket covers her body, not the floor --- */
+.fatosa-wrap.mo-sleeping .pet-blanket{left:14%;top:70%;width:30%;height:34%;border-radius:14px;background:linear-gradient(#a9c2ff,#5f7fd4);box-shadow:0 5px 12px #0005,inset 0 4px 0 #cddaff}
