@@ -129,3 +129,5 @@
 .chat-form input:focus{border-color:var(--accent)}
 .chat-form button{background:var(--accent);color:#1a1512;border-radius:4px}
 .chat-disclaimer{color:var(--dim);font-family:var(--mono);font-size:9px}
+.plant{display:none}
+.desk-lamp{display:none}
