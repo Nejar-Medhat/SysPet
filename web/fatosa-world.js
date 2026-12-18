@@ -28,7 +28,7 @@
     if (next === "read") pet.classList.add("reading");
     if (next === "sleep") { pet.style.left = "24%"; pet.style.bottom = "20%"; }
     else if (next === "read") { pet.style.left = "74%"; pet.style.bottom = "15%"; }
-    else if (next === "play" || next === "dance") { pet.style.left = "44%"; pet.style.bottom = "15%"; }
+    else if (next === "play" || next === "dance") { pet.style.left = "51%"; pet.style.bottom = "15%"; }
     else { pet.style.left = "54%"; pet.style.bottom = "15%"; }
     if (line) say(line);
   }
