@@ -138,3 +138,110 @@
   refreshSystem(); setInterval(refreshSystem, 5000);
   setTimeout(() => { if (activity === "idle") say("Hey! Are you there? Come and explore my room! 💙"); }, 45000);
 })();
+
+/* --- wardrobe: room moods, outfit, lighting --- */
+(function () {
+  "use strict";
+  var scene = document.getElementById("roomScene");
+  if (!scene || document.getElementById("wardrobe")) return;
+  var pet = document.getElementById("fatosaWrap");
+  var bubble = document.getElementById("speechBubble");
+
+  var MOODS = [
+    ["happy", "Happy", "Happy! Everything is calm right now.", "#ffe9a1"],
+    ["tired", "Tired", "Tired... my CPU has been working hard.", "#f7c98b"],
+    ["hungry", "Hungry", "Hungry! The disk is filling up.", "#e0c08a"],
+    ["feverish", "Feverish", "Feverish... too many zombie processes.", "#ff9d9d"],
+    ["scared", "Scared", "Scared! The security scan found something.", "#9aa7ff"],
+    ["worried", "Worried", "Worried... the brain thinks trouble is coming.", "#a9c0d8"],
+    ["sleeping", "Sleeping", "Sleeping... the machine is quiet.", "#5b6ea8"]
+  ];
+
+  var tint = document.createElement("div");
+  tint.className = "room-tint";
+  scene.appendChild(tint);
+
+  var cap = document.createElement("span");
+  cap.className = "nightcap";
+  pet.appendChild(cap);
+
+  var wd = document.createElement("div");
+  wd.className = "wardrobe hotspot";
+  wd.id = "wardrobe";
+  wd.tabIndex = 0;
+  wd.setAttribute("role", "button");
+  wd.setAttribute("aria-label", "Wardrobe - choose a mood for the room");
+  wd.innerHTML = '<div class="wd-body"><div class="wd-door left"></div><div class="wd-door right"></div><span class="wd-knob kl"></span><span class="wd-knob kr"></span></div><div class="wd-inside"><p class="wd-title">CHOOSE A MOOD</p><div class="wd-list"></div><button class="wd-auto" type="button">Automatic</button></div><span class="object-label">WARDROBE</span>';
+  scene.appendChild(wd);
+
+  var lamp = document.createElement("button");
+  lamp.className = "desk-lamp";
+  lamp.type = "button";
+  lamp.setAttribute("aria-label", "Desk lamp");
+  lamp.innerHTML = '<i class="dl-glow"></i><i class="dl-shade"></i><i class="dl-stand"></i>';
+  scene.appendChild(lamp);
+
+  var list = wd.querySelector(".wd-list");
+  MOODS.forEach(function (m) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "wd-mood";
+    b.innerHTML = '<span class="wd-dot" style="background:' + m[3] + '"></span>' + m[1];
+    b.addEventListener("click", function (e) { e.stopPropagation(); pick(m); });
+    list.appendChild(b);
+  });
+
+  function setRoomMood(id, line) {
+    var keep = scene.className.split(/\s+/).filter(function (c) { return c && c.indexOf("mood-") !== 0; });
+    scene.className = keep.join(" ");
+    if (id) scene.classList.add("mood-" + id);
+    pet.classList.remove("sleeping", "reading", "dancing", "pajamas");
+    if (id === "sleeping") { pet.classList.add("sleeping", "pajamas"); }
+    if (id === "tired") { pet.classList.add("reading"); }
+    if (id === "happy") { pet.classList.add("dancing"); }
+    if (line && bubble) {
+      bubble.textContent = line;
+      bubble.classList.remove("bubble-pop");
+      void bubble.offsetWidth;
+      bubble.classList.add("bubble-pop");
+    }
+    wd.classList.remove("open");
+  }
+
+  function pick(m) { setRoomMood(m[0], m[2] + " (room preview only)"); }
+
+  wd.addEventListener("click", function (e) { e.stopPropagation(); wd.classList.toggle("open"); });
+  wd.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wd.classList.toggle("open"); }
+  });
+
+  wd.querySelector(".wd-auto").addEventListener("click", function (e) {
+    e.stopPropagation();
+    setRoomMood(null, "Back to automatic - I follow your real system mood again.");
+  });
+
+  lamp.addEventListener("click", function (e) {
+    e.stopPropagation();
+    lamp.classList.toggle("on");
+  });
+
+  scene.addEventListener("click", function (e) {
+    if (!wd.contains(e.target)) wd.classList.remove("open");
+  });
+})();
+/* eyes follow the pointer */
+(function(){var img=document.getElementById("fatosaCharacter");if(!img)return;
+fetch("/fatosa.svg").then(function(r){return r.text()}).then(function(markup){
+var box=document.createElement("div");box.innerHTML=markup;var svg=box.querySelector("svg");if(!svg)return;
+svg.setAttribute("class",img.getAttribute("class"));svg.setAttribute("id","fatosaCharacter");
+svg.setAttribute("role","img");svg.setAttribute("aria-label","Fatosa, your friendly robot red panda");
+img.replaceWith(svg);var eyes=svg.querySelector("#eyes");if(!eyes)return;
+eyes.style.transition="transform .18s ease-out";
+function look(ev){var r=svg.getBoundingClientRect();var cx=r.left+r.width/2;var cy=r.top+r.height*0.42;
+var dx=(ev.clientX-cx)/Math.max(300,window.innerWidth*0.55);
+var dy=(ev.clientY-cy)/Math.max(240,window.innerHeight*0.55);
+dx=Math.max(-1,Math.min(1,dx))*13;dy=Math.max(-1,Math.min(1,dy))*10;
+eyes.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px)"}
+document.addEventListener("mousemove",look);
+document.addEventListener("mouseleave",function(){eyes.style.transform="translate(0,0)"});
+}).catch(function(){});})();
