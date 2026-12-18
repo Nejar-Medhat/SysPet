@@ -245,3 +245,19 @@ eyes.style.transform="translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px)"}
 document.addEventListener("mousemove",look);
 document.addEventListener("mouseleave",function(){eyes.style.transform="translate(0,0)"});
 }).catch(function(){});})();
+/* autonomous idle behaviour + pause */
+(function(){
+var wrap=document.getElementById("fatosaWrap"),bubble=document.getElementById("speechBubble"),controls=document.querySelector(".room-controls");
+if(!wrap||!bubble||!controls)return;
+function say(t){bubble.textContent=t;bubble.classList.remove("bubble-pop");void bubble.offsetWidth;bubble.classList.add("bubble-pop")}
+var btn=document.createElement("button");btn.type="button";btn.className="control-button secondary";btn.textContent="⏸ Pause idle";controls.appendChild(btn);
+var on=true,last=Date.now();
+document.addEventListener("click",function(){last=Date.now()},true);
+var acts=[{a:"read",t:"I'll read a little. 📚"},{a:"play",t:"Want to play with me? 🧸"},{a:"idle",t:"Just resting here with you. 💙"},{a:"call",t:"Hey! Are you there?"}];
+function busy(){return wrap.classList.contains("dancing")||wrap.classList.contains("sleeping")||wrap.classList.contains("reading")}
+function step(){if(!on||document.hidden||busy()||Date.now()-last<25000)return;
+var p=acts[Math.floor(Math.random()*acts.length)];if(p.a==="read")wrap.classList.add("reading");
+say(p.t);setTimeout(function(){wrap.classList.remove("reading")},9000)}
+setInterval(step,12000);
+btn.addEventListener("click",function(){on=!on;btn.textContent=on?"⏸ Pause idle":"▶ Resume idle";say(on?"I'll wander a bit on my own. 💙":"Okay, I'll stay right here with you.");last=Date.now()});
+})();
