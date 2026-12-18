@@ -341,8 +341,8 @@
   <text x="576" y="104" font-size="60" font-family="monospace" text-anchor="end" fill="#57C08A">+</text>
 </g>
 <g id="props-tired" display="none">
-  <text x="576" y="152" font-size="76" font-family="monospace" text-anchor="end" fill="#E5B45E">z</text>
-  <text x="576" y="82" font-size="48" font-family="monospace" text-anchor="end" fill="#E5B45E">z</text>
+  <path d="M566 158 C554 140 574 128 562 108" fill="none" stroke="#E5B45E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M596 152 C584 134 604 122 592 100" fill="none" stroke="#E5B45E" stroke-width="10" stroke-linecap="round"/>
 </g>
 <g id="props-hungry" display="none">
   <path d="M430 498 Q500 568 570 498" fill="none" stroke="#E97448" stroke-width="12" stroke-linecap="round"/>
