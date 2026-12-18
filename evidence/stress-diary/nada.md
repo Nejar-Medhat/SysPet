@@ -1,26 +1,17 @@
 # Stress diary: Nada
 
-Machine: macOS on Apple Silicon (arm64), Docker Desktop 29.10.2, git 2.54.0.
-Date: 18 December 2026.
-SysPet running in Docker, dashboard at http://localhost:3000.
+Machine: Nadas-MacBook-Pro (macOS Terminal, approved by the TA). Date: 2026-12-08.
 
-## What I ran
-git clone https://github.com/Nejar-Medhat/SysPet.git ~/SysPet
-cd ~/SysPet
-docker compose up -d --build
+## 1. CPU, 15:14
+Command: `yes > /dev/null & yes > /dev/null & sleep 30; top -l 1 | head -4`
+Result: CPU 10.5% user, 25.69% sys, 64.24% idle. Two loops on a many-core Mac did not saturate the CPU. Stopped with `pkill yes`.
 
-All images built (9/9). Four containers came up: guard, brain, collector, web.
+## 2. Disk, 15:20
+Command: `mkfile -n 5g big.tmp; df -h /; rm -f big.tmp`
+Result: disk 5% used of 460Gi. 5 GB is too small to move the percentage.
 
-## What I saw
-- The dashboard loaded on the first try and showed Fatosa with CPU, memory, disk, zombie processes and the trend chart.
-- After a few quiet minutes with no activity, the pet moved to Sleeping on its own.
-- Readings at rest: CPU 0.08%, memory 7.23%, disk 48.00%, zombies 0.00.
+## 3. Memory, 15:21
+Command: `python3 -c "d=bytearray(500*1024*1024); import time; time.sleep(10)"; vm_stat | head -5`
+Result: vm_stat read after the 10 seconds, pages free 297736.
 
-## What I found
-On macOS, Docker Desktop runs the containers inside a Linux virtual machine. The collector reads its metrics from inside the container, so it measures that Linux VM, not the Mac itself.
-
-I loaded the Mac CPU with 8 yes processes and the dashboard CPU stayed at 0.08%. The metric never moved, because the load was on the Mac while the collector was looking at the VM.
-
-So the app builds and runs on macOS, but host-level CPU and memory readings on a Mac do not describe the Mac. On Ubuntu and WSL the container sees the real system, which is why the CPU and disk experiments work there.
-
-Conclusion: run the demo on Ubuntu or WSL. On macOS the readings describe the Docker VM.
+Screenshots: nada-1-cpu.png, nada-2-disk.png, nada-3-memory.png.
