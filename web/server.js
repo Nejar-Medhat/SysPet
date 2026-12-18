@@ -130,6 +130,61 @@ function readMetrics() {
     return metrics;
 }
 
+function quietSeconds() {
+    if (!fs.existsSync(logFile())) {
+        return 0;
+    }
+
+    const lines = fs.readFileSync(logFile(), "utf8").trim().split(/\r?\n/);
+
+    if (lines.length < 2) {
+        return 0;
+    }
+
+    const headers = lines[0].split(",").map(function (header) {
+        return header.trim();
+    });
+    const cpuIndex = headers.indexOf("CPU");
+    const timeIndex = headers.indexOf("Timestamp");
+
+    if (cpuIndex < 0 || timeIndex < 0) {
+        return 0;
+    }
+
+    const limits = readThresholds() || {};
+    const quietCpu = Number(limits.SLEEPING_CPU_LIMIT);
+    const cpuLimit = Number.isFinite(quietCpu) ? quietCpu : 15;
+
+    function rowTime(cells) {
+        return Date.parse(String(cells[timeIndex]).trim().replace(" ", "T"));
+    }
+
+    const lastTime = rowTime(lines[lines.length - 1].split(","));
+
+    if (!Number.isFinite(lastTime)) {
+        return 0;
+    }
+
+    for (let i = lines.length - 1; i >= 1; i -= 1) {
+        const cells = lines[i].split(",");
+        const cpu = Number(cells[cpuIndex]);
+
+        if (!Number.isFinite(cpu) || cpu >= cpuLimit) {
+            const stopTime = rowTime(cells);
+
+            return Number.isFinite(stopTime)
+                ? Math.max(0, Math.round((lastTime - stopTime) / 1000))
+                : 0;
+        }
+    }
+
+    const firstTime = rowTime(lines[1].split(","));
+
+    return Number.isFinite(firstTime)
+        ? Math.max(0, Math.round((lastTime - firstTime) / 1000))
+        : 0;
+}
+
 function readPrediction() {
     if (!fs.existsSync(PREDICTION_FILE)) {
         return null;
@@ -716,7 +771,8 @@ const server = http.createServer(function (request, response) {
         }
 
         return sendJSON(response, Object.assign({}, metrics, {
-            data_age_seconds: fileAgeSeconds(logFile())
+            data_age_seconds: fileAgeSeconds(logFile()),
+            quiet_seconds: quietSeconds()
         }));
     }
 

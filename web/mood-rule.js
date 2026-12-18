@@ -4,6 +4,10 @@
 // mood from the same live readings, so the rule lives here and nowhere else.
 // ==========================================
 window.SysPetMoodRule = (function () {
+    // Sleeping means the machine itself has been quiet. The server measures
+    // that from the collector log, so reloading a page cannot reset it.
+    const QUIET_SECONDS = 180;
+
     const defaults = {
         zombies: 3,
         disk: 85,
@@ -73,10 +77,13 @@ window.SysPetMoodRule = (function () {
             };
         }
 
-        if (
-            recent.length >= limits.sleepingReadings &&
-            recent.every(function (value) { return value < limits.sleepingCpu; })
-        ) {
+        const quiet = Number(metrics && metrics.quiet_seconds);
+        const quietEnough = Number.isFinite(quiet)
+            ? quiet >= QUIET_SECONDS
+            : (recent.length >= limits.sleepingReadings &&
+               recent.every(function (value) { return value < limits.sleepingCpu; }));
+
+        if (quietEnough) {
             return {
                 name: "Sleeping",
                 description: "The CPU has been quiet for several minutes.",
