@@ -216,6 +216,29 @@ document.addEventListener("DOMContentLoaded", () => {
         return securityEventActive;
     }
 
+    let predictionCheckedAt = 0;
+    let cachedPrediction = "";
+
+    async function loadPrediction() {
+        if (Date.now() - predictionCheckedAt < 15000) {
+            return cachedPrediction;
+        }
+
+        try {
+            const response = await fetch("/api/prediction", { cache: "no-store" });
+
+            if (response.ok) {
+                const data = await response.json();
+                cachedPrediction = String((data && data.prediction) || "");
+                predictionCheckedAt = Date.now();
+            }
+        } catch (error) {
+            console.error("Mood Lab could not read the prediction:", error.message);
+        }
+
+        return cachedPrediction;
+    }
+
     async function followSystem() {
         if (manual || !window.SysPetMoodRule) {
             return;
@@ -247,10 +270,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 limits: limits
             });
 
-            const key = String(mood.name || "").toLowerCase();
+            const predicted = await loadPrediction();
+            const finalName = window.SysPetMoodRule.withForecast(mood.name, predicted);
+            const key = String(finalName || "").toLowerCase();
 
             if (moodInformation[key]) {
-                showMood(key, "Following the system: Fatosa is " + mood.name + " right now.");
+                showMood(key, "Following the system: Fatosa is " + finalName + " right now.");
             }
         } catch (error) {
             console.error("Mood Lab could not read the system mood:", error.message);

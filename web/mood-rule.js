@@ -91,5 +91,18 @@ window.SysPetMoodRule = (function () {
         };
     }
 
-    return { decide: decide };
+    // The Brain forecasts a mood for the next 30 minutes. The Dashboard
+    // lets that forecast win only while nothing is wrong right now.
+    function withForecast(moodName, prediction) {
+        const forecast = String(prediction || "").trim();
+        const allowed = ["Hungry", "Tired", "Worried"];
+
+        if (moodName === "Happy" && allowed.includes(forecast)) {
+            return forecast;
+        }
+
+        return moodName;
+    }
+
+    return { decide: decide, withForecast: withForecast };
 })();
