@@ -1,0 +1,140 @@
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const pet = $("fatosaWrap");
+  const bubble = $("speechBubble");
+  const scene = $("roomScene");
+  const overlay = $("chatOverlay");
+  const messages = $("chatMessages");
+  let activity = "idle";
+  let musicOn = false;
+  let audioContext = null;
+  let musicTimer = null;
+  let metrics = null;
+  let thresholds = {};
+  let prediction = null;
+
+  function say(text) {
+    bubble.textContent = text;
+    bubble.classList.remove("bubble-pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("bubble-pop");
+  }
+  function setActivity(next, line) {
+    activity = next;
+    pet.classList.remove("dancing", "sleeping", "reading");
+    if (next === "dance") pet.classList.add("dancing");
+    if (next === "sleep") pet.classList.add("sleeping");
+    if (next === "read") pet.classList.add("reading");
+    if (next === "sleep") { pet.style.left = "11%"; pet.style.bottom = "17%"; }
+    else if (next === "read") { pet.style.left = "67%"; pet.style.bottom = "15%"; }
+    else if (next === "play" || next === "dance") { pet.style.left = "43%"; pet.style.bottom = "15%"; }
+    else { pet.style.left = "47%"; pet.style.bottom = "15%"; }
+    if (line) say(line);
+  }
+  function openChat() {
+    overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false");
+    setTimeout(() => $("chatInput").focus(), 80);
+  }
+  function closeChat() { overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true"); }
+  function addMessage(text, who) {
+    const node = document.createElement("div");
+    node.className = "message " + (who === "user" ? "user-message" : "fatosa-message");
+    node.textContent = text; messages.appendChild(node); messages.scrollTop = messages.scrollHeight;
+  }
+  async function getJSON(url) {
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error("API unavailable");
+    return response.json();
+  }
+  async function refreshSystem() {
+    try {
+      const results = await Promise.all([getJSON("/api/metrics"), getJSON("/api/thresholds"), getJSON("/api/prediction").catch(() => null)]);
+      metrics = results[0]; thresholds = results[1] || {}; prediction = results[2];
+      const mood = prediction && (prediction.mood || prediction.prediction || prediction.status);
+      $("systemMood").textContent = mood || "Live readings";
+      $("systemMoodNote").textContent = "Connected to SysPet's live system data";
+    } catch (error) {
+      $("systemMood").textContent = "Not connected";
+      $("systemMoodNote").textContent = "Open Fatosa through the SysPet web server";
+    }
+  }
+  function metricValue(keys) {
+    if (!metrics) return null;
+    for (const key of keys) if (metrics[key] !== undefined && metrics[key] !== "") {
+      const value = Number(metrics[key]); if (Number.isFinite(value)) return value;
+    }
+    return null;
+  }
+  function formatMetric(value, suffix) { return value === null ? "not available" : value.toFixed(1) + suffix; }
+  function moodExplanation(question) {
+    const q = question.toLowerCase();
+    if (q.includes("tired") || q.includes("تعب") || q.includes("tire")) return `I become Tired when CPU usage reaches ${thresholds.CPU_THRESHOLD ?? "the configured CPU limit"}% or the 1-minute load reaches ${thresholds.LOAD_THRESHOLD ?? "the configured load limit"}. Those are the actual limits loaded by SysPet.`;
+    if (q.includes("hungry") || q.includes("مساحة") || (q.includes("why") && q.includes("disk"))) return `Hungry is linked to disk usage reaching ${thresholds.DISK_THRESHOLD ?? 85}%. My job is to remind you when storage is getting full.`;
+    if (q.includes("fever") || q.includes("zombie")) return `Feverish is triggered when the zombie-process count reaches ${thresholds.ZOMBIE_THRESHOLD ?? 3}.`;
+    if (q.includes("scared") || q.includes("security") || q.includes("خايف")) return "Scared is connected to a security event detected by SysPet's security checks.";
+    if (q.includes("sleep") || q.includes("sleeping") || q.includes("نايم")) return `Sleeping is based on low CPU activity for about ${thresholds.SLEEPING_READINGS ?? "the configured number of readings"} readings, using the CPU limit ${thresholds.SLEEPING_CPU_LIMIT ?? "configured"}%.`;
+    if (q.includes("worried") || q.includes("قلقان")) return "Worried can come from the Brain's prediction that the system may have trouble within its prediction window.";
+    if (q.includes("happy") || q.includes("سعيد")) return "Happy is my normal mood when no higher-priority warning rule is active.";
+    return null;
+  }
+  function answer(question) {
+    const q = question.toLowerCase();
+    const moodAnswer = moodExplanation(question); if (moodAnswer) return moodAnswer;
+    if (/cpu|processor/.test(q)) return `Your latest CPU reading is ${formatMetric(metricValue(["CPU", "cpu"]), "%")}. My Tired CPU limit is ${thresholds.CPU_THRESHOLD ?? "not available"}%.`;
+    if (/ram|memory/.test(q)) return `Your latest RAM reading is ${formatMetric(metricValue(["RAM", "ram", "Memory"]), "%")}. I read this from the live SysPet metrics.`;
+    if (/disk|storage/.test(q)) return `Your latest disk usage is ${formatMetric(metricValue(["Disk", "DISK", "disk"]), "%")}. My Hungry limit is ${thresholds.DISK_THRESHOLD ?? 85}%.`;
+    if (/status|health|computer|system/.test(q)) {
+      if (!metrics) return "I can't reach the live metrics right now. Check that the SysPet web server and collector are running.";
+      return `I can read your computer! CPU: ${formatMetric(metricValue(["CPU"]), "%")}, RAM: ${formatMetric(metricValue(["RAM"]), "%")}, Disk: ${formatMetric(metricValue(["Disk"]), "%")}. Current Brain prediction: ${prediction ? (prediction.mood || prediction.prediction || prediction.status || "available") : "not available"}.`;
+    }
+    if (/dance|music/.test(q)) { startMusic(); setActivity("dance", "You said dance? My favorite! 🎵"); return "Dance mode on! I made a tiny original tune just for this room. Press the music player again to pause it."; }
+    if (/sleep|bed/.test(q)) { stopMusic(); setActivity("sleep", "Good night… I'll rest here for a little while. 🌙"); return "Sleep mode on. This is only my room activity; it doesn't change your computer's real mood."; }
+    if (/play|toy/.test(q)) { setActivity("play", "Yay! Let's play! 🧸"); return "Let's play! Tap the toys in my room to visit them."; }
+    if (/read|book/.test(q)) { setActivity("read", "A new story! I love reading. 📚"); return "I'm off to the bookshelf for a little reading time."; }
+    if (/what can|activity|do together/.test(q)) return "Tap my bed to let me sleep, the toys to play, the bookshelf to read, the phone to chat, or the music player to dance. You can also switch the room light.";
+    if (/who are you|yourself|about you/.test(q)) return "I'm Fatosa, your friendly robot red-panda companion. I watch the system readings through SysPet, and this room is my little place to relax and play with you.";
+    return "I'm still learning how to answer that. Try asking about CPU, RAM, disk, my seven moods, or tell me to dance, read, play, or sleep.";
+  }
+  async function submitChat(text) {
+    const question = text.trim(); if (!question) return;
+    addMessage(question, "user"); $("chatInput").value = "";
+    const response = answer(question); addMessage(response, "fatosa"); say(response.length > 90 ? "I answered you in our chat! 💙" : response);
+  }
+  function startMusic() {
+    if (musicOn) { stopMusic(); return; }
+    musicOn = true; $("musicState").textContent = "PLAYING";
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) throw new Error("Audio not supported");
+      audioContext = audioContext || new AudioCtx();
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46]; let index = 0;
+      const playNote = () => {
+        if (!musicOn || !audioContext) return;
+        const osc = audioContext.createOscillator(); const gain = audioContext.createGain();
+        osc.type = "sine"; osc.frequency.value = notes[index++ % notes.length]; gain.gain.setValueAtTime(.0001, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.045, audioContext.currentTime + .025); gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .23); osc.connect(gain); gain.connect(audioContext.destination); osc.start(); osc.stop(audioContext.currentTime + .24);
+      };
+      playNote(); musicTimer = setInterval(playNote, 270);
+    } catch (error) { say("This browser can't play the room tune right now."); }
+    setActivity("dance", "Music time! Let's dance! 🎶");
+  }
+  function stopMusic() { musicOn = false; if (musicTimer) clearInterval(musicTimer); musicTimer = null; $("musicState").textContent = "PAUSED"; if (activity === "dance") setActivity("idle", "That was fun! Want to do something else?"); }
+  function action(name) {
+    if (name === "bed") { stopMusic(); setActivity("sleep", "Yaaawn… time for a little nap. 🌙"); }
+    if (name === "books") { stopMusic(); setActivity("read", "I found a good story! 📚"); }
+    if (name === "toys") { stopMusic(); setActivity("play", "Let's play together! 🧸"); }
+    if (name === "phone") { say("Brrring! Hello! It's me, Fatosa! ☎"); openChat(); }
+    if (name === "music") startMusic();
+  }
+  document.querySelectorAll("[data-action]").forEach((el) => { el.addEventListener("click", () => action(el.dataset.action)); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); action(el.dataset.action); } }); });
+  $("lightSwitch").addEventListener("click", () => { scene.classList.toggle("dimmed"); const isDim = scene.classList.contains("dimmed"); say(isDim ? "Cozy night mode! The room is getting sleepy. 🌙" : "Lights on! I can see you again. ✨"); });
+  $("chatOpen").addEventListener("click", openChat); $("askOpen").addEventListener("click", openChat); $("chatClose").addEventListener("click", closeChat);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeChat(); });
+  $("chatForm").addEventListener("submit", (e) => { e.preventDefault(); submitChat($("chatInput").value); });
+  document.querySelectorAll(".chat-suggestions button").forEach((button) => button.addEventListener("click", () => submitChat(button.dataset.question)));
+  $("resetPet").addEventListener("click", () => { stopMusic(); setActivity("idle", "I'm back! What shall we do next? ✨"); });
+  document.addEventListener("mousemove", (e) => { const rect = pet.getBoundingClientRect(); const dx = (e.clientX - (rect.left + rect.width / 2)) / window.innerWidth; pet.style.setProperty("--look-x", Math.max(-3, Math.min(3, dx * 8)) + "px"); });
+  const now = new Date(); $("roomTime").textContent = now.getHours() < 12 ? "A lovely morning" : now.getHours() < 18 ? "A cozy afternoon" : "A peaceful evening";
+  refreshSystem(); setInterval(refreshSystem, 5000);
+  setTimeout(() => { if (activity === "idle") say("Hey! Are you there? Come and explore my room! 💙"); }, 45000);
+})();
