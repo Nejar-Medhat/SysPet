@@ -6,29 +6,52 @@
   <meta name="theme-color" content="#101a32">
   <title>SysPet | Fatosa's World</title>
   <link rel="stylesheet" href="fatosa-world.css">
+    <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-  <div class="world-shell">
-    <aside class="world-sidebar">
-      <a class="world-brand" href="/dashboard.html"><span class="brand-mark">✦</span><span><b>SysPet</b><small>Fatosa · system companion</small></span></a>
-      <p class="side-label">WORKSPACE</p>
-      <nav class="world-nav">
-        <a href="/dashboard.html">▦ <span>Dashboard</span></a>
-        <a href="/monitoring.html">◉ <span>Monitoring</span></a>
-        <a href="/mood-lab.html">☻ <span>Mood Lab</span></a>
-        <a href="/security-center.html">⌑ <span>Security Center</span></a>
-        <a href="/brain-center.html">✧ <span>Brain Center</span></a>
-        <a href="/reports.html">▤ <span>Reports</span></a>
-        <a class="selected" href="/fatosa-world.html">⌂ <span>Fatosa's World</span></a>
-      </nav>
-      <p class="side-label personal-label">PERSONAL</p>
-      <nav class="world-nav"><a href="/achievements.html">☆ <span>Achievements</span></a><a href="/settings.html">⚙ <span>Settings</span></a></nav>
-      <div class="sidebar-bottom"><span class="online-dot"></span> Your companion is here</div>
-    </aside>
+  <div class="app-container">
+            <aside class="sidebar">
 
-    <main class="world-main">
-      <header class="world-topbar"><div><p class="eyebrow">A LITTLE PLACE JUST FOR YOU TWO</p><h1>Fatosa's World <span>✦</span></h1><p class="top-subtitle">Your computer's living companion has a room of her own.</p></div><a class="back-link" href="/dashboard.html">← Back to Dashboard</a></header>
-      <section class="room-card" id="roomCard">
+            <div class="brand">
+                <div class="brand-name">SysPet</div>
+                <div class="brand-sub">Fatosa &middot; system companion</div>
+            </div>
+
+            <nav class="navigation">
+                <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="/monitoring.html" class="nav-link">Monitoring</a>
+                <a href="/mood-lab.html" class="nav-link">Mood Lab</a>
+                <a href="/security-center.html" class="nav-link">Security Center</a>
+                <a href="/brain-center.html" class="nav-link">Brain Center</a>
+                <a href="/reports.html" class="nav-link">Reports</a>
+                            <a href="/fatosa-world.html" class="nav-link active">Fatosa's World</a>
+            </nav>
+
+            <nav class="navigation personal">
+                <p class="section-label">Personal</p>
+                <a href="/achievements.html" class="nav-link">Achievements</a>
+                <a href="/settings.html" class="nav-link">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>live &middot; 4s</span>
+            </div>
+
+        </aside>
+
+    <main class="main-content">
+                  <header class="topbar">
+                <div>
+                    <p class="topbar-label">A little place just for you two</p>
+                    <h1>Fatosa's World</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="mode-indicator"><span class="status-dot"></span><span>LIVE ROOM</span></div>
+                </div>
+            </header>
+      <section class="content">
+        <section class="room-card" id="roomCard">
         <div class="room-header"><div><span class="room-kicker">FATOSA'S ROOM</span><h2>Welcome home!</h2></div><div class="room-status"><span class="online-dot"></span> <span id="roomTime">A cozy afternoon</span></div></div>
         <div class="room-scene" id="roomScene">
           <div class="window"><div class="window-sky"><span class="sun"></span><i class="cloud cloud-one"></i><i class="cloud cloud-two"></i></div><div class="window-sill"></div></div>
@@ -52,6 +75,7 @@
       </section>
       <section class="world-lower"><div class="quick-card"><div class="quick-icon">💬</div><div><h3>Ask Fatosa</h3><p>Ask about CPU, RAM, disk, or why she feels a certain way.</p></div><button id="askOpen">Open chat →</button></div><div class="quick-card"><div class="quick-icon">🎮</div><div><h3>Play together</h3><p>Choose an activity from the room. Fatosa will react!</p></div><span class="coming-label">YOUR ROOM</span></div></section>
       <footer class="world-footer">Fatosa's World is a playful space. Room activities never change your real system mood.</footer>
+        </section>
     </main>
   </div>
 
