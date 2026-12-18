@@ -278,3 +278,46 @@
 .fatosa-wrap.mo-sleeping .pet-blanket{display:block;left:8%;top:94%;width:36%;height:26%;border-radius:12px;background:linear-gradient(#9db9ff,#5f7fd4);box-shadow:0 5px 12px #0005,inset 0 3px 0 #c6d6ff;z-index:6}
 /* --- the blanket covers her body, not the floor --- */
 .fatosa-wrap.mo-sleeping .pet-blanket{left:14%;top:70%;width:30%;height:34%;border-radius:14px;background:linear-gradient(#a9c2ff,#5f7fd4);box-shadow:0 5px 12px #0005,inset 0 4px 0 #cddaff}
+
+/* --- a little ball game at the toy box --- */
+.game{position:absolute;inset:0;display:none;z-index:20;background:#08111fe0;padding:16px;flex-direction:column;gap:11px}
+.game.open{display:flex}
+.game-head{display:flex;justify-content:space-between;align-items:center;color:#cfe8ff;font:700 13px 'Space Grotesk';letter-spacing:.06em}
+.game-time{background:#173d56;border:1px solid #5ee8f466;color:#8cf3f3;border-radius:9px;padding:4px 12px;font:700 14px 'Space Grotesk'}
+.game-arena{position:relative;flex:1;min-height:0;border-radius:14px;background:radial-gradient(circle at 50% 120%,#1c3151,#101d33);border:1px solid #35507a;overflow:hidden}
+.game-ball{position:absolute;width:54px;height:54px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffe9a1,#f2a03d 60%,#c9762a);box-shadow:0 6px 16px #0007,inset -4px -6px 10px #0003;transition:left .1s ease,top .1s ease}
+.game-ball:active{transform:scale(.9)}
+.game-score{margin:0;color:#cfe8ff;font:700 12px 'Space Grotesk';letter-spacing:.08em}
+.game-score b{color:#8cf3f3;font-size:16px}
+.game-close{align-self:flex-end;border:1px solid #5ee8f466;background:#173d56;color:#8cf3f3;border-radius:10px;padding:8px 16px;font:700 11px 'Space Grotesk';cursor:pointer}
+
+/* --- reading: she sits on the chair with a book and glasses --- */
+.fatosa-wrap.reading{left:64% !important;bottom:23% !important}
+.pet-book,.pet-glasses{display:none;position:absolute;pointer-events:none;z-index:7}
+.fatosa-wrap.reading .pet-book{display:block;left:50%;bottom:14%;width:46%;height:18%;transform:translateX(-50%);background:linear-gradient(#fffdf5,#e6ddc8);border-radius:4px 4px 7px 7px;box-shadow:0 4px 10px #0005,inset 0 3px 0 #fff}
+.fatosa-wrap.reading .pet-book:after{content:"";position:absolute;left:47%;top:5%;bottom:5%;width:3px;background:#c9bfa6;border-radius:2px}
+.fatosa-wrap.reading .pet-glasses{display:block;left:50%;top:24%;width:46%;height:14%;transform:translateX(-50%)}
+.fatosa-wrap.reading .pet-glasses:before,.fatosa-wrap.reading .pet-glasses:after{content:"";position:absolute;top:0;width:40%;height:100%;border:3px solid #2f4a6b;border-radius:50%;background:#bfe8ff2e}
+.fatosa-wrap.reading .pet-glasses:before{left:0}
+.fatosa-wrap.reading .pet-glasses:after{right:0}
+/* --- glasses stay on her eyes: the whole wrap breathes instead of the sprite --- */
+.fatosa-wrap.reading{animation:pet-breathe 3s ease-in-out infinite}
+.fatosa-wrap.reading .fatosa-character{animation:none;transform:rotate(-3deg)}
+.fatosa-wrap.reading .pet-glasses{top:27%}
+/* --- no aura ring around Fatosa --- */
+#mood-aura,#mood-aura-ring{display:none}
+/* --- the word "meow" on the book pages --- */
+.fatosa-wrap.reading .pet-book:before{content:"meow";position:absolute;left:52%;right:6%;top:16%;text-align:center;font:700 8px 'Space Grotesk',sans-serif;color:#8a7a5c;letter-spacing:.04em}
+.fatosa-wrap.reading .pet-book{box-shadow:0 4px 10px #0005,inset 0 3px 0 #fff}
+/* --- a bigger book with a readable "meow" --- */
+.fatosa-wrap.reading .pet-book{width:54%;height:22%;bottom:12%}
+.fatosa-wrap.reading .pet-book:before{content:"meow";position:absolute;left:5%;width:41%;top:18%;text-align:center;font:700 11px 'Space Grotesk',sans-serif;color:#6b5c42;letter-spacing:.02em}
+
+/* --- a "?" button in the chat that lists what you can ask --- */
+.chat-header>button{margin-left:0}
+.chat-header>.chat-help-btn{margin-left:auto;width:26px;height:26px;flex:none;border-radius:50%;border:1px solid #5ee8f455;background:#1c3151;color:#9eeef0;font:800 13px 'Space Grotesk';cursor:pointer;display:grid;place-items:center;padding:0}
+.chat-help{display:none;padding:12px 14px;border-bottom:1px solid var(--line);max-height:46%;overflow:auto}
+.chat-help.open{display:block}
+.help-group{margin:0 0 6px;font:800 9px 'Space Grotesk';letter-spacing:1.4px;color:#7d8fae;text-transform:uppercase}
+.help-q{display:block;width:100%;text-align:left;margin:0 0 5px;padding:8px 10px;border-radius:9px;border:1px solid #5ee8f433;background:#1c3151;color:#cfe8ff;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.help-q:hover{border-color:#5ee8f4;color:#8cf3f3}

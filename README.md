@@ -5,7 +5,7 @@
 
 SysPet is a Docker-based system monitoring project with an intelligent virtual pet named Fatosa.
 
-Fatosa is an original robot red panda that reacts to the computer's health, system activity, predictions, and security events.
+Fatosa is an original orange cat that reacts to the computer's health, system activity, predictions, and security events.
 
 The project collects system metrics, analyzes historical data, predicts possible problems, and displays the results through a web dashboard.
 
