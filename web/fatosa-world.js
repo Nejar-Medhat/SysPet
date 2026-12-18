@@ -69,13 +69,13 @@
   function formatMetric(value, suffix) { return value === null ? "not available" : value.toFixed(1) + suffix; }
   function moodExplanation(question) {
     const q = question.toLowerCase();
-    if (q.includes("tired") || q.includes("تعب") || q.includes("tire")) return `I become Tired when CPU usage reaches ${thresholds.CPU_THRESHOLD ?? "the configured CPU limit"}% or the 1-minute load reaches ${thresholds.LOAD_THRESHOLD ?? "the configured load limit"}. Those are the actual limits loaded by SysPet.`;
-    if (q.includes("hungry") || q.includes("مساحة") || (q.includes("why") && q.includes("disk"))) return `Hungry is linked to disk usage reaching ${thresholds.DISK_THRESHOLD ?? 85}%. My job is to remind you when storage is getting full.`;
+    if (q.includes("tired") || q.includes("tire")) return `I become Tired when CPU usage reaches ${thresholds.CPU_THRESHOLD ?? "the configured CPU limit"}% or the 1-minute load reaches ${thresholds.LOAD_THRESHOLD ?? "the configured load limit"}. Those are the actual limits loaded by SysPet.`;
+    if (q.includes("hungry") || (q.includes("why") && q.includes("disk"))) return `Hungry is linked to disk usage reaching ${thresholds.DISK_THRESHOLD ?? 85}%. My job is to remind you when storage is getting full.`;
     if (q.includes("fever") || q.includes("zombie")) return `Feverish is triggered when the zombie-process count reaches ${thresholds.ZOMBIE_THRESHOLD ?? 3}.`;
-    if (q.includes("scared") || q.includes("security") || q.includes("خايف")) return "Scared is connected to a security event detected by SysPet's security checks.";
-    if (q.includes("sleep") || q.includes("sleeping") || q.includes("نايم")) return `Sleeping is based on low CPU activity for about ${thresholds.SLEEPING_READINGS ?? "the configured number of readings"} readings, using the CPU limit ${thresholds.SLEEPING_CPU_LIMIT ?? "configured"}%.`;
-    if (q.includes("worried") || q.includes("قلقان")) return "Worried can come from the Brain's prediction that the system may have trouble within its prediction window.";
-    if (q.includes("happy") || q.includes("سعيد")) return "Happy is my normal mood when no higher-priority warning rule is active.";
+    if (q.includes("scared") || q.includes("security")) return "Scared is connected to a security event detected by SysPet's security checks.";
+    if (q.includes("sleep") || q.includes("sleeping")) return `Sleeping is based on low CPU activity for about ${thresholds.SLEEPING_READINGS ?? "the configured number of readings"} readings, using the CPU limit ${thresholds.SLEEPING_CPU_LIMIT ?? "configured"}%.`;
+    if (q.includes("worried")) return "Worried can come from the Brain's prediction that the system may have trouble within its prediction window.";
+    if (q.includes("happy")) return "Happy is my normal mood when no higher-priority warning rule is active.";
     return null;
   }
   function answer(question) {
@@ -92,6 +92,7 @@
     if (/sleep|bed/.test(q)) { stopMusic(); setActivity("sleep", "Good night… I'll rest here for a little while. 🌙"); return "Sleep mode on. This is only my room activity; it doesn't change your computer's real mood."; }
     if (/play|toy/.test(q)) { setActivity("play", "Yay! Let's play! 🧸"); return "Let's play! Tap the toys in my room to visit them."; }
     if (/read|book/.test(q)) { setActivity("read", "A new story! I love reading. 📚"); return "I'm off to the bookshelf for a little reading time."; }
+    if (/come/.test(q)) { setActivity("idle", "Coming!"); return "Here I am! I walked back to you."; }
     if (/what can|activity|do together/.test(q)) return "Tap my bed to let me sleep, the toys to play, the bookshelf to read, the phone to chat, or the music player to dance. You can also switch the room light.";
     if (/who are you|yourself|about you/.test(q)) return "I'm Fatosa, your friendly robot red-panda companion. I watch the system readings through SysPet, and this room is my little place to relax and play with you.";
     return "I'm still learning how to answer that. Try asking about CPU, RAM, disk, my seven moods, or tell me to dance, read, play, or sleep.";
