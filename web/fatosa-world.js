@@ -26,10 +26,10 @@
     if (next === "dance") pet.classList.add("dancing");
     if (next === "sleep") pet.classList.add("sleeping");
     if (next === "read") pet.classList.add("reading");
-    if (next === "sleep") { pet.style.left = "11%"; pet.style.bottom = "17%"; }
-    else if (next === "read") { pet.style.left = "67%"; pet.style.bottom = "15%"; }
-    else if (next === "play" || next === "dance") { pet.style.left = "43%"; pet.style.bottom = "15%"; }
-    else { pet.style.left = "47%"; pet.style.bottom = "15%"; }
+    if (next === "sleep") { pet.style.left = "24%"; pet.style.bottom = "20%"; }
+    else if (next === "read") { pet.style.left = "74%"; pet.style.bottom = "15%"; }
+    else if (next === "play" || next === "dance") { pet.style.left = "44%"; pet.style.bottom = "15%"; }
+    else { pet.style.left = "54%"; pet.style.bottom = "15%"; }
     if (line) say(line);
   }
   function openChat() {
@@ -260,4 +260,24 @@ var p=acts[Math.floor(Math.random()*acts.length)];if(p.a==="read")wrap.classList
 say(p.t);setTimeout(function(){wrap.classList.remove("reading")},9000)}
 setInterval(step,12000);
 btn.addEventListener("click",function(){on=!on;btn.textContent=on?"⏸ Pause idle":"▶ Resume idle";say(on?"I'll wander a bit on my own. 💙":"Okay, I'll stay right here with you.");last=Date.now()});
+})();
+/* dark room sends Fatosa to bed */
+(function(){
+var wrap=document.getElementById("fatosaWrap"),scene=document.getElementById("roomScene"),sw=document.getElementById("lightSwitch"),bubble=document.getElementById("speechBubble");
+if(!wrap||!scene||!sw||!bubble)return;
+function say(t){bubble.textContent=t;bubble.classList.remove("bubble-pop");void bubble.offsetWidth;bubble.classList.add("bubble-pop")}
+sw.addEventListener("click",function(){
+if(scene.classList.contains("dimmed")){
+setTimeout(function(){
+if(!scene.classList.contains("dimmed"))return;
+wrap.classList.remove("dancing","reading");wrap.classList.add("sleeping");
+wrap.style.left="24%";wrap.style.bottom="20%";
+say("It's dark… I'll go to bed. 🌙");
+},1600);
+}else{
+wrap.classList.remove("sleeping");
+wrap.style.left="54%";wrap.style.bottom="15%";
+say("Lights on! I'm awake again. ✨");
+}
+});
 })();
