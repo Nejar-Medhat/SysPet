@@ -115,3 +115,17 @@
 .main-content>.content{overflow:visible}
 .room-card{display:block;flex:0 0 auto}
 .room-scene{flex:0 0 auto;height:clamp(380px,46vw,560px);min-height:380px}
+.chat-overlay{background:#0b0a08cc}
+.chat-panel{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.chat-header{border-bottom:1px solid var(--line)}
+.chat-avatar{background:#221F1A;border-radius:4px}
+.chat-header h2{font-size:14px;font-weight:600}
+.chat-header p{color:var(--dim);font-family:var(--mono);font-size:9.5px}
+.fatosa-message{background:#221F1A;color:var(--ink)}
+.user-message{background:var(--accent);color:#1a1512}
+.chat-suggestions button{background:#1C1A16;color:#D6D1C6;border:1px solid #3A372F;border-radius:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em}
+.chat-form{border-top:1px solid var(--line)}
+.chat-form input{background:#121110;border:1px solid #3A372F;color:var(--ink);border-radius:4px}
+.chat-form input:focus{border-color:var(--accent)}
+.chat-form button{background:var(--accent);color:#1a1512;border-radius:4px}
+.chat-disclaimer{color:var(--dim);font-family:var(--mono);font-size:9px}
