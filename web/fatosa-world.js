@@ -282,3 +282,107 @@ say("Lights on! I'm awake again. ✨");
 }
 });
 })();
+
+/* --- mood: the weather outside and what Fatosa wears --- */
+(function () {
+  "use strict";
+  var scene = document.getElementById("roomScene");
+  var wd = document.getElementById("wardrobe");
+  var pet = document.getElementById("fatosaWrap");
+  if (!scene || !wd || !pet) return;
+
+  var sky = scene.querySelector(".window-sky");
+  if (sky) {
+    ["wx-moon", "wx-stars", "wx-rain", "wx-haze", "wx-bolt"].forEach(function (name) {
+      var layer = document.createElement("i");
+      layer.className = name;
+      sky.appendChild(layer);
+    });
+  }
+
+  ["party", "blanket", "bib", "compress", "drop"].forEach(function (name) {
+    var piece = document.createElement("span");
+    piece.className = "pet-" + name;
+    pet.appendChild(piece);
+  });
+
+  var IDS = ["happy", "tired", "hungry", "feverish", "scared", "worried", "sleeping"];
+
+  function dress(id) {
+    IDS.forEach(function (m) { pet.classList.remove("mo-" + m); });
+    if (id) pet.classList.add("mo-" + id);
+  }
+
+  wd.addEventListener("click", function (e) {
+    var mood = e.target.closest ? e.target.closest(".wd-mood") : null;
+    if (mood) {
+      var id = (mood.textContent || "").trim().toLowerCase();
+      dress(IDS.indexOf(id) === -1 ? null : id);
+    } else if (e.target.closest && e.target.closest(".wd-auto")) {
+      dress(null);
+    }
+  }, true);
+})();
+
+/* --- a chair for Fatosa, and music when she is happy --- */
+(function () {
+  "use strict";
+  var scene = document.getElementById("roomScene");
+  var wd = document.getElementById("wardrobe");
+  var pet = document.getElementById("fatosaWrap");
+  if (!scene || !wd || !pet) return;
+
+  if (!scene.querySelector(".room-chair")) {
+    var chair = document.createElement("div");
+    chair.className = "room-chair";
+    chair.innerHTML = '<i class="ch-back"></i><i class="ch-seat"></i><i class="ch-leg l"></i><i class="ch-leg r"></i>';
+    scene.appendChild(chair);
+  }
+
+  var player = document.getElementById("music") || scene.querySelector(".music-player");
+  var state = document.getElementById("musicState");
+
+  function playing() {
+    return !!state && (state.textContent || "").trim() === "PLAYING";
+  }
+
+  function musicFor(id) {
+    if (!player || !state) return;
+    if (id === "happy") {
+      if (!playing()) player.click();
+    } else if (playing()) {
+      player.click();
+    }
+  }
+
+  wd.addEventListener("click", function (e) {
+    var mood = e.target.closest ? e.target.closest(".wd-mood") : null;
+    if (mood) {
+      musicFor((mood.textContent || "").trim().toLowerCase());
+    } else if (e.target.closest && e.target.closest(".wd-auto")) {
+      if (playing()) player.click();
+    }
+  }, true);
+})();
+
+/* --- thermometer and medicine box on the floor when Fatosa is feverish --- */
+(function () {
+  "use strict";
+  var scene = document.getElementById("roomScene");
+  if (!scene || scene.querySelector(".room-meds")) return;
+  var meds = document.createElement("div");
+  meds.className = "room-meds";
+  meds.innerHTML = '<i class="med-thermo"></i><i class="med-box"></i>';
+  scene.appendChild(meds);
+})();
+
+/* --- thermometer and medicine box on the floor when Fatosa is feverish --- */
+(function () {
+  "use strict";
+  var scene = document.getElementById("roomScene");
+  if (!scene || scene.querySelector(".room-meds")) return;
+  var meds = document.createElement("div");
+  meds.className = "room-meds";
+  meds.innerHTML = '<i class="med-thermo"></i><i class="med-box"></i>';
+  scene.appendChild(meds);
+})();
