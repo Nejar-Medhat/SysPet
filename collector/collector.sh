@@ -58,7 +58,7 @@ log_alert() {
 }
 
 check_threshold() {
-    local key="$1" label="$2" value="$3" threshold="$4"
+    local key="$1" label="$2" value="$3" threshold="$4" unit="${5:-%}"
     local clear_at count
 
     # Hysteresis: a metric has to stay over its threshold for a few readings
@@ -72,14 +72,14 @@ check_threshold() {
         HIGH_COUNT[$key]=$count
         if [ "$count" -ge "$HYSTERESIS_SAMPLES" ] && [ "${HIGH_STATE[$key]:-0}" = "0" ]; then
             HIGH_STATE[$key]=1
-            log_alert "$key" "$label High" "$label reached ${value}%, over the ${threshold}% threshold."
+            log_alert "$key" "$label High" "$label reached ${value}${unit}, over the threshold of ${threshold}${unit}."
         fi
     else
         HIGH_COUNT[$key]=0
         if [ "${HIGH_STATE[$key]:-0}" = "1" ] &&
            awk -v v="$value" -v c="$clear_at" 'BEGIN { exit !(v < c) }'; then
             HIGH_STATE[$key]=0
-            log_alert "$key-recovered" "$label Back to Normal" "$label is back to ${value}%."
+            log_alert "$key-recovered" "$label Back to Normal" "$label is back to ${value}${unit}."
         fi
     fi
 }
@@ -204,7 +204,7 @@ do
     check_threshold "system-cpu" "CPU" "$CPU_USAGE" "$CPU_THRESHOLD"
     check_threshold "system-ram" "RAM" "$RAM_USAGE" "$RAM_THRESHOLD"
     check_threshold "system-disk" "Disk" "$DISK_USAGE" "$DISK_THRESHOLD"
-    check_threshold "system-zombies" "Zombie Processes" "$ZOMBIE_COUNT" "$ZOMBIE_THRESHOLD"
+    check_threshold "system-zombies" "Zombie Processes" "$ZOMBIE_COUNT" "$ZOMBIE_THRESHOLD" ""
 
     TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
