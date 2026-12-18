@@ -831,6 +831,9 @@ async function loadThresholds() {
         if (Number.isFinite(data.CPU_THRESHOLD)) {
             CPU_TIRED_LIMIT = data.CPU_THRESHOLD;
         }
+        if (Number.isFinite(data.LOAD_THRESHOLD)) {
+            LOAD_TIRED_LIMIT = data.LOAD_THRESHOLD;
+        }
         if (Number.isFinite(data.DISK_THRESHOLD)) {
             DISK_HUNGRY_LIMIT = data.DISK_THRESHOLD;
         }
@@ -849,6 +852,7 @@ async function loadThresholds() {
 }
 
 async function refreshDashboard() {
+    await loadAlertHistory();
     await refreshSecurityState();
     await loadMetrics();
     await loadPrediction();

@@ -176,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 cachedLimits = {
                     cpu: Number(data.CPU_THRESHOLD),
+                    load: Number(data.LOAD_THRESHOLD),
                     disk: Number(data.DISK_THRESHOLD),
                     zombies: Number(data.ZOMBIE_THRESHOLD),
                     sleepingCpu: Number(data.SLEEPING_CPU_LIMIT),

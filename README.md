@@ -181,7 +181,7 @@ sudo docker compose down
 | `/api/security` | Returns the latest security report. |
 | `/api/security/scan` | Runs a security scan. |
 | `/api/alerts` | Reads and manages alerts. |
-| `/alerts.log` | Provides access to the alerts log. |
+| `/alerts.log` | Blocked on purpose (403). The alerts are served by `/api/alerts`. |
 | `/api/memory` | Worst weekday by average CPU. |
 | `/api/achievements` | Badge state, from the log, the guard report and the prediction. |
 | `/api/mood-history` | Last 12 hours of moods (GET), records one (POST). |
