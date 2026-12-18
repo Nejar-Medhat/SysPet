@@ -58,7 +58,7 @@ log_alert() {
 }
 
 check_threshold() {
-    local key="$1" label="$2" value="$3" threshold="$4" unit="${5:-%}"
+    local key="$1" label="$2" value="$3" threshold="$4" unit="${5-%}"
     local clear_at count
 
     # Hysteresis: a metric has to stay over its threshold for a few readings
