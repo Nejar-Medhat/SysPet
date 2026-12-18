@@ -33,8 +33,9 @@ all three parts follow it.
 before choosing them. Disk sits at 58% after the install, so 85% leaves real room
 before it hurts. RAM sits around 62% with the browser open, so 80% is genuinely
 tight. CPU over 50% only happens when something is actually working. Three zombies
-is already abnormal on a clean VM. Sleeping means under 15% CPU for 18 readings,
-about 90 seconds.
+is already abnormal on a clean VM. Sleeping means the collector log shows under
+15% CPU for the last three minutes, measured on the server so a page reload
+cannot reset it.
 
 **Hysteresis.** One reading over the line is noise, so a metric has to stay over
 its threshold for 3 readings before it alerts, and fall 5 points below it before
