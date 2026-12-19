@@ -48,3 +48,8 @@ Screenshot: ahmed-memory.jpeg
 ## What the three runs show
 
 Each experiment moved one metric over its threshold and the pet followed: CPU to Tired at 99.75%, disk to Hungry at 95%, memory to 86% with the CPU and disk untouched. The history lines carry the same numbers as the screenshots, so the moods and the recorded data agree.
+
+## What I ran
+- Tired test: CPU stress -> CPU reached 99.75%
+- Hungry test: disk fill -> disk reached 95%
+- Memory test: memory stress -> memory reached 85%
