@@ -94,7 +94,7 @@
     if (/read|book/.test(q)) { setActivity("read", "A new story! I love reading. 📚"); return "I'm off to the bookshelf for a little reading time."; }
     if (/come/.test(q)) { setActivity("idle", "Coming!"); return "Here I am! I walked back to you."; }
     if (/what can|activity|do together/.test(q)) return "Tap my bed to let me sleep, the toys to play, the bookshelf to read, the phone to chat, or the music player to dance. You can also switch the room light.";
-    if (/who are you|yourself|about you/.test(q)) return "I'm Fatosa, your friendly robot red-panda companion. I watch the system readings through SysPet, and this room is my little place to relax and play with you.";
+    if (/who are you|yourself|about you/.test(q)) return "I'm Fatosa, your friendly orange cat. I watch the system readings through SysPet, and this room is my little place to relax and play with you.";
     return "I'm still learning how to answer that. Try asking about CPU, RAM, disk, my seven moods, or tell me to dance, read, play, or sleep.";
   }
   async function submitChat(text) {
@@ -385,4 +385,202 @@ say("Lights on! I'm awake again. ✨");
   meds.className = "room-meds";
   meds.innerHTML = '<i class="med-thermo"></i><i class="med-box"></i>';
   scene.appendChild(meds);
+})();
+
+/* --- tap the ball: a little game at the toy box --- */
+(function () {
+  "use strict";
+  var scene = document.getElementById("roomScene");
+  var toys = document.getElementById("toys") || (scene && scene.querySelector(".toy-box"));
+  if (!scene || !toys || scene.querySelector(".game")) return;
+
+  var game = document.createElement("div");
+  game.className = "game";
+  game.innerHTML =
+    '<div class="game-head"><span>Tap the ball!</span><b class="game-time">20</b></div>' +
+    '<div class="game-arena"><button class="game-ball" type="button" aria-label="ball"></button></div>' +
+    '<p class="game-score">Score <b>0</b></p>' +
+    '<button class="game-close" type="button">Close</button>';
+  scene.appendChild(game);
+
+  var arena = game.querySelector(".game-arena");
+  var ball = game.querySelector(".game-ball");
+  var timeEl = game.querySelector(".game-time");
+  var scoreEl = game.querySelector(".game-score b");
+  var closeBtn = game.querySelector(".game-close");
+  var bubble = document.getElementById("speechBubble");
+
+  var score = 0;
+  var left = 20;
+  var tick = null;
+  var running = false;
+
+  function place() {
+    var maxX = Math.max(0, arena.clientWidth - ball.offsetWidth);
+    var maxY = Math.max(0, arena.clientHeight - ball.offsetHeight);
+    ball.style.left = Math.round(Math.random() * maxX) + "px";
+    ball.style.top = Math.round(Math.random() * maxY) + "px";
+  }
+
+  function say(text) {
+    if (!bubble) return;
+    bubble.textContent = text;
+    bubble.classList.remove("bubble-pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("bubble-pop");
+  }
+
+  function finish() {
+    running = false;
+    if (tick) clearInterval(tick);
+    tick = null;
+    ball.style.display = "none";
+    if (score >= 15) say("Wow, " + score + " points! You are fast! 🏆");
+    else if (score >= 8) say(score + " points - that was fun! 🎾");
+    else say(score + " points... rematch? 🧸");
+  }
+
+  function start() {
+    score = 0;
+    left = 20;
+    scoreEl.textContent = "0";
+    timeEl.textContent = "20";
+    ball.style.display = "block";
+    game.classList.add("open");
+    place();
+    running = true;
+    if (tick) clearInterval(tick);
+    tick = setInterval(function () {
+      left -= 1;
+      timeEl.textContent = left;
+      if (left <= 0) finish();
+    }, 1000);
+  }
+
+  function stop() {
+    running = false;
+    if (tick) clearInterval(tick);
+    tick = null;
+    game.classList.remove("open");
+  }
+
+  ball.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!running) return;
+    score += 1;
+    scoreEl.textContent = score;
+    place();
+  });
+
+  closeBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    stop();
+  });
+
+  toys.addEventListener("click", function (e) {
+    e.stopPropagation();
+    start();
+  }, true);
+})();
+
+/* --- a book and glasses for when Fatosa reads --- */
+(function () {
+  "use strict";
+  var pet = document.getElementById("fatosaWrap");
+  if (!pet || pet.querySelector(".pet-book")) return;
+  var book = document.createElement("span");
+  book.className = "pet-book";
+  pet.appendChild(book);
+  var glasses = document.createElement("span");
+  glasses.className = "pet-glasses";
+  pet.appendChild(glasses);
+})();
+
+
+
+
+
+
+
+
+
+/* --- when she finishes reading she closes the book and goes back to the middle --- */
+(function () {
+  "use strict";
+  var pet = document.getElementById("fatosaWrap");
+  var books = document.getElementById("books") || document.querySelector(".bookcase");
+  var bubble = document.getElementById("speechBubble");
+  if (!pet || !books) return;
+
+  var timer = null;
+
+  function say(text) {
+    if (!bubble) return;
+    bubble.textContent = text;
+    bubble.classList.remove("bubble-pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("bubble-pop");
+  }
+
+  function finish() {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    pet.classList.remove("reading");
+    pet.style.left = "54%";
+    pet.style.bottom = "15%";
+    say("Done! That was a good chapter. 📖");
+  }
+
+  books.addEventListener("click", function () {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(finish, 15000);
+  }, true);
+
+  ["bed", "toys", "music", "phone", "wardrobe", "resetPet"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function () {
+      if (timer) clearTimeout(timer);
+      timer = null;
+    }, true);
+  });
+})();
+/* chat help button */
+(function(){
+  var header=document.querySelector(".chat-header");
+  if(!header||document.getElementById("chatHelpBtn"))return;
+  var btn=document.createElement("button");
+  btn.id="chatHelpBtn";btn.type="button";btn.className="chat-help-btn";
+  btn.setAttribute("aria-label","Questions you can ask Fatosa");
+  btn.textContent="?";
+  var closeBtn=document.getElementById("chatClose");
+  if(closeBtn){header.insertBefore(btn,closeBtn);}else{header.appendChild(btn);}
+  var panel=document.createElement("div");
+  panel.className="chat-help";panel.id="chatHelpPanel";
+  var groups=[
+    ["About your computer",["What's my system status?","How is my CPU?","How is my RAM?","How is my disk?"]],
+    ["About Fatosa",["Why are you tired?","Why are you hungry?","Why are you scared?","Why are you worried?","Who are you?"]],
+    ["Things we can do",["What can we do?","Let's dance","Let's read","Let's play"]]
+  ];
+  var html="";
+  groups.forEach(function(g){
+    html+='<p style="margin:10px 0 6px;font:800 10px \'Space Grotesk\';letter-spacing:.12em;text-transform:uppercase;color:#9eeef0">'+g[0]+'</p>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:6px">';
+    g[1].forEach(function(q){
+      html+='<button type="button" data-q="'+q+'" style="border:1px solid #5ee8f455;background:#1c3151;color:#e8f6ff;font:600 11px \'Space Grotesk\';padding:6px 10px;border-radius:999px;cursor:pointer;text-align:left">'+q+'</button>';
+    });
+    html+='</div>';
+  });
+  panel.innerHTML=html;
+  header.insertAdjacentElement("afterend",panel);
+  btn.addEventListener("click",function(){panel.classList.toggle("open");});
+  panel.addEventListener("click",function(e){
+    var t=e.target.closest("button[data-q]");if(!t)return;
+    var input=document.getElementById("chatInput");
+    var form=document.getElementById("chatForm");
+    if(!input||!form)return;
+    input.value=t.getAttribute("data-q");
+    if(form.requestSubmit){form.requestSubmit();}else{form.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}));}
+    panel.classList.remove("open");
+  });
+  if(closeBtn){closeBtn.addEventListener("click",function(){panel.classList.remove("open");});}
 })();
